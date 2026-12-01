@@ -1,0 +1,246 @@
+// every project lives here. cards on home / dev / design and each case page
+// (work.html?p=<slug>) are all rendered from this list.
+//
+// fields:
+//   slug, kind ("dev" | "design"), title, line (one sentence), role, year, tags
+//   cover: { src, alt, fit? }      thumbnail for cards
+//   theme: accent colour + layout variant for the case page
+//   brief / did[] / result         the short case study
+//   stats: [[number, label], ...]  optional big numbers
+//   gallery: [{ src, alt, cap }]   images shown on the case page
+//   widget: name of the interactive piece on the case page (see case.js)
+//   links: [{ label, href }]
+
+const img = (path) => `assets/img/${path}`;
+
+export const WORKS = [
+  {
+    slug: "menkai",
+    kind: "dev",
+    title: "menkai website",
+    line: "the first website for a novosibirsk dealer of mining dump trucks, semi-trailers and shipping containers.",
+    role: "freelance web developer",
+    year: "2024",
+    client: "ООО «Мэнкай», novosibirsk",
+    tags: ["html", "css", "vanilla js", "client work"],
+    cover: { src: img("menkai/home.jpg"), alt: "Menkai website home page with a sunrise road photo and product thumbnails" },
+    theme: { accent: "#e5342b", variant: "browser" },
+    brief:
+      "a novosibirsk dealer of mining dump trucks, semi-trailers and shipping containers had no website. buyers needed somewhere to browse the models, compare specs, and find the sales contacts.",
+    did: [
+      "hand-coded a multi-page product site in html, css and vanilla javascript: catalog navigation, a spec page for each model, about and contacts pages.",
+      "built the interactive parts from scratch: an auto-advancing image carousel, a responsive hamburger menu, and product galleries generated from a javascript data map.",
+      "added an animated intro that transitions into the home page.",
+    ],
+    result:
+      "the company used the site from june 2024 to 2026. i'm now redesigning it in figma and rebuilding it with what i've learned since.",
+    stats: [["2024–26", "in use by the company"], ["3 mos", "to build, apr – jun 2024"], ["0", "frameworks"]],
+    gallery: [
+      { src: img("menkai/home.jpg"), alt: "Menkai home page on desktop", cap: "home · desktop", device: "desktop" },
+      { src: img("menkai/product.jpg"), alt: "Shacman Tongli 110A dump truck spec page", cap: "model spec page", device: "desktop" },
+      { src: img("menkai/mobile.jpg"), alt: "Menkai home page on a phone", cap: "home · phone", device: "phone" },
+    ],
+    widget: "device",
+  },
+
+  {
+    slug: "aplus",
+    kind: "design",
+    title: "a+ gutter & window cleaning",
+    line: "a permanent-lighting launch, a door hanger and reels for a local service business in kamloops, bc.",
+    role: "marketing graphic designer (remote)",
+    year: "2026",
+    tags: ["canva", "capcut", "mailchimp", "social", "print"],
+    cover: { src: img("aplus/lighting-1.jpg"), alt: "Permanent Christmas lighting is here poster" },
+    theme: { accent: "#f2c94c", variant: "feed" },
+    brief:
+      "a+ was adding permanent lighting installs to its gutter and window work, and needed homeowners in kamloops to notice. i'm the only designer, from first idea to published post.",
+    did: [
+      "designed a five-slide launch carousel, each slide built around one message you can read at a glance.",
+      "made a two-sided door hanger for lighting installs, plus mailchimp newsletters and posters.",
+      "cut short-form reels in capcut from concept to upload, and wrote separate instagram and facebook captions in meta business suite.",
+      "used post analytics to decide what to boost and re-share, publishing at least one new piece a week.",
+    ],
+    result: "the top reel passed 4,000 views, and one poster reached 1,000 views within three hours of posting, with no paid boost.",
+    stats: [["4,000+", "views on the top reel"], ["1,000", "views in 3 hours, no paid boost"], ["1+", "new piece every week"]],
+    gallery: [
+      { src: img("aplus/lighting-1.jpg"), alt: "Permanent Christmas lighting is here", cap: "1 / the hook" },
+      { src: img("aplus/lighting-2.jpg"), alt: "Our install, every colour, year-round", cap: "2 / the promise" },
+      { src: img("aplus/lighting-3.jpg"), alt: "House lit with permanent lights", cap: "3 / the proof" },
+      { src: img("aplus/lighting-4.jpg"), alt: "Installed by us, trusted by you", cap: "4 / the trust" },
+      { src: img("aplus/lighting-5.jpg"), alt: "Scan to get your quote", cap: "5 / the ask" },
+    ],
+    extras: [
+      { src: img("aplus/door-hanger-front.jpg"), alt: "Door hanger front for light installation", cap: "door hanger · front" },
+      { src: img("aplus/door-hanger-back.jpg"), alt: "Door hanger back with contact details", cap: "door hanger · back" },
+    ],
+    video: { src: "assets/video/aplus-reel.mp4", cap: "reel" },
+    widget: "carousel",
+  },
+
+  {
+    slug: "umass-design",
+    kind: "design",
+    title: "umass design, every format",
+    line: "one event graphic, rebuilt for instagram, discord, linkedin and two campus screens.",
+    role: "social media coordinator",
+    year: "2026",
+    tags: ["figma", "canva", "mailchimp", "multi-format"],
+    cover: { src: img("umass/blind-logo-instagram.jpg"), alt: "Blind Logo event Instagram post" },
+    theme: { accent: "#9b7fd4", variant: "formats" },
+    brief:
+      "umass design promotes every event on four channels, and each one wants a different shape: a 4:5 instagram post, a 5:2 discord banner, a 16:9 linkedin event, and portrait and landscape screens around campus.",
+    did: [
+      "design each event once in figma or canva, then rebuild it for every format instead of cropping, so the title and date stay readable at every size.",
+      "run the club's instagram end to end: feed posts, day-of stories, recap carousels and reposts from partner clubs.",
+      "post event announcements in other relevant discord servers to reach students outside the club.",
+      "send a weekly mailchimp newsletter for events and free software for designers.",
+    ],
+    result: "three events promoted so far this semester, each across four channels.",
+    stats: [["5", "formats per event"], ["4", "channels"], ["3", "events this semester"]],
+    sets: [
+      {
+        name: "blind logo",
+        items: [
+          { src: img("umass/blind-logo-instagram.jpg"), alt: "Blind Logo Instagram post", cap: "instagram", ratio: "4 / 5" },
+          { src: img("umass/blind-logo-discord.jpg"), alt: "Blind Logo Discord event banner", cap: "discord", ratio: "5 / 2" },
+          { src: img("umass/blind-logo-linkedin.jpg"), alt: "Blind Logo LinkedIn event cover", cap: "linkedin", ratio: "16 / 9" },
+          { src: img("umass/blind-logo-south-college.jpg"), alt: "Blind Logo South College screen", cap: "south college screen", ratio: "16 / 9" },
+          { src: img("umass/blind-logo-cics.jpg"), alt: "Blind Logo CICS screen", cap: "cics screen", ratio: "9 / 16" },
+        ],
+      },
+      {
+        name: "horror show",
+        items: [
+          { src: img("umass/horror-show-instagram.jpg"), alt: "Horror Show Instagram post", cap: "instagram", ratio: "4 / 5" },
+          { src: img("umass/horror-show-discord.jpg"), alt: "Horror Show Discord event banner", cap: "discord", ratio: "5 / 2" },
+          { src: img("umass/horror-show-linkedin.jpg"), alt: "Horror Show LinkedIn event cover", cap: "linkedin", ratio: "16 / 9" },
+          { src: img("umass/horror-show-south-college.jpg"), alt: "Horror Show South College screen", cap: "south college screen", ratio: "16 / 9" },
+          { src: img("umass/horror-show-cics.jpg"), alt: "Horror Show CICS screen", cap: "cics screen", ratio: "9 / 16" },
+        ],
+      },
+    ],
+    widget: "formats",
+  },
+
+  {
+    slug: "player-select",
+    kind: "design",
+    title: "player select",
+    line: "an industry panel announced like a retro character-select screen.",
+    role: "designer, umass design",
+    year: "2026",
+    tags: ["event campaign", "templating", "pixel art"],
+    cover: { src: img("player-select/lineup.jpg"), alt: "Meet the panelists, player select lineup" },
+    theme: { accent: "#48c2be", variant: "arcade" },
+    brief:
+      "umass design hosted an industry panel with three product designers from ark labs, liberty mutual and pixeledge. panel announcements usually look the same: a row of headshots and job titles.",
+    did: [
+      "borrowed the most familiar \"meet the cast\" screen there is, the video game character select, and made each panelist a playable character with a pixel avatar.",
+      "built one character-file layout and reused it for every panelist, so the posts read as a series and each new one took minutes.",
+    ],
+    result: "one poster, one lineup and three character files, all from a single template.",
+    stats: [["1", "template"], ["3", "character files"], ["5", "posts"]],
+    gallery: [
+      { src: img("player-select/panel.jpg"), alt: "Industry panel poster", cap: "the poster" },
+      { src: img("player-select/lineup.jpg"), alt: "Meet the panelists lineup", cap: "the lineup" },
+      { src: img("player-select/sahil.jpg"), alt: "Sahil Chaturvedi character file", cap: "1P · sahil" },
+      { src: img("player-select/rowena.jpg"), alt: "Rowena Leung character file", cap: "2P · rowena" },
+      { src: img("player-select/christiana.jpg"), alt: "Christiana Lee character file", cap: "3P · christiana" },
+    ],
+    widget: "select",
+  },
+
+  {
+    slug: "zero-dollars",
+    kind: "design",
+    title: "$0.00",
+    line: "six free tools for students, formatted as itemized receipts.",
+    role: "designer, umass design",
+    year: "2026",
+    tags: ["info design", "reusable template", "copywriting"],
+    cover: { src: img("zero-dollars/cover.jpg"), alt: "$0.00 design tools every UMass student can claim" },
+    theme: { accent: "#f4efe3", variant: "receipt" },
+    brief:
+      "a \"free tools for students\" post is usually a grid of logos nobody stops for. the point was that every one of these is free for umass students.",
+    did: [
+      "turned each tool into an itemized receipt with a total of $0.00, so the punchline is in the format.",
+      "one receipt layout, six sets of data: umass it, figma, framer, notion, fontshare and github.",
+    ],
+    result: "a seven-slide carousel built from one reusable template.",
+    gallery: [
+      { src: img("zero-dollars/cover.jpg"), alt: "$0.00 cover", cap: "cover" },
+      { src: img("zero-dollars/umass-it.jpg"), alt: "UMass IT receipt", cap: "umass it" },
+      { src: img("zero-dollars/figma.jpg"), alt: "Figma receipt", cap: "figma" },
+      { src: img("zero-dollars/framer.jpg"), alt: "Framer receipt", cap: "framer" },
+      { src: img("zero-dollars/notion.jpg"), alt: "Notion receipt", cap: "notion" },
+      { src: img("zero-dollars/fontshare.jpg"), alt: "Fontshare receipt", cap: "fontshare" },
+      { src: img("zero-dollars/github.jpg"), alt: "GitHub receipt", cap: "github" },
+    ],
+    widget: "receipt",
+  },
+
+  {
+    slug: "thanksgiving",
+    kind: "design",
+    title: "thanksgiving, in pie charts",
+    line: "a holiday carousel for umass design, told one pie chart at a time.",
+    role: "designer, umass design",
+    year: "2026",
+    tags: ["carousel", "illustration", "data viz"],
+    cover: { src: img("thanksgiving/cover.jpg"), alt: "A designer's Thanksgiving in pie charts" },
+    theme: { accent: "#c98bdc", variant: "deck" },
+    brief: "a light, seasonal post for the club's feed that still feels like it came from designers.",
+    did: [
+      "wrote it as five slides, each one a pie chart about thanksgiving: what we're thankful for, dinner conversation, the leftovers, and the semester so far.",
+      "kept one chart style across every slide so the joke lands as a set.",
+    ],
+    result: "a five-slide carousel for thanksgiving.",
+    gallery: [
+      { src: img("thanksgiving/cover.jpg"), alt: "A designer's Thanksgiving in pie charts", cap: "cover" },
+      { src: img("thanksgiving/thankful.jpg"), alt: "What I'm thankful for pie chart", cap: "thankful for" },
+      { src: img("thanksgiving/dinner.jpg"), alt: "Thanksgiving dinner conversation pie chart", cap: "dinner talk" },
+      { src: img("thanksgiving/leftovers.jpg"), alt: "The leftovers pie chart", cap: "leftovers" },
+      { src: img("thanksgiving/semester.jpg"), alt: "What we're thankful for this semester pie chart", cap: "this semester" },
+    ],
+    widget: "deck",
+  },
+
+  {
+    slug: "portfolio",
+    kind: "dev",
+    title: "this portfolio",
+    line: "designed in figma, then hand-coded in html, css and vanilla javascript. no frameworks, no build step.",
+    role: "designer & developer",
+    year: "2026",
+    tags: ["figma", "html", "css", "vanilla js"],
+    cover: { src: img("portfolio/home.jpg"), alt: "This portfolio's home page" },
+    theme: { accent: "#ea9cc4", variant: "blueprint" },
+    brief:
+      "i wanted one place for both halves of what i do, and i wanted the site itself to be proof of the code half.",
+    did: [
+      "designed the pages in figma first, then rebuilt them in plain html, css and javascript modules.",
+      "the grid and the snapping coordinate cursor are drawn on a canvas; the nav, cards and case pages are rendered from one data file.",
+      "kept it dependency-free so it runs straight from github pages.",
+    ],
+    result: "the site you're looking at. the commit history shows how it was built, one section at a time.",
+    gallery: [{ src: img("portfolio/home.jpg"), alt: "Portfolio home page", cap: "home" }],
+    links: [{ label: "source on github", href: "https://github.com/mrlmegan/my-portfolio" }],
+    widget: "blueprint",
+  },
+];
+
+// smaller pieces, shown as a poster strip
+export const SIDE_QUESTS = [
+  { src: img("posters/lost-in-translation.jpg"), alt: "Lost in Translation event poster", cap: "lost-in-translation.png" },
+  { src: img("posters/design-to-code.jpg"), alt: "Design-to-code challenge poster", cap: "design-to-code.png" },
+  { src: img("posters/designers-meet-developers.jpg"), alt: "Designers, meet developers poster", cap: "designers-meet-devs.png" },
+  { src: img("posters/same-team.jpg"), alt: "Same team poster", cap: "same-team.png" },
+  { src: img("posters/linkedin-clinic.jpg"), alt: "Portfolio and LinkedIn clinic poster", cap: "portfolio-clinic.png" },
+  { src: img("posters/e-board.jpg"), alt: "Meet our new e-board post", cap: "e-board.png" },
+];
+
+export const SELECTED = ["menkai", "aplus", "umass-design"];
+
+export const bySlug = (slug) => WORKS.find((w) => w.slug === slug);
+export const ofKind = (kind) => WORKS.filter((w) => w.kind === kind);
