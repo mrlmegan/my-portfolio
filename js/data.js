@@ -73,7 +73,12 @@ export const WORKS = [
       { src: img("aplus/door-hanger-front.jpg"), alt: "Door hanger front for light installation", cap: "door hanger · front" },
       { src: img("aplus/door-hanger-back.jpg"), alt: "Door hanger back with contact details", cap: "door hanger · back" },
     ],
-    video: { src: "assets/video/aplus-reel.mp4", cap: "reel" },
+    reels: [
+      { src: "assets/video/aplus/reel-1.mp4", cap: "emotional storytelling · seasonal" },
+      { src: "assets/video/aplus/reel-2.mp4", cap: "service showcase · promo" },
+      { src: "assets/video/aplus/reel-3.mp4", cap: "service showcase · intro" },
+      { src: "assets/video/aplus/reel-4.mp4", cap: "punchier · trend-based" },
+    ],
     widget: "carousel",
   },
 

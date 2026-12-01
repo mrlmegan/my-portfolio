@@ -176,10 +176,20 @@ const WIDGETS = {
           <p class="w-hint mono">door hanger · click to flip</p>
         </div>
 
-        <figure class="w-reel">
-          <video src="${w.video.src}" muted loop playsinline autoplay preload="metadata" aria-label="a+ reel"></video>
-          <figcaption class="w-hint mono">${w.video.cap} · hover to play</figcaption>
-        </figure>
+      </div>
+
+      <div class="w-reels">
+        <p class="w-reels__head mono"><span class="pixel">reels</span> concept, editing and upload · capcut · hover or tap to play</p>
+        <ul class="w-reels__row">
+          ${w.reels.map((r, k) => `
+            <li>
+              <button class="w-reel" type="button" aria-label="play reel ${k + 1}: ${r.cap}">
+                <video src="${r.src}#t=0.1" muted loop playsinline preload="metadata"></video>
+                <span class="w-reel__play" aria-hidden="true">▶</span>
+              </button>
+              <p class="w-hint mono">${String(k + 1).padStart(2, "0")} · ${r.cap}</p>
+            </li>`).join("")}
+        </ul>
       </div>`;
 
     const strip = $(".w-post__slides", stage);
@@ -212,10 +222,28 @@ const WIDGETS = {
 
     $(".w-flip", stage).addEventListener("click", (e) => e.currentTarget.classList.toggle("is-flipped"));
 
-    const video = $("video", stage);
-    if (reduceMotion) { video.pause(); video.removeAttribute("autoplay"); }
-    const reel = $(".w-reel", stage);
-    reel.addEventListener("pointerenter", () => video.play().catch(() => {}));
+    // reels: only load + play when you hover (mouse) or tap; one plays at a time
+    const reels = $$(".w-reel", stage);
+    const stopAll = (except) => reels.forEach((r) => {
+      if (r === except) return;
+      const v = $("video", r);
+      v.pause();
+      r.classList.remove("is-playing");
+    });
+    const play = (r) => {
+      stopAll(r);
+      const v = $("video", r);
+      v.play().then(() => r.classList.add("is-playing")).catch(() => {});
+    };
+    reels.forEach((r) => {
+      const v = $("video", r);
+      r.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") play(r); });
+      r.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { v.pause(); r.classList.remove("is-playing"); } });
+      r.addEventListener("click", () => {
+        if (r.classList.contains("is-playing")) { v.pause(); r.classList.remove("is-playing"); }
+        else { v.muted = false; play(r); }
+      });
+    });
   },
 
   // umass: pick an event and a channel; the frame reshapes to that format
