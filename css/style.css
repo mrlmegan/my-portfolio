@@ -64,6 +64,10 @@ ul, ol { padding: 0; list-style: none; }
   clip: rect(0 0 0 0); white-space: nowrap;
 }
 
+/* ---------- grid cursor ---------- */
+/* grid.js draws its own cursor on mouse/trackpad, so hide the system one */
+.has-grid-cursor, .has-grid-cursor * { cursor: none !important; }
+
 /* ---------- layout ---------- */
 main, footer { position: relative; z-index: 1; }
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
