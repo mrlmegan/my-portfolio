@@ -4,6 +4,9 @@
 let observer;
 
 export function initReveal(root = document) {
+  // tells the failsafe in each page's <head> that reveal is running
+  document.documentElement.classList.add("reveal-ready");
+
   const els = root.querySelectorAll("[data-reveal]:not(.is-in)");
   els.forEach((el) => {
     const delay = parseInt(el.dataset.reveal, 10);
