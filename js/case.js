@@ -118,7 +118,7 @@ const WIDGETS = {
       <button type="button" data-zoom="${g.src}" data-alt="${g.alt}"><img src="${g.src}" alt="${g.alt}" loading="lazy"><span class="mono">${g.cap}</span></button>`).join("")}</div>`;
   },
 
-  // menkai: a browser frame you can switch between pages, and a phone view
+  // menkai: a browser frame you can switch between pages
   device(stage, w) {
     const shots = w.gallery;
     stage.innerHTML = `
