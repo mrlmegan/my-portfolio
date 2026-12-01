@@ -382,6 +382,57 @@ const WIDGETS = {
     layout();
   },
 
+  // yearbook: flip through spreads like the real book
+  book(stage, w) {
+    const spreads = w.spreads;
+    let at = 0;
+    stage.innerHTML = `
+      <div class="w-book">
+        <div class="w-book__spread" tabindex="0" aria-label="yearbook spreads, use arrow keys">
+          <img class="w-book__l" alt="">
+          <img class="w-book__r" alt="">
+          <span class="w-book__turn" aria-hidden="true"></span>
+        </div>
+        <div class="w-book__bar">
+          <button type="button" class="w-book__prev" aria-label="previous spread">←</button>
+          <span class="w-book__n mono"></span>
+          <button type="button" class="w-book__next" aria-label="next spread">→</button>
+        </div>
+        <p class="w-hint mono">click the right page to turn it · ← → on the keyboard</p>
+      </div>`;
+    const spread = $(".w-book__spread", stage);
+    const [L, R] = [$(".w-book__l", stage), $(".w-book__r", stage)];
+    const turn = $(".w-book__turn", stage);
+    const show = () => {
+      const [a, b] = spreads[at];
+      L.src = a.src; L.alt = a.alt;
+      if (b) { R.src = b.src; R.alt = b.alt; R.hidden = false; } else { R.hidden = true; }
+      spread.classList.toggle("is-single", !b);
+      $(".w-book__n", stage).textContent = `${a.cap}${b ? ` – ${b.cap}` : ""}`;
+      $(".w-book__prev", stage).disabled = at === 0;
+      $(".w-book__next", stage).disabled = at === spreads.length - 1;
+    };
+    const go = (d) => {
+      const n = at + d;
+      if (n < 0 || n >= spreads.length) return;
+      if (!reduceMotion) {
+        turn.style.backgroundImage = `url("${(d > 0 ? R : L).src}")`;
+        turn.className = `w-book__turn is-${d > 0 ? "fwd" : "back"}`;
+        setTimeout(() => (turn.className = "w-book__turn"), 600);
+      }
+      at = n;
+      show();
+    };
+    spread.addEventListener("click", (e) => go(e.clientX > spread.getBoundingClientRect().left + spread.offsetWidth / 2 ? 1 : -1));
+    spread.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") go(1);
+      if (e.key === "ArrowLeft") go(-1);
+    });
+    $(".w-book__prev", stage).addEventListener("click", () => go(-1));
+    $(".w-book__next", stage).addEventListener("click", () => go(1));
+    show();
+  },
+
   // this portfolio: blueprint mode outlines every box on the page
   blueprint(stage, w) {
     stage.innerHTML = `

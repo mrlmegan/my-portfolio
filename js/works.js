@@ -9,7 +9,7 @@ const PAGES = {
   },
   design: {
     kicker: "~/design",
-    sub: "posters, campaigns and visual work, mostly for umass design and a+.",
+    sub: "posters, campaigns, a yearbook and other visual work, mostly for umass design and a+.",
   },
 };
 

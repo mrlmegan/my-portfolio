@@ -124,6 +124,47 @@ export const WORKS = [
   },
 
   {
+    slug: "yearbook",
+    kind: "design",
+    title: "the 2024–25 yearbook",
+    line: "139 pages for the american school of ulaanbaatar, made as editor-in-chief.",
+    role: "yearbook editor-in-chief",
+    year: "2024–25",
+    tags: ["canva", "editorial design", "team lead"],
+    cover: { src: img("yearbook/cover.jpg"), alt: "ASU's 2024-2025 yearbook cover, a sticker collage" },
+    theme: { accent: "#f2a93b", variant: "book" },
+    brief:
+      "a school yearbook has to cover a whole year, every class, club and event, and still feel like one book. ours was made by students, during the school year, alongside everything else.",
+    did: [
+      "led the yearbook as editor-in-chief two years running, as part of the digital media program i co-founded.",
+      "built the book in canva: a sticker-collage cover, full-bleed section openers, and collage spreads for events like homecoming and pep rally.",
+      "worked with the yearbook group inside a 24-student media team split into editing, news video, podcast and yearbook.",
+    ],
+    result: "a 139-page book covering the 2024–25 school year, the second edition i led.",
+    stats: [["139", "pages"], ["2", "editions as editor-in-chief"], ["24", "students on the media team"]],
+    spreads: [
+      [{ src: img("yearbook/cover.jpg"), alt: "Yearbook cover", cap: "cover" }],
+      [
+        { src: img("yearbook/middle-school-1.jpg"), alt: "Middle school section opener, left page", cap: "p. 13" },
+        { src: img("yearbook/middle-school-2.jpg"), alt: "Middle school section opener, right page", cap: "p. 14" },
+      ],
+      [
+        { src: img("yearbook/high-school-1.jpg"), alt: "High school section opener, left page", cap: "p. 33" },
+        { src: img("yearbook/high-school-2.jpg"), alt: "High school section opener, right page", cap: "p. 34" },
+      ],
+      [
+        { src: img("yearbook/homecoming-1.jpg"), alt: "Homecoming dance collage spread", cap: "p. 105" },
+        { src: img("yearbook/homecoming-2.jpg"), alt: "Pep rally collage spread", cap: "p. 106" },
+      ],
+      [
+        { src: img("yearbook/organizations-1.jpg"), alt: "Student organizations section opener, left page", cap: "p. 109" },
+        { src: img("yearbook/organizations-2.jpg"), alt: "Student organizations section opener, right page", cap: "p. 110" },
+      ],
+    ],
+    widget: "book",
+  },
+
+  {
     slug: "player-select",
     kind: "design",
     title: "player select",
