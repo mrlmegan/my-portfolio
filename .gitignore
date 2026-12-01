@@ -1,0 +1,12 @@
+# editors
+.idea/
+*.iml
+.vscode/
+
+# os
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# deps (none yet)
+node_modules/
