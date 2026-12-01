@@ -57,7 +57,6 @@
     <section class="selected wrap" id="work" aria-labelledby="work-title">
       <div class="section-head" data-reveal>
         <div>
-          <p class="kicker mono">01 / selected work</p>
           <h2 class="pixel h-section" id="work-title"><a href="dev.html">&gt; selected works</a></h2>
         </div>
         <p class="section-head__links mono">
@@ -70,25 +69,44 @@
 
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="wrap">
-        <p class="kicker mono" data-reveal>02 / about</p>
-        <h2 class="about__h" id="about-title" data-reveal>i'm megan<span class="pink">.</span></h2>
+        <h2 class="about__h" id="about-title" data-reveal>i'm me<span class="g-hook">g</span>an<span class="pink">.</span></h2>
         <div class="walk" id="walk" aria-hidden="true"></div>
         <div class="about__row">
-          <dl class="char mono" data-reveal="80" aria-label="character file">
-            <div><dt>1P</dt><dd>megan</dd></div>
-            <div><dt>class</dt><dd>designer who codes</dd></div>
-            <div><dt>guild</dt><dd>umass amherst · cs '29</dd></div>
-            <div><dt>quest</dt><dd>internships · freelance</dd></div>
-          </dl>
-          <p class="about__p" data-reveal="140">
-            i'm a computer science student at umass amherst, working where engineering meets design.
-            the first time i built a website, i split my screen in two and watched every line i typed show up on the page.
-            i've been chasing that feeling since. now i run design and social for umass design and a small business in british columbia.
-          </p>
+          <div class="about__side" data-reveal="80">
+            <dl class="char mono" aria-label="character file">
+              <div><dt>1P</dt><dd>megan</dd></div>
+              <div><dt>class</dt><dd>designer who codes</dd></div>
+              <div><dt>guild</dt><dd>umass amherst · cs '29</dd></div>
+              <div><dt>quest</dt><dd>internships · freelance</dd></div>
+            </dl>
+            <div class="folder">
+              <button class="folder__btn" type="button" aria-expanded="false" aria-controls="collage">
+                <svg class="folder__icon" viewBox="0 0 64 52" aria-hidden="true">
+                  <path class="folder__back" d="M2 8a4 4 0 0 1 4-4h16l6 6h30a4 4 0 0 1 4 4v32a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/>
+                  <path class="folder__paper" d="M9 14h46v26H9z"/>
+                  <path class="folder__front" d="M2 20a4 4 0 0 1 4-4h52a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/>
+                </svg>
+                <span class="folder__name mono">things_that_matter</span>
+              </button>
+              <span class="folder__note" aria-hidden="true"><svg viewBox="0 0 70 40"><path d="M66 8c-12-6-30-4-40 6-6 6-8 14-6 20M20 34l-6-9M20 34l8-6"/></svg><span class="script">click me</span></span>
+            </div>
+          </div>
+          <div class="about__text" data-reveal="140">
+            <p class="about__p">
+              the first time i built a website, i split my screen in two and watched every line i typed show up on the page.
+              i've been chasing that feeling since: code that becomes something a person can look at, use, and feel something about.
+            </p>
+            <p class="about__p">
+              i'm a computer science student at umass amherst (class of 2029), working where engineering meets design.
+              before cs, i spent years making things for real audiences: i co-founded my high school's digital media program,
+              grew its channels by 2,000+ followers and edited two yearbooks. now i run design and social for umass design
+              and a small business in british columbia.
+            </p>
+          </div>
         </div>
       </div>
 
-      <div class="collage" id="collage" role="img" aria-label="a collage of polaroids from my yearbook senior page: family, friends, a lantern-lit street at night"></div>
+      <div class="collage" id="collage" hidden role="img" aria-label="a collage of polaroids from my yearbook senior page: family, friends, a lantern-lit street at night"></div>
 
       <div class="skills wrap">
         <ul class="skills__logos skills__logos--l" id="logos-l" aria-hidden="true"></ul>

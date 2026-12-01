@@ -33,16 +33,13 @@ export function renderCase() {
   mount.innerHTML = `
     <article class="cs cs--${w.theme.variant}" style="--accent:${w.theme.accent}">
       <header class="cs__head wrap" id="s-intro">
-        <p class="cs__n mono" data-reveal>01 / introduction</p>
-        <p class="cs__crumb mono" data-reveal="40"><a href="${w.kind}.html">${w.kind}</a> / ${w.slug}.case</p>
+        <p class="cs__crumb mono" data-reveal><a href="${w.kind}.html">${w.kind}</a> / ${w.slug}.case</p>
         <h1 class="cs__h" data-reveal="80">${withCursor(w.title)}</h1>
         <p class="cs__tag" data-reveal="140">${w.line}</p>
         <dl class="cs__meta" data-reveal="200">
           ${meta("role", w.role)}
-          ${meta("team", w.team)}
           ${meta("client", w.client)}
           ${meta("year", w.year)}
-          ${meta("disciplines", w.disciplines)}
           ${meta("tools", w.tags.join(" · "))}
         </dl>
         ${w.status ? `<p class="cs__status" data-reveal="240"><span class="cs__status-tag mono">status</span>${w.status}</p>` : ""}
@@ -50,7 +47,7 @@ export function renderCase() {
 
       ${w.scrapbook ? scrapbook(w.scrapbook) : ""}
 
-      ${w.sections.map((s, k) => section(w, s, k + 2)).join("")}
+      ${w.sections.map((s) => section(w, s)).join("")}
 
       ${w.links ? `
       <p class="cs__links wrap" data-reveal>${w.links.map((l) => `<a class="btn" href="${l.href}" target="_blank" rel="noopener noreferrer">${l.label} <span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>`).join("")}</p>` : ""}
@@ -85,7 +82,7 @@ const list = (items) => `<ul class="cs__list">${items.map((p) => `<li>${p}</li>`
 const zoom = (g, inner, cls = "") =>
   `<button type="button" class="${cls}" data-zoom="${g.src}" data-alt="${g.alt}" aria-label="enlarge: ${g.alt}">${inner}</button>`;
 
-function section(w, s, n) {
+function section(w, s) {
   const id = `s-${s.key}`;
   const idx = w.sections.indexOf(s);
   // blocks render in the order the section lists them
@@ -97,6 +94,20 @@ function section(w, s, n) {
         ${(s.lists || []).map((l) => `<h3 class="cs__lt mono">${l.title}</h3>${list(l.items)}`).join("")}
       </div>`,
     ratios: () => ratios(s.ratios),
+    code: () => `
+      <figure class="snip wrap" data-reveal>
+        <figcaption class="snip__bar mono"><i></i><i></i><i></i><span>${s.code.file}</span></figcaption>
+        <pre class="mono"><code>${escape(s.code.text)}</code></pre>
+      </figure>`,
+    steps: () => `
+      <ol class="steps wrap">
+        ${s.steps.map((st, k) => `
+          <li class="steps__i" data-reveal="${k * 90}">
+            <span class="steps__n pixel">${k + 1}</span>
+            <h3 class="steps__t">${st.title}</h3>
+            <p>${st.text}</p>
+          </li>`).join("")}
+      </ol>`,
     compare: () => compareCards(s.compare),
     campaigns: () => campaigns(s.campaigns),
     figma: () => figma(s.figma),
@@ -124,7 +135,7 @@ function section(w, s, n) {
   return `
     <section class="cs__sec" id="${id}" aria-labelledby="${id}-h">
       <header class="cs__sec-head wrap" data-reveal>
-        <p class="cs__n mono">${pad(n)} / ${s.label}</p>
+        ${s.label ? `<p class="cs__n mono">${s.label}</p>` : ""}
         <h2 class="cs__sh" id="${id}-h">${s.title}</h2>
         ${s.lead ? `<p class="cs__lead">${s.lead}</p>` : ""}
       </header>
@@ -169,7 +180,7 @@ function compareCards(rows) {
     <ol class="cmp wrap">
       ${rows.map((r, k) => `
         <li class="cmp__card" data-reveal="${(k % 2) * 80}">
-          <p class="cmp__topic mono"><span>${pad(k + 1)}</span>${r.topic}</p>
+          <p class="cmp__topic mono">${r.topic}</p>
           <p class="cmp__row cmp__row--then"><span class="cmp__k mono">2024</span><span>${r.before}</span></p>
           <p class="cmp__row cmp__row--now"><span class="cmp__k mono">2026</span><span>${r.after}</span></p>
         </li>`).join("")}
@@ -288,7 +299,7 @@ function reels(list) {
             <span class="w-reel__play" aria-hidden="true">▶</span>
             ${r.big ? `<span class="w-reel__badge mono">featured</span>` : ""}
           </button>
-          <p class="reels__cap mono"><b>${pad(k + 1)}</b> ${r.cap}</p>
+          <p class="reels__cap mono">${r.cap}</p>
         </li>`).join("")}
     </ul>
     <p class="w-hint wrap mono">hover to play on a computer · tap on a phone (sound on)</p>`;
@@ -301,12 +312,9 @@ function series(list, idx) {
       ${list.map((p, k) => `
         <article class="ser__item" style="--accent:${p.accent || "var(--accent)"}">
           <header class="ser__head wrap" data-reveal>
-            <p class="ser__n pixel">${pad(k + 1)}</p>
-            <div>
-              <h3 class="ser__name">${p.name}</h3>
-              <p class="ser__line">${p.line}</p>
-              <p class="ser__meta mono">${p.year} · ${p.tags.join(" · ")}</p>
-            </div>
+            <p class="ser__meta mono">${p.year} · ${p.tags.join(" · ")}</p>
+            <h3 class="ser__name">${p.name}</h3>
+            <p class="ser__line">${p.line}</p>
           </header>
           ${p.widget ? `<div class="cs__stage wrap" data-widget="${p.widget}" data-sec="${idx}" data-ser="${k}" data-reveal></div>` : ""}
           ${p.gallery ? `
@@ -571,16 +579,16 @@ const WIDGETS = {
     let at = 0;
     stage.innerHTML = `
       <div class="w-select">
-        <div class="w-select__screen">
-          <figure class="w-select__big"><img src="${roster[0].src}" alt="${roster[0].alt}"></figure>
-          <ul class="w-select__roster" role="listbox" aria-label="slides in the post" tabindex="0">
-            ${roster.map((r, k) => `
-              <li role="option" aria-selected="${k === 0}" data-k="${k}">
-                <img src="${r.src}" alt="" loading="lazy"><span class="pixel">${r.cap}</span>
-              </li>`).join("")}
-          </ul>
-          <p class="w-select__hint pixel">← → choose · enter to select</p>
-        </div>
+        <ul class="w-select__roster" role="listbox" aria-label="slides in the post, use the arrow keys" tabindex="0">
+          ${roster.map((r, k) => `
+            <li role="option" aria-selected="${k === 0}" data-k="${k}">
+              <img src="${r.src}" alt="" loading="lazy"><span class="pixel">${r.cap}</span>
+            </li>`).join("")}
+        </ul>
+        <figure class="w-select__big">
+          <img src="${roster[0].src}" alt="${roster[0].alt}">
+          <figcaption class="mono">the carousel · pick a slide</figcaption>
+        </figure>
         <figure class="w-select__poster">
           ${zoom(d.poster, `<img src="${d.poster.src}" alt="${d.poster.alt}" loading="lazy">`)}
           <figcaption class="mono">${d.poster.cap}</figcaption>
@@ -611,13 +619,13 @@ const WIDGETS = {
     const cards = d.cards;
     stage.innerHTML = `
       <div class="w-deck">
-        <div class="w-deck__pile" tabindex="0" role="button" aria-label="deal the next slide">
-          ${cards.map((c, k) => `<img src="${c.src}" alt="${c.alt}" style="--k:${k}" draggable="false" loading="lazy">`).join("")}
-        </div>
         <div class="w-deck__side">
           <p class="w-deck__count pixel">1 / ${cards.length}</p>
           <p class="w-deck__cap">${cards[0].cap}</p>
           <p class="w-hint mono">click the deck to deal the next slide</p>
+        </div>
+        <div class="w-deck__pile" tabindex="0" role="button" aria-label="deal the next slide">
+          ${cards.map((c, k) => `<img src="${c.src}" alt="${c.alt}" style="--k:${k}" draggable="false" loading="lazy">`).join("")}
         </div>
       </div>`;
     const pile = $(".w-deck__pile", stage);

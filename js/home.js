@@ -1,25 +1,20 @@
 // home page: the three featured case studies, the about collage, the 1P sprite
 // and the tool logos around skills.ts
 import { FLAGSHIPS } from "./data.js";
-import { spriteSVG } from "./sprite.js";
+import { walker } from "./sprite.js";
 import { icon } from "./icons.js";
 
 const caseUrl = (w) => `work.html?p=${w.slug}`;
-const tags = (list) => list.map((t) => `<li>${t}</li>`).join("");
 
+// a card is just the picture, the name and one line
 function card(w, i) {
   return `
     <li data-reveal="${i * 90}"><article class="fcard" style="--accent:${w.theme.accent}">
       <span class="fcard__thumb"><img src="${w.thumb || w.cover.src}" alt="" loading="lazy"></span>
       <div class="fcard__body">
-        <p class="fcard__meta mono"><span class="fcard__badge">featured</span>${String(i + 1).padStart(2, "0")} · ${w.kind} · ${w.year}</p>
+        <p class="fcard__meta mono">${w.kind} · ${w.year}</p>
         <h3 class="fcard__title"><a href="${caseUrl(w)}">${w.title}</a></h3>
         <p class="fcard__line">${w.line}</p>
-        <dl class="fcard__dl">
-          <div><dt class="mono">role</dt><dd>${w.role}</dd></div>
-          <div><dt class="mono">disciplines</dt><dd>${w.disciplines}</dd></div>
-        </dl>
-        <ul class="tags mono" aria-label="tools">${tags(w.tags)}</ul>
         <span class="fcard__cta mono" aria-hidden="true">view case study <span class="arrow">↗</span></span>
       </div>
     </article></li>`;
@@ -54,15 +49,6 @@ function collage() {
     <ul class="collage__phone">${phone}</ul>`;
 }
 
-// the whole collage sweeps in from above, the first time it's on screen
-function dropIn(el) {
-  if (!("IntersectionObserver" in window)) return el.classList.add("is-in");
-  const io = new IntersectionObserver((es) => {
-    if (es.some((e) => e.isIntersecting)) { el.classList.add("is-in"); io.disconnect(); }
-  }, { threshold: 0.2 });
-  io.observe(el);
-}
-
 // tool logos either side of skills.ts. hovering a logo lights up that skill in the code.
 const LEFT = ["javascript", "html", "css", "python", "java", "c++", "react", "vite", "git", "github"];
 const RIGHT = ["vs code", "intellij", "figma", "canva", "davinci resolve", "mailchimp", "meta business suite", "notion", "blender"];
@@ -72,12 +58,32 @@ export function renderHome() {
   const works = document.getElementById("selected-list");
   if (works) works.innerHTML = FLAGSHIPS().map(card).join("");
 
+  // the photos stay in their folder until you open it
   const board = document.getElementById("collage");
-  if (board) { board.innerHTML = collage(); dropIn(board); }
+  const folder = document.querySelector(".folder__btn");
+  if (board && folder) {
+    board.innerHTML = collage();
+    folder.addEventListener("click", () => {
+      const open = folder.getAttribute("aria-expanded") !== "true";
+      folder.setAttribute("aria-expanded", open);
+      folder.parentElement.classList.toggle("is-open", open);
+      if (open) {
+        board.hidden = false;
+        requestAnimationFrame(() => requestAnimationFrame(() => board.classList.add("is-in")));
+        // nudge the page so the photos come into view under the folder
+        const top = board.getBoundingClientRect().top;
+        const by = top - innerHeight * 0.4;
+        if (by > 0) scrollBy({ top: by, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      } else {
+        board.classList.remove("is-in");
+        board.hidden = true;
+      }
+    });
+  }
 
   // 1P walks across under the heading, over and over
   const walk = document.getElementById("walk");
-  if (walk) walk.innerHTML = `<span class="walk__me">${spriteSVG()}</span>`;
+  if (walk) walker(walk, document.getElementById("about-title"));
 
   const l = document.getElementById("logos-l");
   const r = document.getElementById("logos-r");

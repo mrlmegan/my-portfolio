@@ -3,30 +3,35 @@
 //
 // card fields:
 //   slug, kind ("dev" | "design"), flagship (shown on the home page), title, line,
-//   role, team, year, client, disciplines, tags, thumb (custom card image), cover
+//   role, year, client, tags, thumb (custom card image), cover
 //
-// case study: `sections`, in order. the page numbers them after 01 / introduction.
-// a section has a `label` (the small "03 / exploration" line), a `title`, and any of:
+// case study: `sections`, in order. each project tells its own story, so there's no fixed
+// template: dev work leads with the problem and the engineering, design work with the
+// thinking behind it. a section has an optional `label`, a `title`, and any of:
 //   lead          one larger opening sentence
 //   body          paragraphs
-//   points        a list · lists: [{ title, items }]
-//   compare       [{ topic, before, after }]       before → after cards
+//   points        a list
+//   code          { file, text }                    a short code excerpt
+//   steps         [{ title, text }]                 a numbered process
+//   compare       [{ topic, before, after }]        before → after cards
 //   phones        [{ name, before, after }]         phone screens side by side
-//   pages         [{ src, alt }]                    print pages on a rail
+//   pages         [{ src, alt }]                    print pages, fanned out
 //   bento         [[{ src, alt, cap, ar }]]         justified rows, caption under each piece
 //   campaigns     [{ name, note, slides }]          every slide of a carousel, in a row
 //   reels         [{ src, cap, big }]               videos, one larger
 //   series        [{ name, line, tags, widget, data, gallery }]  sub-projects, each with its own piece
 //   video         { src, cap }
-//   polaroids     [{ src, alt, cap }]
+//   polaroids     [{ src, alt }]
 //   thenNow       { then: {...}, now: {...} }
 //   specimen      true                              type + colour sheet (this site)
-//   devices       [{ src, alt, kind }]               laptop / tablet / phone frames
+//   figma         [{ src, alt, cap }]               design frames
+//   devices       [{ src, alt, kind }]              laptop / tablet / phone frames
 //   ratios        [{ name, r: [w, h], icon }]       format sizes drawn to scale
 //   weights       { title, rows: [[label, mb]] }    bars drawn to scale
 //   wip           { title, body }
 //   stats         [[number, label]]
 //   widget        name of an interactive piece in case.js (data: extra fields for it)
+// blocks render in the order they're written.
 
 const img = (path) => `assets/img/${path}`;
 
@@ -37,29 +42,24 @@ export const WORKS = [
     flagship: true,
     title: "menkai website redesign",
     short: "menkai",
-    line: "the first website i built for a commercial client, and the redesign i'm building now with what i've learned since.",
+    line: "a truck dealer's first website, rebuilt two years later in react.",
     role: "original: freelance web developer · redesign: design and front-end",
-    team: "solo",
     year: "2024 · 2026",
     client: "ООО «Мэнкай», novosibirsk",
-    disciplines: "front-end development · ui design",
-    tags: ["html", "css", "javascript", "react", "vite"],
+    tags: ["react 19", "vite", "css modules", "sharp"],
     thumb: img("thumbs/menkai.jpg"),
     cover: { src: img("menkai/redesign-home.jpg"), alt: "Menkai redesign home page with a yellow mining dump truck" },
     status: "the original site was live from june 2024 to 2026. the redesign is my own unofficial concept and hasn't been deployed for the client.",
     theme: { accent: "#e5342b", variant: "browser" },
     sections: [
       {
-        key: "context", label: "context", title: "the problem",
-        lead: "a truck dealer with no website, selling to buyers who only ask for a price once they trust you.",
-        body: [
-          "ооо «мэнкай» sells mining dump trucks, semi-trailers and shipping containers out of novosibirsk. in 2024 they had no website, so i built their first one.",
-          "the visitors are quarries, mining companies and logistics firms. prices are given on request, so the site has one job: help a buyer find the right vehicle, then contact sales.",
-        ],
+        key: "brief", label: "the brief", title: "a dealer with no website.",
+        lead: "buyers are quarries and logistics firms. prices are on request, so the site has one job: show the right truck, then get the buyer to sales.",
+        body: ["in 2024 i hand-coded the company's first site in html, css and vanilla javascript. two years later i went back to rebuild it with what i've learned since."],
       },
       {
-        key: "exploration", label: "exploration", title: "what got in the way",
-        lead: "two years later, i went back through the original site page by page, looking for what slowed buyers down.",
+        key: "audit", label: "audit", title: "what slowed buyers down",
+        lead: "i went through the 2024 site page by page and wrote down every place a buyer could get stuck.",
         compare: [
           { topic: "first screen", before: "a splash screen you had to click through", after: "opens on the trucks and one clear next step" },
           { topic: "contact", before: "a phone number only on the contacts page", after: "“request a price” in the header and on every model, tap-to-call" },
@@ -72,16 +72,42 @@ export const WORKS = [
         ],
       },
       {
-        key: "design", label: "design decisions", title: "design → code",
-        lead: "same company, same trucks, same content. what changed is the order things appear in, how buyers reach sales, and how the specs read on a phone.",
+        key: "architecture", label: "architecture", title: "data, not pages.",
+        lead: "each product page used to be its own hand-copied html file of 250–400 lines. now all eight models share one template and one json file.",
+        points: [
+          "react 19 and vite, react router for pages, css modules on top of one token file for colour, type and spacing",
+          "a script pulled every model out of the old html spec tables into <code>catalog.json</code>. a model page is <code>Product.jsx</code> plus one entry",
+          "the headline numbers are stored as labels and looked up in the full spec sheet, so they can never disagree with the table",
+          "after each build, <code>index.html</code> is copied to <code>404.html</code> so client-side routes survive a refresh on github pages",
+        ],
+        code: {
+          file: "src/lib/catalog.js",
+          text: `/** finds a spec row by its label anywhere in the product's spec groups */
+export function findSpec(product, label) {
+  for (const group of product.specGroups) {
+    const row = group.rows.find((r) => r.label === label)
+    if (row) return row
+  }
+  return null
+}
+
+/** the headline numbers shown at the top of a product page and on cards */
+export const keySpecs = (product) =>
+  product.keySpecs.map((label) => findSpec(product, label)).filter(Boolean)`,
+        },
+      },
+      {
+        key: "design", label: "design → code", title: "same trucks, clearer path.",
+        lead: "each page was redesigned in figma first, then built. drag across the screen to compare 2024 with 2026.",
         devices: [
           { src: img("menkai/redesign-home.jpg"), alt: "The Menkai redesign home page on a laptop", kind: "laptop" },
           { src: img("menkai/redesign-product-mobile.jpg"), alt: "The Menkai redesign model page on a phone", kind: "phone" },
         ],
-        body: ["each page was redesigned in figma first, then built. drag across the screen below to compare 2024 with 2026."],
         widget: "compare",
-        phonesTitle: "now, optimized for mobile",
-        phonesNote: "the 2024 site wasn't built for phones. the home page opened on a paragraph with no way to reach sales, and on model pages the spec table runs off the screen with the drawing sitting on top of it. the redesign stacks the specs and keeps “request a price” within reach.",
+      },
+      {
+        key: "mobile", label: "mobile", title: "now, built for a phone first.",
+        lead: "the 2024 spec table ran off the screen with the drawing on top of it. the redesign was laid out for the phone first, then widened.",
         phones: [
           {
             name: "home",
@@ -93,6 +119,26 @@ export const WORKS = [
             before: { src: img("menkai/original-product-mobile.jpg"), alt: "Original 2024 model page on a phone, with the spec table running off the screen under the drawing" },
             after: { src: img("menkai/redesign-product-mobile.jpg"), alt: "Redesigned Menkai model page on a phone with stacked specs" },
           },
+        ],
+        points: [
+          "each spec group is a native <code>&lt;details&gt;</code> element with the first one open, so long spec tables collapse without any javascript",
+          "spec rows are a two-column css grid (label <code>minmax(10rem, 1fr)</code>, value <code>2fr</code>) that drops to one column under 600px",
+          "on desktop the model summary and the drawing stay sticky while you scroll the specs. under 900px they unstick and the drawing moves above the list",
+          "the nav folds into a menu at 860px, and every button is at least 2.75rem (44px) tall",
+          "phone numbers turn into <code>tel:</code> links through one helper. “request a price” opens an email with the model name already in the subject",
+          "type sizes and gutters use <code>clamp()</code>, so nothing jumps between breakpoints",
+        ],
+      },
+      {
+        key: "performance", label: "performance", title: "140 mb → 3.7 mb.",
+        weights: {
+          title: "the photos, before and after the pipeline",
+          rows: [["every photo, as shot", 140], ["the 44 in use, full size", 70], ["the same 44, resized to webp", 3.7]],
+        },
+        points: [
+          "a node script runs every original through <code>sharp</code>, with settings per type: photos at 1600px and quality 74, the hero at 2400px and 72, line drawings at 1600px and 90",
+          "<code>.rotate()</code> respects each camera's orientation flag, and nothing is ever enlarged",
+          "a manifest maps every output file to its original, so the whole set rebuilds with one command",
         ],
       },
       {
@@ -108,11 +154,7 @@ export const WORKS = [
         ],
       },
       {
-        key: "outcome", label: "outcome", title: "then and now",
-        weights: {
-          title: "the photos, before and after the pipeline",
-          rows: [["every photo, as shot", 140], ["the 44 in use, full size", 70], ["the same 44, resized to webp", 3.7]],
-        },
+        key: "outcome", label: "then and now", title: "two versions, two years apart.",
         thenNow: {
           then: {
             year: "2024", name: "the original", stack: "html · css · vanilla js",
@@ -125,8 +167,8 @@ export const WORKS = [
           now: {
             year: "2026", name: "the redesign", stack: "react 19 · vite · css modules",
             items: [
-              "every model lives in one catalog file, pulled out of the old spec tables with a script",
-              "an image pipeline (sharp) resizes and converts the original photos",
+              "one template and one data file for all eight models",
+              "mobile-first layouts and a contact path on every page",
               "spec mistakes found during the move are noted to confirm with the company, not guessed",
             ],
             stats: [["44", "photos through the pipeline"], ["1", "template for every model"]],
@@ -152,23 +194,20 @@ export const WORKS = [
     slug: "portfolio",
     kind: "dev",
     title: "this portfolio",
-    line: "designed in figma, then hand-coded in html, css and vanilla javascript. no frameworks, no build step.",
+    line: "designed in figma, hand-coded with no framework and no build step.",
     role: "design and development",
-    team: "solo",
     year: "2026",
-    disciplines: "front-end development · interface design",
-    tags: ["figma", "html", "css", "javascript"],
+    tags: ["html", "css", "javascript", "canvas"],
     cover: { src: img("portfolio/home.jpg"), alt: "This portfolio's home page" },
     theme: { accent: "#ea9cc4", variant: "blueprint" },
     sections: [
       {
-        key: "context", label: "context", title: "the brief",
-        lead: "one place for both halves of what i do, where the site itself is proof of the code half.",
+        key: "brief", label: "the brief", title: "the site is the proof.",
+        lead: "one place for both halves of what i do, where the code half is the site you're reading.",
       },
       {
-        key: "design", label: "design decisions", title: "drawn first",
-        lead: "a drafting grid, a cursor that snaps to it, and four typefaces with one job each.",
-        body: ["every page started as a frame in figma. the build follows the frames, then the details got decided in the browser."],
+        key: "design", label: "design", title: "drawn first.",
+        lead: "every page started as a frame in figma: a drafting grid, a cursor that snaps to it, and four typefaces with one job each.",
         figma: [
           { src: img("portfolio/figma-0.jpg"), alt: "Figma frame of the home page hero: &this is my portfolio", cap: "figma · home" },
           { src: img("portfolio/figma-3.jpg"), alt: "Figma frame of a case study page for player select", cap: "figma · case study" },
@@ -177,27 +216,42 @@ export const WORKS = [
         specimen: true,
       },
       {
-        key: "development", label: "development", title: "how it's built",
-        lead: "no framework, no build step: it runs straight from github pages.",
+        key: "grid", label: "the grid", title: "a cursor that snaps.",
+        lead: "the drafting grid and the cursor are drawn on two canvases, not the dom.",
         points: [
-          "the grid and the snapping cursor are drawn on a canvas",
-          "the nav, cards and every case page are rendered from one data file",
-          "reduced-motion support, keyboard focus states and alt text throughout",
+          "one canvas sits behind the page, the other on top with <code>pointer-events: none</code>, so the cursor never blocks a click",
+          "28px cells with a stronger line every fourth; lines near the pointer brighten",
+          "the cursor snaps to the nearest grid point and prints its x / y. <code>mix-blend-mode: difference</code> keeps it visible over light images",
+          "it only replaces the cursor on a mouse or trackpad (<code>pointer: fine</code>). touch screens behave normally",
+          "both canvases scale with <code>devicePixelRatio</code>, capped at 2 to keep redraws cheap",
         ],
+      },
+      {
+        key: "architecture", label: "architecture", title: "one data file.",
+        lead: "no framework, no build step. github pages serves the repo exactly as it is.",
+        points: [
+          "every card and case page is rendered from <code>data.js</code>. a case study is an ordered list of sections, and each section an ordered list of blocks",
+          "plain es modules: the entry script loads only what the page needs",
+          "the 404 page writes its own <code>&lt;base&gt;</code> so styles and links resolve at any depth",
+          "scroll reveals have a failsafe: if the scripts haven't started within 2.5 seconds, everything shows",
+          "reduced-motion support, visible focus states and alt text throughout",
+        ],
+        code: {
+          file: "js/case.js",
+          text: `// blocks render in the order the section lists them
+const keys = Object.keys(section)
+const html = keys.filter((k) => BLOCKS[k]).map((k) => BLOCKS[k]()).join("")`,
+        },
         widget: "blueprint",
       },
       {
-        key: "responsive", label: "responsive", title: "every screen",
-        lead: "checked at 375, 430, 768, 1366 and 1920 pixels wide.",
+        key: "responsive", label: "responsive", title: "every screen.",
+        lead: "checked at 375, 430, 768, 1024, 1366 and 1920 pixels wide.",
         devices: [
           { src: img("portfolio/screen-desktop.jpg"), alt: "The portfolio home page on a laptop", kind: "laptop" },
           { src: img("portfolio/screen-tablet.jpg"), alt: "The portfolio home page on a tablet", kind: "tablet" },
           { src: img("portfolio/screen-phone.jpg"), alt: "The portfolio home page on a phone", kind: "phone" },
         ],
-      },
-      {
-        key: "outcome", label: "outcome", title: "outcome",
-        body: ["the site you're looking at. the commit history shows how it was built, one section at a time."],
       },
     ],
     gallery: [{ src: img("portfolio/screen-desktop.jpg"), alt: "Portfolio home page", cap: "home" }],
@@ -210,28 +264,23 @@ export const WORKS = [
     flagship: true,
     title: "a+ gutter & window cleaning",
     short: "a+",
-    line: "seasonal campaigns, reels, newsletters and print for a local service business in kamloops, bc.",
-    role: "marketing graphic designer · solo designer and content producer",
-    team: "solo, remote",
+    line: "seasonal campaigns, reels and newsletters for a local service business.",
+    role: "marketing graphic designer · solo, remote",
     year: "2026",
     client: "a+ gutter & window cleaning, kamloops",
-    disciplines: "marketing · digital design",
-    tags: ["canva", "capcut", "mailchimp", "meta business suite", "print"],
+    tags: ["canva", "capcut", "mailchimp", "meta business suite"],
     thumb: img("thumbs/aplus.jpg"),
     cover: { src: img("aplus/freeze-1.jpg"), alt: "Beat the freeze carousel cover with icicles hanging from a gutter" },
     theme: { accent: "#f2c94c", variant: "feed" },
     sections: [
       {
-        key: "context", label: "context", title: "the problem",
-        lead: "bookings depend on timing: gutters before the freeze, windows in summer, lights before the holidays.",
-        body: [
-          "a+ has cleaned gutters and windows in kamloops since 2008, for homeowners and commercial clients.",
-          "i'm their only designer, working remotely from first idea to published post.",
-        ],
+        key: "results", label: "results", title: "marketing on a schedule.",
+        lead: "bookings follow the weather: gutters before the freeze, windows in summer, lights before the holidays. every campaign goes out ahead of the season it sells.",
+        stats: [["4,000+", "views on the top reel"], ["1,000", "views in 3 hours on one post, no paid boost"], ["1+", "new piece every two weeks"]],
       },
       {
-        key: "design", label: "design decisions", title: "one message per piece",
-        lead: "every carousel follows the same five beats: the hook, the problem, the fix, the deadline, the ask.",
+        key: "campaigns", label: "campaigns", title: "one message, five beats.",
+        lead: "every carousel follows the same order: the hook, the problem, the fix, the deadline, the ask.",
         campaigns: [
           {
             name: "beat the freeze", note: "turns “clean your gutters” into a deadline you can see: a thermometer at 0°c.",
@@ -256,9 +305,16 @@ export const WORKS = [
         ],
       },
       {
-        key: "exploration", label: "newsletters + posters", title: "the rest of the feed",
-        lead: "mailchimp newsletters for seasonal offers, single-message posters, and print.",
-        // justified rows: every piece in a row shares a height, keeps its own shape (ar = width / height)
+        key: "process", label: "how it runs", title: "posted, measured, re-shared.",
+        points: [
+          "separate instagram and facebook copy for every post, scheduled in meta business suite",
+          "post analytics decide what gets boosted and what gets re-shared",
+          "a shared task tracker with deadlines keeps the bi-weekly cadence",
+        ],
+      },
+      {
+        key: "feed", label: "the feed", title: "one idea per piece.",
+        lead: "mailchimp newsletters for seasonal offers, posters for the feed, covers and print.",
         bento: [
           [
             { src: img("aplus/poster-fire.jpg"), alt: "The fire is out, the dirt isn't. A house under wildfire smoke", cap: "the fire is out, the dirt isn't · the headline does all the work", ar: 1 },
@@ -266,7 +322,7 @@ export const WORKS = [
           ],
           [
             { src: img("aplus/poster-sipping-scrubbing.jpg"), alt: "You: sipping. Us: scrubbing. poster", cap: "you: sipping. us: scrubbing. · the joke sells it", ar: 0.8 },
-            { src: img("aplus/newsletter-summer-glow-up.jpg"), alt: "Your home's summer glow-up newsletter", cap: "summer glow-up newsletter · one seasonal offer, one button", ar: 0.551 },
+            { src: img("aplus/newsletter-summer-glow-up.jpg"), alt: "Your home's summer glow-up newsletter", cap: "summer glow-up newsletter · one offer, one button", ar: 0.551 },
             { src: img("aplus/newsletter-fall-refresh.jpg"), alt: "Give your home a fall refresh newsletter", cap: "fall refresh newsletter · before the weather turns", ar: 0.526 },
           ],
           [
@@ -288,7 +344,7 @@ export const WORKS = [
         },
       },
       {
-        key: "reels", label: "reels", title: "four reels, four styles",
+        key: "reels", label: "reels", title: "four reels, four styles.",
         lead: "concept, filming notes, editing and upload, all in capcut.",
         reels: [
           { src: "assets/video/aplus/reel-1.mp4", cap: "emotional storytelling · seasonal" },
@@ -297,11 +353,6 @@ export const WORKS = [
           { src: "assets/video/aplus/reel-4.mp4", cap: "punchier · trend-based" },
         ],
       },
-      {
-        key: "outcome", label: "outcome", title: "results",
-        body: ["i write separate instagram and facebook copy in meta business suite, use post analytics to decide what to boost and re-share, and keep a bi-weekly publishing cadence through a shared task tracker."],
-        stats: [["4,000+", "views on the top reel"], ["1,000", "views in 3 hours on one post, no paid boost"], ["1+", "new piece every two weeks"]],
-      },
     ],
   },
 
@@ -309,12 +360,11 @@ export const WORKS = [
     slug: "yearbook",
     kind: "design",
     title: "the asu yearbook",
-    line: "two editions for the american school of ulaanbaatar, made as editor-in-chief.",
+    line: "two editions as editor-in-chief, designed like a scrapbook.",
     role: "yearbook editor-in-chief",
-    team: "student media team",
     year: "2023–25",
-    disciplines: "editorial design · team lead",
     tags: ["canva", "editorial design", "team lead"],
+    thumb: img("thumbs/yearbook.jpg"),
     cover: { src: img("yearbook/cover.jpg"), alt: "ASU's 2024-2025 yearbook cover, a sticker collage" },
     theme: { accent: "#f2a93b", variant: "book" },
     scrapbook: [
@@ -327,28 +377,21 @@ export const WORKS = [
     ],
     sections: [
       {
-        key: "context", label: "context", title: "the problem",
-        lead: "a whole year, every class, club and event, and it still has to feel like one book.",
-        body: ["ours was made by students, during the school year, alongside everything else."],
-      },
-      {
-        key: "design", label: "design decisions", title: "the 2024–25 book",
-        lead: "a scrapbook: taped-on portraits, ransom-note headers and hand-drawn doodles.",
-        body: ["a sticker-collage cover, full-bleed section openers, and collage spreads for events like homecoming and pep rally. flip through some spreads below."],
-        points: [
-          "editor-in-chief two years running, as part of the digital media program i co-founded",
-          "in year two, co-taught 24 students and organized them into four production teams: editing, news video, podcast and yearbook",
+        key: "concept", label: "the idea", title: "a year, kept like a scrapbook.",
+        lead: "a yearbook is a pile of small moments, so i made the book look like one: taped-on portraits, cut-out letters and doodles in the margins.",
+        body: [
+          "the cover is a sticker collage. section openers run full-bleed, and event pages are collages of the day.",
         ],
         widget: "book",
       },
       {
-        key: "first", label: "the first edition", title: "the 2023–24 book",
-        wip: { title: "work in progress", body: "photos of the first edition are coming soon." },
+        key: "team", label: "the team", title: "editor-in-chief, twice.",
+        body: ["i led the yearbook two years running, as part of the digital media program i co-founded. in year two i co-taught 24 students and split them into four production teams: editing, news video, podcast and yearbook."],
+        stats: [["139", "pages in 2024–25"], ["2", "editions"], ["24", "students on the team"]],
       },
       {
-        key: "outcome", label: "outcome", title: "outcome",
-        body: ["a 139-page book covering the 2024–25 school year, the second edition i led."],
-        stats: [["139", "pages"], ["2", "editions as editor-in-chief"], ["24", "students on the media team"]],
+        key: "first", label: "2023–24", title: "the first edition",
+        wip: { title: "work in progress", body: "photos of the first edition are coming soon." },
       },
     ],
     spreads: [
@@ -378,23 +421,18 @@ export const WORKS = [
     flagship: true,
     title: "umass design",
     short: "umass design",
-    line: "event graphics and social for a student design club: one visual system, a new theme every event, five formats per graphic.",
+    line: "event graphics for a student design club: a new theme every time, one identity throughout.",
     role: "social media coordinator",
-    team: "umass design (student organization)",
     year: "2026",
-    disciplines: "graphic design · creative direction",
-    tags: ["figma", "canva", "mailchimp", "multi-format"],
+    tags: ["figma", "canva", "mailchimp"],
     thumb: img("thumbs/umass-design.jpg"),
     cover: { src: img("umass/blind-logo-instagram.jpg"), alt: "Blind Logo event Instagram post" },
     theme: { accent: "#9b7fd4", variant: "formats" },
     sections: [
       {
-        key: "context", label: "context", title: "the problem",
-        lead: "every event has its own theme, and every channel wants a different shape.",
-        body: [
-          "i own the club's visual identity and event promotion across instagram, linkedin, discord events and the display boards around campus.",
-          "that's a 4:5 instagram post, a 5:2 discord banner, a 16:9 linkedin cover, and portrait and landscape campus screens, for every event.",
-        ],
+        key: "approach", label: "approach", title: "push the theme, keep the club.",
+        lead: "i like to take each event's theme as far as it'll go without letting go of the club's design identity.",
+        body: ["as the club's social media coordinator, every event gets a graphic, and every graphic gets rebuilt for five places: instagram, discord, linkedin and two kinds of campus screen."],
         ratios: [
           { name: "instagram post", r: [4, 5], icon: "instagram" },
           { name: "discord event", r: [5, 2], icon: "discord" },
@@ -404,35 +442,43 @@ export const WORKS = [
         ],
       },
       {
-        key: "design", label: "design decisions", title: "one system, many themes",
-        lead: "the idea changes every time. the purple, the mark and the date block don't.",
-        body: ["i design each graphic once, then rebuild it for every format instead of cropping, so the title and date stay readable at every size. pick an event and a channel."],
+        key: "process", label: "process", title: "how a graphic gets made.",
+        steps: [
+          { title: "find the reference", text: "a format everyone already knows: a character-select screen, a receipt, a pie chart, a blindfolded bust." },
+          { title: "keep what's fixed", text: "the club's purple, the umass design mark, and the same date, time and room block." },
+          { title: "push everything else", text: "type, texture, layout and colour all bend toward the theme." },
+          { title: "rebuild, don't crop", text: "each format is laid out again so the title and date stay readable at every size." },
+        ],
+      },
+      {
+        key: "style", label: "style", title: "my hand is in the spacing.",
+        lead: "whatever the theme, you can tell it's mine: generous margins, one strong headline, and small type doing the quiet work.",
         widget: "formats",
       },
       {
-        key: "series", label: "the series", title: "a new idea every event",
+        key: "series", label: "the work", title: "a new idea every event.",
         series: [
           {
-            name: "industry panel · player select", year: "nov 2026",
-            line: "three product designers from ark labs, liberty mutual and pixeledge, announced like a video game character-select screen. one character-file layout, reused for every panelist.",
+            name: "industry panel", year: "nov 2026",
+            line: "three product designers from ark labs, liberty mutual and pixeledge, announced like a video game character select. one character-file layout, reused for every panelist.",
             tags: ["event campaign", "templating", "pixel art"],
             accent: "#7ab8e8",
             widget: "select",
             data: {
               roster: [
                 { src: img("umass/meet-the-panelists.jpg"), alt: "Meet the panelists, player select lineup", cap: "lineup" },
-                { src: img("player-select/sahil.jpg"), alt: "Sahil Chaturvedi character file", cap: "1P · sahil" },
-                { src: img("player-select/rowena.jpg"), alt: "Rowena Leung character file", cap: "2P · rowena" },
-                { src: img("player-select/christiana.jpg"), alt: "Christiana Lee character file", cap: "3P · christiana" },
+                { src: img("player-select/sahil.jpg"), alt: "Sahil Chaturvedi character file", cap: "1P" },
+                { src: img("player-select/rowena.jpg"), alt: "Rowena Leung character file", cap: "2P" },
+                { src: img("player-select/christiana.jpg"), alt: "Christiana Lee character file", cap: "3P" },
               ],
               poster: { src: img("player-select/panel.jpg"), alt: "Industry panel poster", cap: "the event poster" },
             },
           },
           {
             name: "$0.00", year: "fall 2026",
-            line: "a “free tools for students” post is usually a grid of logos nobody stops for. here every tool became an itemized receipt with a total of $0.00.",
+            line: "free tools for students, as itemized receipts that always total $0.00. one receipt layout, seven slides.",
             tags: ["info design", "reusable template", "copywriting"],
-            accent: "#f4efe3",
+            accent: "#c9b8f0",
             widget: "deck",
             data: {
               cards: [
@@ -448,7 +494,7 @@ export const WORKS = [
           },
           {
             name: "thanksgiving, in pie charts", year: "nov 2026",
-            line: "a light holiday post that still feels like it came from designers: five slides, one pie chart style, so the joke lands as a set.",
+            line: "a light holiday post that still feels like it came from designers. one chart style across five slides, so the joke lands as a set.",
             tags: ["carousel", "illustration", "data viz"],
             accent: "#c98bdc",
             widget: "deck",
@@ -464,13 +510,13 @@ export const WORKS = [
           },
           {
             name: "lost in translation", year: "nov 2026",
-            line: "a design-to-code challenge that pairs designers with developers. one event, three posts: the event, how the challenge works, and who it's for.",
+            line: "a design-to-code challenge that pairs designers with developers. one event, three posts: the event, how it works, who it's for.",
             tags: ["event series", "layout"],
             accent: "#b9a3e8",
             gallery: [
-              { src: img("posters/lost-in-translation.jpg"), alt: "Lost in Translation event poster", cap: "1 / the event" },
-              { src: img("posters/design-to-code.jpg"), alt: "Design-to-code challenge poster", cap: "2 / the challenge" },
-              { src: img("posters/designers-meet-developers.jpg"), alt: "Designers, meet developers poster", cap: "3 / who it's for" },
+              { src: img("posters/lost-in-translation.jpg"), alt: "Lost in Translation event poster", cap: "the event" },
+              { src: img("posters/design-to-code.jpg"), alt: "Design-to-code challenge poster", cap: "the challenge" },
+              { src: img("posters/designers-meet-developers.jpg"), alt: "Designers, meet developers poster", cap: "who it's for" },
             ],
           },
           {
@@ -487,13 +533,13 @@ export const WORKS = [
         ],
       },
       {
-        key: "reel", label: "motion", title: "a reel for an event that doesn't exist",
+        key: "reel", label: "motion", title: "a reel for an event that doesn't exist.",
         lead: "for my umass design application, i made a short promo reel for a made-up event.",
         video: { src: "assets/video/umass/event-reel.mp4", cap: "event promo reel · made for my application" },
       },
       {
-        key: "recaps", label: "recaps", title: "after the event",
-        lead: "day-of stories, then a recap carousel once it's over. a few from this semester.",
+        key: "recaps", label: "recaps", title: "after the event.",
+        lead: "day-of stories, then a recap carousel once it's over.",
         polaroids: [
           { src: img("umass/photo-whiteboard-title.jpg"), alt: "UMass Design drawn in bubble letters on a whiteboard" },
           { src: img("umass/photo-ui-talk.jpg"), alt: "A member presenting a slide on UI basics" },
@@ -505,13 +551,6 @@ export const WORKS = [
           { src: img("umass/photo-presenting.jpg"), alt: "Two members presenting their whiteboard sketch" },
           { src: img("umass/photo-podium.jpg"), alt: "A member at the podium next to the UMass Design whiteboard" },
           { src: img("umass/photo-drawing.jpg"), alt: "A student drawing a logo on the whiteboard" },
-        ],
-      },
-      {
-        key: "outcome", label: "outcome", title: "results",
-        body: [
-          "i run the club's instagram end to end (feed posts, day-of stories, recap carousels and reposts from partner clubs) and produce a weekly mailchimp newsletter for events and free software for designers.",
-          "cross-posting into other relevant discord servers reached students outside the club.",
         ],
         stats: [["4", "channels per event"], ["5", "formats per graphic"], ["1", "newsletter a week"]],
       },
