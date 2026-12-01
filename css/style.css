@@ -246,7 +246,13 @@ main, footer { position: relative; z-index: 1; }
 .sprite__lids { opacity: 0; animation: lids 3.2s steps(1) infinite; }
 @keyframes lids { 0%, 90% { opacity: 0; } 91%, 95% { opacity: 1; } }
 
-.about__row { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: var(--sp-5) var(--sp-8); align-items: start; margin-top: var(--sp-6); }
+.about__row {
+  display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); grid-template-rows: auto 1fr;
+  grid-template-areas: "card text" "folder text"; gap: var(--sp-4) var(--sp-8); margin-top: var(--sp-6);
+}
+.about__row .char { grid-area: card; }
+.about__row .about__text { grid-area: text; align-self: start; }
+.about__row .folder { grid-area: folder; }
 .about__text { display: grid; gap: var(--sp-4); max-width: 62ch; }
 .about__p { font-size: clamp(16px, 1.3vw, 18px); line-height: 1.7; color: var(--txt-soft); }
 /* character file: four short lines, small */
@@ -255,26 +261,30 @@ main, footer { position: relative; z-index: 1; }
 .char dt { color: var(--pink); }
 .char dd { color: var(--txt-hi); }
 
-/* the photos are in a folder under the character card: click it to open them */
-.about__side { display: flex; flex-direction: column; gap: var(--sp-4); align-self: stretch; }
-.folder {
-  position: relative; flex: 1; display: flex; align-items: center; justify-content: center; gap: var(--sp-3);
-  min-height: 170px; padding: var(--sp-5) var(--sp-4); border: 1px dashed rgba(234, 156, 196, 0.35); border-radius: 10px;
-  background: radial-gradient(circle at 40% 50%, rgba(234, 156, 196, 0.08), transparent 70%);
-}
-.folder__btn { display: inline-flex; flex-direction: column; align-items: center; gap: var(--sp-2); padding: var(--sp-2); border-radius: 12px; }
-.folder__icon { width: 92px; height: auto; overflow: visible; }
+/* the photos are in a folder: a small pile of them under the character card, only the front one opens */
+.folder { position: relative; display: grid; place-items: center; min-height: 190px; }
+.folder__pile { position: absolute; inset: 0; pointer-events: none; }
+.folder__ghost { position: absolute; width: 74px; height: auto; opacity: 0.55; filter: saturate(0.8); }
+.folder__ghost .folder__back { fill: #9e6082; }
+.folder__ghost .folder__front { fill: #c48aa9; }
+.folder__ghost--1 { left: 6%; top: 10%; rotate: -14deg; }
+.folder__ghost--2 { right: 8%; top: 4%; rotate: 9deg; width: 62px; opacity: 0.4; }
+.folder__ghost--3 { left: 14%; bottom: 6%; rotate: 7deg; width: 58px; opacity: 0.4; }
+.folder__ghost--4 { right: 12%; bottom: 14%; rotate: -6deg; width: 68px; }
+.folder:hover .folder__ghost { translate: 0 -3px; transition: translate 0.4s var(--ease); }
+.folder__btn { position: relative; z-index: 1; display: inline-flex; flex-direction: column; align-items: center; gap: var(--sp-2); padding: var(--sp-2); border-radius: 12px; }
+.folder__icon { width: 96px; height: auto; overflow: visible; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.6)); }
 .folder__back { fill: #c97ba3; }
 .folder__paper { fill: #f6eef2; transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .folder__front { fill: var(--pink); transform-origin: 50% 100%; transition: transform 0.45s var(--ease); }
 .folder__btn:hover .folder__paper { transform: translateY(-3px); }
 .folder__btn:hover .folder__front, .folder.is-open .folder__front { transform: skewX(-8deg) scaleY(0.86); }
 .folder.is-open .folder__paper { transform: translateY(-9px); }
-.folder__name { font-size: 12px; color: var(--txt-hi); }
+.folder__name { font-size: 12px; color: var(--txt-hi); background: #000; padding: 1px 6px; border-radius: 4px; }
 .folder.is-open .folder__name { color: var(--pink); }
-.folder__note { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; color: var(--pink); rotate: -6deg; translate: 0 -14px; transition: opacity 0.3s; }
-.folder__note svg { width: 52px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; order: 2; }
-.folder__note .script { font-size: 26px; line-height: 1; }
+.folder__note { position: absolute; z-index: 1; right: 0; top: 50%; display: flex; flex-direction: column; align-items: flex-end; gap: 0; color: var(--pink); rotate: -6deg; translate: 0 -70%; transition: opacity 0.3s; }
+.folder__note svg { width: 48px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.folder__note .script { font-size: 24px; line-height: 1; }
 .folder.is-open .folder__note { opacity: 0; }
 
 /* the senior-page collage, straight on the page, dropped in one polaroid at a time */
@@ -359,7 +369,8 @@ main, footer { position: relative; z-index: 1; }
   .skills__logos svg { width: 32px; height: 32px; }
 }
 @media (max-width: 720px) {
-  .about__row { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); margin-top: var(--sp-5); }
+  .about__row { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "card" "text" "folder"; gap: var(--sp-5); margin-top: var(--sp-5); }
+  .folder { max-width: 360px; width: 100%; justify-self: center; }
   .collage__board { display: none; }
   .collage__phone { display: block; columns: 2; column-gap: 14px; }
   .collage__phone li {
