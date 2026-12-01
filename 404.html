@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <script>
+    // github pages serves this page for any missing url, however deep it is,
+    // so point every relative link (css, js, images, nav) back at the site root
+    (function () {
+      var root = location.pathname.indexOf("/my-portfolio/") === 0 ? "/my-portfolio/" : "/";
+      document.write('<base href="' + root + '">');
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>page not found · megan ulambayar</title>
+  <meta name="description" content="This page doesn't exist. Head back to Megan Ulambayar's portfolio.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Marck+Script&family=Poppins:wght@400;500;600;800&family=Silkscreen&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    document.documentElement.classList.remove("no-js");
+    setTimeout(function () { if (!document.documentElement.classList.contains("reveal-ready")) document.documentElement.classList.add("reveal-off"); }, 2500);
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-page="404">
+  <a class="skip" href="#main">skip to content</a>
+  <div id="site-nav"></div>
+
+  <main id="main">
+    <div class="wrap cs__missing">
+      <p class="cs__crumb mono"><span class="pink">404</span> / page not found</p>
+      <h1 class="cs__h">lost the <span class="nowrap">trail<span class="cursor" aria-hidden="true"></span></span></h1>
+      <p class="cs__tag">this page doesn't exist, or it moved. try one of these instead:</p>
+      <p class="cs__links">
+        <a class="btn btn--fill" href="index.html">home</a>
+        <a class="btn" href="index.html#work">selected work</a>
+        <a class="btn" href="dev.html">dev</a>
+        <a class="btn" href="design.html">design</a>
+      </p>
+    </div>
+  </main>
+
+  <div id="site-footer" data-variant="page"></div>
+</body>
+</html>
