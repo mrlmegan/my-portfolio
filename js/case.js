@@ -24,47 +24,39 @@ export function renderCase() {
   }
 
   document.title = `${w.title} · megan ulambayar`;
+  document.querySelector('meta[name="description"]')?.setAttribute("content", `${w.title}: ${w.line}`);
   document.body.dataset.section = w.kind;
   const i = WORKS.indexOf(w);
   const next = WORKS[(i + 1) % WORKS.length];
-  const [move, ...rest] = w.did;
+
+  // 01 is always the introduction; the rest are numbered in the order they appear
+  const present = ORDER.filter((key) => w.sections?.[key]);
+  const toc = [["intro", "introduction"], ...present.map((key) => [key, LABELS[key]])];
 
   mount.innerHTML = `
     <article class="cs cs--${w.theme.variant}" style="--accent:${w.theme.accent}">
-      <header class="cs__head wrap">
+      <header class="cs__head wrap" id="s-intro">
         <p class="cs__crumb mono" data-reveal><a href="${w.kind}.html">${w.kind}</a> / ${w.slug}.case</p>
-        <h1 class="cs__h" data-reveal="60">${w.title}<span class="cursor" aria-hidden="true"></span></h1>
+        <h1 class="cs__h" data-reveal="60">${withCursor(w.title)}</h1>
         <p class="cs__tag" data-reveal="120">${w.line}</p>
-        <dl class="cs__meta mono" data-reveal="180">
-          <div><dt>role</dt><dd>${w.role}</dd></div>
-          ${w.client ? `<div><dt>client</dt><dd>${w.client}</dd></div>` : ""}
-          <div><dt>year</dt><dd>${w.year}</dd></div>
-          <div><dt>tools</dt><dd>${w.tags.join(" · ")}</dd></div>
+        <dl class="cs__meta" data-reveal="180">
+          ${meta("role", w.role)}
+          ${meta("team", w.team)}
+          ${meta("client", w.client)}
+          ${meta("year", w.year)}
+          ${meta("disciplines", w.disciplines)}
+          ${meta("tools", w.tags.join(" · "))}
         </dl>
+        ${w.status ? `<p class="cs__status" data-reveal="200"><span class="cs__status-tag mono">status</span>${w.status}</p>` : ""}
+        <nav class="cs__toc mono" aria-label="on this page" data-reveal="220">
+          <ol>${toc.map(([key, label], k) => `<li><a href="#s-${key}"><span>${pad(k + 1)}</span>${label}</a></li>`).join("")}</ol>
+        </nav>
       </header>
 
-      <section class="cs__stage wrap" aria-label="interactive preview" data-reveal></section>
-
-      <section class="cs__cards wrap" aria-label="summary">
-        <div class="cs__card" data-reveal><h2>the problem</h2><p>${w.brief}</p></div>
-        <div class="cs__card" data-reveal="80"><h2>the move</h2><p>${move}</p></div>
-        <div class="cs__card cs__card--hi" data-reveal="160"><h2>the result</h2><p>${w.result}</p></div>
-      </section>
-
-      ${w.stats ? `
-      <section class="cs__stats wrap" aria-label="numbers">
-        ${w.stats.map(([n, l], k) => `
-          <div class="cs__stat" data-reveal="${k * 80}"><b data-count="${n}">${n}</b><span>${l}</span></div>`).join("")}
-      </section>` : ""}
-
-      ${rest.length ? `
-      <section class="cs__sec wrap">
-        <div data-reveal><span class="cs__n mono">01</span><h2 class="cs__sh">what i did</h2></div>
-        <ol class="cs__did" data-reveal="80">${rest.map((d) => `<li>${d}</li>`).join("")}</ol>
-      </section>` : ""}
+      ${present.map((key, k) => section(w, key, w.sections[key], k + 2)).join("")}
 
       ${w.links ? `
-      <p class="cs__links wrap" data-reveal>${w.links.map((l) => `<a class="btn" href="${l.href}" target="_blank" rel="noopener noreferrer">${l.label} <span class="arrow" aria-hidden="true">↗</span></a>`).join("")}</p>` : ""}
+      <p class="cs__links wrap" data-reveal>${w.links.map((l) => `<a class="btn" href="${l.href}" target="_blank" rel="noopener noreferrer">${l.label} <span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>`).join("")}</p>` : ""}
 
       <a class="cs__next wrap" href="work.html?p=${next.slug}" data-reveal>
         <span><small class="mono">next: ${pad(WORKS.indexOf(next) + 1)} / ${next.slug}.case</small><strong>${next.title}</strong></span>
@@ -73,9 +65,78 @@ export function renderCase() {
     </article>`;
 
   const stage = $(".cs__stage", mount);
-  (WIDGETS[w.widget] || WIDGETS.gallery)(stage, w);
+  if (stage) (WIDGETS[w.widget] || WIDGETS.gallery)(stage, w);
   countUp($$("[data-count]", mount));
   return w;
+}
+
+const ORDER = ["context", "exploration", "design", "development", "outcome"];
+const LABELS = {
+  context: "context",
+  exploration: "exploration",
+  design: "design decisions",
+  development: "development",
+  outcome: "outcome",
+};
+
+// keep the blinking cursor glued to the last word so it never wraps onto its own line
+function withCursor(title) {
+  const k = title.lastIndexOf(" ");
+  return `${title.slice(0, k + 1)}<span class="nowrap">${title.slice(k + 1)}<span class="cursor" aria-hidden="true"></span></span>`;
+}
+
+const meta = (label, value) => (value ? `<div><dt class="mono">${label}</dt><dd>${value}</dd></div>` : "");
+
+function section(w, key, s, n) {
+  const id = `s-${key}`;
+  const list = (items) => `<ul class="cs__list">${items.map((p) => `<li>${p}</li>`).join("")}</ul>`;
+  const links = (s.links || []).map(bySlug).filter(Boolean);
+  return `
+    <section class="cs__sec wrap" id="${id}" aria-labelledby="${id}-h">
+      <header class="cs__sec-head" data-reveal>
+        <p class="cs__n mono">${pad(n)} / ${LABELS[key]}</p>
+        <h2 class="cs__sh" id="${id}-h">${s.title}</h2>
+      </header>
+      <div class="cs__body" data-reveal="80">
+        ${(s.body || []).map((p) => `<p>${p}</p>`).join("")}
+        ${s.points ? `${s.pointsTitle ? `<h3 class="cs__lt mono">${s.pointsTitle}</h3>` : ""}${list(s.points)}` : ""}
+        ${(s.lists || []).map((l) => `<h3 class="cs__lt mono">${l.title}</h3>${list(l.items)}`).join("")}
+      </div>
+
+      ${s.table ? `
+      <div class="cs__wide cs__table-wrap" data-reveal>
+        <table class="cs__table">
+          <thead><tr><th scope="col">${(s.tableHead || ["before", "after"])[0]}</th><th scope="col">${(s.tableHead || ["before", "after"])[1]}</th></tr></thead>
+          <tbody>${s.table.map(([a, b]) => `<tr><td data-label="${(s.tableHead || ["before"])[0]}">${a}</td><td data-label="${(s.tableHead || ["", "after"])[1]}">${b}</td></tr>`).join("")}</tbody>
+        </table>
+      </div>` : ""}
+
+      ${s.widget ? `<div class="cs__wide cs__stage" data-reveal></div>` : ""}
+
+      ${s.gallery ? `
+      <ul class="cs__wide cs__gallery" data-reveal>
+        ${s.gallery.map((g) => `
+          <li><button type="button" data-zoom="${g.src}" data-alt="${g.alt}" aria-label="enlarge: ${g.alt}">
+            <img src="${g.src}" alt="${g.alt}" loading="lazy"><span class="mono">${g.cap}</span>
+          </button></li>`).join("")}
+      </ul>` : ""}
+
+      ${links.length ? `
+      <ul class="cs__wide cs__related" data-reveal>
+        ${links.map((r) => `
+          <li><a href="work.html?p=${r.slug}">
+            <span class="cs__related-img"><img src="${r.cover.src}" alt="" loading="lazy"></span>
+            <strong>${r.title}</strong><span>${r.line}</span>
+            <span class="cs__related-go mono">view case study <span aria-hidden="true">→</span></span>
+          </a></li>`).join("")}
+      </ul>` : ""}
+
+      ${s.stats ? `
+      <div class="cs__wide cs__stats">
+        ${s.stats.map(([num, l], k) => `
+          <div class="cs__stat" data-reveal="${k * 80}"><b data-count="${num}">${num}</b><span>${l}</span></div>`).join("")}
+      </div>` : ""}
+    </section>`;
 }
 
 function escape(s) {
@@ -91,7 +152,7 @@ function countUp(els) {
       io.unobserve(e.target);
       const raw = e.target.dataset.count;
       const m = raw.match(/^(\D*)([\d,]+)(.*)$/);
-      if (!m || raw.includes("–")) continue;
+      if (!m || /[–→]/.test(raw)) continue;
       const [, pre, num, post] = m;
       const end = Number(num.replace(/,/g, ""));
       const t0 = performance.now();
@@ -118,34 +179,67 @@ const WIDGETS = {
       <button type="button" data-zoom="${g.src}" data-alt="${g.alt}"><img src="${g.src}" alt="${g.alt}" loading="lazy"><span class="mono">${g.cap}</span></button>`).join("")}</div>`;
   },
 
-  // menkai: a browser frame you can switch between pages
-  device(stage, w) {
-    const shots = w.gallery;
+  // menkai: before/after slider. pointer drag on the frame (vertical scroll still
+  // works on phones), plus a real range input for keyboards and screen readers
+  compare(stage, w) {
+    const { before, after } = w.compare;
     stage.innerHTML = `
-      <div class="w-device">
-        <div class="w-device__tabs" role="tablist" aria-label="view">
-          ${shots.map((s, k) => `<button role="tab" type="button" aria-selected="${k === 0}" data-k="${k}">${s.cap}</button>`).join("")}
+      <div class="w-compare">
+        <div class="w-seg" role="group" aria-label="page">
+          ${w.pairs.map((p, k) => `<button type="button" data-pair="${k}" aria-pressed="${k === 0}">${p.name}</button>`).join("")}
         </div>
-        <div class="w-device__frame" data-device="desktop">
-          <div class="w-device__bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono">мэнкай — ${shots[0].cap}</span></div>
-          <div class="w-device__screen"><img src="${shots[0].src}" alt="${shots[0].alt}"></div>
+        <div class="w-compare__frame" style="--x:50%">
+          <img class="w-compare__after" src="${w.pairs[0].after}" alt="${w.pairs[0].afterAlt}" draggable="false">
+          <div class="w-compare__before"><img src="${w.pairs[0].before}" alt="${w.pairs[0].beforeAlt}" draggable="false"></div>
+          <span class="w-compare__label w-compare__label--before mono">${before.label}</span>
+          <span class="w-compare__label w-compare__label--after mono">${after.label}</span>
+          <span class="w-compare__handle" aria-hidden="true"><span>‹ ›</span></span>
+          <input class="w-compare__range" type="range" min="0" max="100" value="50" aria-label="how much of the original to show, the rest is the redesign">
         </div>
-        <p class="w-hint mono">click a tab · the site was hand-coded in 2024, these are screenshots of it</p>
+        <p class="w-hint mono">drag the handle · or tab to it and use ← →</p>
+        ${w.phones ? `
+        <div class="w-compare__phones">
+          ${w.phones.map((p) => `
+            <figure>
+              <button type="button" class="w-compare__phone" data-zoom="${p.src}" data-alt="${p.alt}" aria-label="enlarge: ${p.alt}"><img src="${p.src}" alt="${p.alt}" loading="lazy"></button>
+              <figcaption class="mono">${p.cap}</figcaption>
+            </figure>`).join("")}
+          <p class="w-compare__note">on a phone, the redesign stacks the specs into label and value pairs and keeps “request a price” and tap-to-call within reach.</p>
+        </div>` : ""}
       </div>`;
-    const frame = $(".w-device__frame", stage);
-    const img = $("img", frame);
-    const label = $(".w-device__bar span", frame);
-    $$("[role=tab]", stage).forEach((tab) => tab.addEventListener("click", () => {
-      const s = shots[tab.dataset.k];
-      $$("[role=tab]", stage).forEach((t) => t.setAttribute("aria-selected", t === tab));
-      frame.classList.add("is-swapping");
-      setTimeout(() => {
-        frame.dataset.device = s.device;
-        img.src = s.src;
-        img.alt = s.alt;
-        label.textContent = `мэнкай — ${s.cap}`;
-        frame.classList.remove("is-swapping");
-      }, reduceMotion ? 0 : 180);
+
+    const frame = $(".w-compare__frame", stage);
+    const range = $(".w-compare__range", frame);
+    const [imgAfter, imgBefore] = [$(".w-compare__after", frame), $(".w-compare__before img", frame)];
+    const set = (pct) => {
+      const v = Math.max(0, Math.min(100, pct));
+      frame.style.setProperty("--x", `${v}%`);
+      range.value = Math.round(v);
+    };
+    range.addEventListener("input", () => set(+range.value));
+
+    let dragging = false;
+    const fromEvent = (e) => {
+      const r = frame.getBoundingClientRect();
+      set(((e.clientX - r.left) / r.width) * 100);
+    };
+    frame.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      frame.setPointerCapture(e.pointerId);
+      fromEvent(e);
+    });
+    frame.addEventListener("pointermove", (e) => { if (dragging) fromEvent(e); });
+    const stop = () => { dragging = false; };
+    frame.addEventListener("pointerup", stop);
+    frame.addEventListener("pointercancel", stop);
+
+    $$("[data-pair]", stage).forEach((b) => b.addEventListener("click", () => {
+      const p = w.pairs[+b.dataset.pair];
+      $$("[data-pair]", stage).forEach((x) => x.setAttribute("aria-pressed", x === b));
+      imgAfter.src = p.after;
+      imgAfter.alt = p.afterAlt;
+      imgBefore.src = p.before;
+      imgBefore.alt = p.beforeAlt;
     }));
   },
 
