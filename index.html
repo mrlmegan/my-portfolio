@@ -65,36 +65,46 @@
           <a href="design.html">all design →</a>
         </p>
       </div>
-      <p class="section-sub" data-reveal="60">three projects, start to finish. each one has a full case study: the problem, the decisions and how it turned out.</p>
       <ol class="fcards" id="selected-list"></ol>
     </section>
 
-    <section class="about wrap" id="about" aria-labelledby="about-title">
-      <p class="kicker mono" data-reveal>02 / about</p>
-      <div class="about__grid">
-        <div class="about__side">
-          <p class="about__label script" data-reveal>i am...</p>
-          <p class="about__cap" data-reveal="60">the short version, written the way i think.</p>
-          <div class="about__photo" data-reveal="120">
-            <span class="badge">1P</span>
-            <img src="assets/img/about/megan.jpg" alt="Portrait of Megan Ulambayar" width="640" height="640" loading="lazy">
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <p class="kicker mono" data-reveal>02 / about</p>
+        <div class="about__intro">
+          <div class="about__title">
+            <p class="about__label script" data-reveal>i am...</p>
+            <h2 class="about__h" id="about-title" data-reveal="60">i'm megan<span class="pink">.</span></h2>
           </div>
+          <aside class="char" data-reveal="120" aria-label="character file">
+            <div class="char__tile" id="sprite"></div>
+            <dl class="char__dl mono">
+              <div><dt>1P</dt><dd>megan</dd></div>
+              <div><dt>class</dt><dd>designer who codes</dd></div>
+              <div><dt>guild</dt><dd>umass amherst · cs '29</dd></div>
+              <div><dt>quest</dt><dd>internships · freelance</dd></div>
+            </dl>
+          </aside>
         </div>
-
-        <div class="about__main">
-          <h2 class="about__h" id="about-title" data-reveal>i'm megan<span class="pink">.</span></h2>
+        <div class="about__cols">
           <p class="about__p" data-reveal="80">
             the first time i built a website, i split my screen in two and watched every line i typed show up on the page.
             i've been chasing that feeling since: code that becomes something a person can look at, use, and feel something about.
           </p>
-          <p class="about__p" data-reveal="140">
+          <p class="about__p" data-reveal="160">
             i'm a computer science student at umass amherst (class of 2029), working where engineering meets design.
             before cs, i spent years making things for real audiences: i co-founded my high school's digital media program,
             grew its channels by 2,000+ followers and edited two yearbooks. now i run design and social for umass design
             and a small business in british columbia.
           </p>
+        </div>
+      </div>
 
-          <figure class="code" data-reveal="200">
+      <div class="collage" id="collage" role="img" aria-label="a collage of polaroids from my yearbook senior page: family, friends, a lantern-lit street at night, signed megan ulambayar"></div>
+
+      <div class="skills wrap">
+        <ul class="skills__logos skills__logos--l" id="logos-l" aria-hidden="true"></ul>
+          <figure class="code" data-reveal>
             <figcaption class="code__bar mono"><i></i><i></i><i></i><span>skills.ts</span></figcaption>
 <pre class="mono" tabindex="0" aria-label="skills, grouped by type"><code><span class="k">const</span> skills = {
   development: {
@@ -119,10 +129,10 @@
               <span><i class="s t3">"abc"</i> exploring</span>
             </p>
           </figure>
-        </div>
+        <ul class="skills__logos skills__logos--r" id="logos-r" aria-hidden="true"></ul>
       </div>
 
-      <div class="quest">
+      <div class="quest wrap">
         <div class="quest__head" data-reveal>
           <h3 class="pixel h-section">&gt; experience unlocked</h3>
           <span class="quest__sub mono">work · leadership · honors</span>
@@ -199,24 +209,13 @@
               </div>
               <p class="quest__org">“from seeds to stars: confronting colonial legacy in the age of space exploration”</p>
               <ul class="quest__wins mono" aria-label="outcomes"><li>top 0.25% of entrants</li></ul>
-              <a class="quest__link mono" href="https://www.dropbox.com/scl/fi/zcfnjkbx0tpa12ra2h7zc/Rethink-4016989471.pdf?rlkey=zawn8qsuodqllmndxpqjffnqj&amp;st=0aaxdftm&amp;dl=0" target="_blank" rel="noopener noreferrer">read the essay <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+              <a class="quest__link mono" href="assets/docs/rethink-essay.pdf" target="_blank" rel="noopener noreferrer">read the essay (pdf) <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
             </li>
           </ol>
         </div>
       </div>
     </section>
 
-    <section class="side wrap" aria-labelledby="side-title">
-      <div class="section-head" data-reveal>
-        <div>
-          <p class="kicker mono">03 / side quests</p>
-          <h2 class="pixel h-section" id="side-title">&gt; side quests</h2>
-        </div>
-        <p class="section-head__links mono"><a href="design.html">all design →</a></p>
-      </div>
-      <p class="section-sub" data-reveal="60">smaller one-offs, separate from the case studies above: event posters for umass design and a logo contest entry. no write-up, just the work.</p>
-      <ul class="pst-grid" id="side-quests"></ul>
-    </section>
   </main>
 
   <div id="site-footer" data-variant="home"></div>
