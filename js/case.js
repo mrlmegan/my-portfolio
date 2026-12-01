@@ -1,5 +1,5 @@
-// work.html?p=<slug> — one template, every project gets its own accent,
-// layout variant and a small interactive piece (see WIDGETS below)
+// work.html?p=<slug> — one template. each project gets its own accent, a title
+// treatment, and the blocks its sections ask for (see the schema in data.js)
 import { WORKS, bySlug } from "./data.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -29,17 +29,14 @@ export function renderCase() {
   const i = WORKS.indexOf(w);
   const next = WORKS[(i + 1) % WORKS.length];
 
-  // 01 is always the introduction; the rest are numbered in the order they appear
-  const present = ORDER.filter((key) => w.sections?.[key]);
-  const toc = [["intro", "introduction"], ...present.map((key) => [key, LABELS[key]])];
-
   mount.innerHTML = `
     <article class="cs cs--${w.theme.variant}" style="--accent:${w.theme.accent}">
       <header class="cs__head wrap" id="s-intro">
-        <p class="cs__crumb mono" data-reveal><a href="${w.kind}.html">${w.kind}</a> / ${w.slug}.case</p>
-        <h1 class="cs__h" data-reveal="60">${withCursor(w.title)}</h1>
-        <p class="cs__tag" data-reveal="120">${w.line}</p>
-        <dl class="cs__meta" data-reveal="180">
+        <p class="cs__n mono" data-reveal>01 / introduction</p>
+        <p class="cs__crumb mono" data-reveal="40"><a href="${w.kind}.html">${w.kind}</a> / ${w.slug}.case</p>
+        <h1 class="cs__h" data-reveal="80">${withCursor(w.title)}</h1>
+        <p class="cs__tag" data-reveal="140">${w.line}</p>
+        <dl class="cs__meta" data-reveal="200">
           ${meta("role", w.role)}
           ${meta("team", w.team)}
           ${meta("client", w.client)}
@@ -47,37 +44,34 @@ export function renderCase() {
           ${meta("disciplines", w.disciplines)}
           ${meta("tools", w.tags.join(" · "))}
         </dl>
-        ${w.status ? `<p class="cs__status" data-reveal="200"><span class="cs__status-tag mono">status</span>${w.status}</p>` : ""}
-        <nav class="cs__toc mono" aria-label="on this page" data-reveal="220">
-          <ol>${toc.map(([key, label], k) => `<li><a href="#s-${key}"><span>${pad(k + 1)}</span>${label}</a></li>`).join("")}</ol>
-        </nav>
+        ${w.status ? `<p class="cs__status" data-reveal="240"><span class="cs__status-tag mono">status</span>${w.status}</p>` : ""}
       </header>
 
-      ${present.map((key, k) => section(w, key, w.sections[key], k + 2)).join("")}
+      ${w.scrapbook ? scrapbook(w.scrapbook) : ""}
+
+      ${w.sections.map((s, k) => section(w, s, k + 2)).join("")}
 
       ${w.links ? `
       <p class="cs__links wrap" data-reveal>${w.links.map((l) => `<a class="btn" href="${l.href}" target="_blank" rel="noopener noreferrer">${l.label} <span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>`).join("")}</p>` : ""}
 
       <a class="cs__next wrap" href="work.html?p=${next.slug}" data-reveal>
-        <span><small class="mono">next: ${pad(WORKS.indexOf(next) + 1)} / ${next.slug}.case</small><strong>${next.title}</strong></span>
+        <span><small class="mono">next: ${next.slug}.case</small><strong>${next.title}</strong></span>
         <span class="cs__arrow" aria-hidden="true">&gt;</span>
       </a>
     </article>`;
 
-  const stage = $(".cs__stage", mount);
-  if (stage) (WIDGETS[w.widget] || WIDGETS.gallery)(stage, w);
+  // interactive pieces: each stage names its widget and where its data lives
+  $$("[data-widget]", mount).forEach((stage) => {
+    const s = w.sections[+stage.dataset.sec];
+    const data = stage.dataset.ser ? s.series[+stage.dataset.ser].data : s.data;
+    WIDGETS[stage.dataset.widget]?.(stage, w, data || {});
+  });
+  initFlip(mount);
+  initReels(mount);
   countUp($$("[data-count]", mount));
+  litLeads($$(".cs__lead", mount));
   return w;
 }
-
-const ORDER = ["context", "exploration", "design", "development", "outcome"];
-const LABELS = {
-  context: "context",
-  exploration: "exploration",
-  design: "design decisions",
-  development: "development",
-  outcome: "outcome",
-};
 
 // keep the blinking cursor glued to the last word so it never wraps onto its own line
 function withCursor(title) {
@@ -86,62 +80,280 @@ function withCursor(title) {
 }
 
 const meta = (label, value) => (value ? `<div><dt class="mono">${label}</dt><dd>${value}</dd></div>` : "");
+const list = (items) => `<ul class="cs__list">${items.map((p) => `<li>${p}</li>`).join("")}</ul>`;
+const zoom = (g, inner, cls = "") =>
+  `<button type="button" class="${cls}" data-zoom="${g.src}" data-alt="${g.alt}" aria-label="enlarge: ${g.alt}">${inner}</button>`;
 
-function section(w, key, s, n) {
-  const id = `s-${key}`;
-  const list = (items) => `<ul class="cs__list">${items.map((p) => `<li>${p}</li>`).join("")}</ul>`;
-  const links = (s.links || []).map(bySlug).filter(Boolean);
+function section(w, s, n) {
+  const id = `s-${s.key}`;
+  const idx = w.sections.indexOf(s);
+  const hasBody = s.body || s.points || s.lists;
   return `
-    <section class="cs__sec wrap" id="${id}" aria-labelledby="${id}-h">
-      <header class="cs__sec-head" data-reveal>
-        <p class="cs__n mono">${pad(n)} / ${LABELS[key]}</p>
+    <section class="cs__sec" id="${id}" aria-labelledby="${id}-h">
+      <header class="cs__sec-head wrap" data-reveal>
+        <p class="cs__n mono">${pad(n)} / ${s.label}</p>
         <h2 class="cs__sh" id="${id}-h">${s.title}</h2>
+        ${s.lead ? `<p class="cs__lead">${s.lead}</p>` : ""}
       </header>
-      <div class="cs__body" data-reveal="80">
-        ${(s.body || []).map((p) => `<p>${p}</p>`).join("")}
-        ${s.points ? `${s.pointsTitle ? `<h3 class="cs__lt mono">${s.pointsTitle}</h3>` : ""}${list(s.points)}` : ""}
-        ${(s.lists || []).map((l) => `<h3 class="cs__lt mono">${l.title}</h3>${list(l.items)}`).join("")}
-      </div>
 
-      ${s.table ? `
-      <div class="cs__wide cs__table-wrap" data-reveal>
-        <table class="cs__table">
-          <thead><tr><th scope="col">${(s.tableHead || ["before", "after"])[0]}</th><th scope="col">${(s.tableHead || ["before", "after"])[1]}</th></tr></thead>
-          <tbody>${s.table.map(([a, b]) => `<tr><td data-label="${(s.tableHead || ["before"])[0]}">${a}</td><td data-label="${(s.tableHead || ["", "after"])[1]}">${b}</td></tr>`).join("")}</tbody>
-        </table>
+      ${hasBody ? `
+      <div class="cs__body wrap" data-reveal>
+        ${(s.body || []).map((p) => `<p>${p}</p>`).join("")}
+        ${s.points ? list(s.points) : ""}
+        ${(s.lists || []).map((l) => `<h3 class="cs__lt mono">${l.title}</h3>${list(l.items)}`).join("")}
       </div>` : ""}
 
-      ${s.widget ? `<div class="cs__wide cs__stage" data-reveal></div>` : ""}
-
-      ${s.gallery ? `
-      <ul class="cs__wide cs__gallery" data-reveal>
-        ${s.gallery.map((g) => `
-          <li><button type="button" data-zoom="${g.src}" data-alt="${g.alt}" aria-label="enlarge: ${g.alt}">
-            <img src="${g.src}" alt="${g.alt}" loading="lazy"><span class="mono">${g.cap}</span>
-          </button></li>`).join("")}
-      </ul>` : ""}
-
-      ${links.length ? `
-      <ul class="cs__wide cs__related" data-reveal>
-        ${links.map((r) => `
-          <li><a href="work.html?p=${r.slug}">
-            <span class="cs__related-img"><img src="${r.cover.src}" alt="" loading="lazy"></span>
-            <strong>${r.title}</strong><span>${r.line}</span>
-            <span class="cs__related-go mono">view case study <span aria-hidden="true">→</span></span>
-          </a></li>`).join("")}
-      </ul>` : ""}
+      ${s.compare ? compareCards(s.compare) : ""}
+      ${s.campaigns ? campaigns(s.campaigns) : ""}
+      ${s.figma ? figma(s.figma) : ""}
+      ${s.specimen ? specimen() : ""}
+      ${s.widget ? `<div class="cs__stage wrap" data-widget="${s.widget}" data-sec="${idx}" data-reveal></div>` : ""}
+      ${s.phones ? phones(s) : ""}
+      ${s.pages ? pages(s.pages) : ""}
+      ${s.bento ? bento(s.bento, s.flip, s.solo) : ""}
+      ${s.reels ? reels(s.reels) : ""}
+      ${s.series ? series(s.series, idx) : ""}
+      ${s.video ? video(s.video) : ""}
+      ${s.polaroids ? polaroids(s.polaroids) : ""}
+      ${s.devices ? devices(s.devices) : ""}
+      ${s.thenNow ? thenNow(s.thenNow) : ""}
+      ${s.wip ? `<div class="wip wrap" data-reveal><span class="wip__tag mono">${s.wip.title}</span><p>${s.wip.body}</p><span class="wip__bar" aria-hidden="true"><i></i></span></div>` : ""}
 
       ${s.stats ? `
-      <div class="cs__wide cs__stats">
+      <div class="cs__stats wrap">
         ${s.stats.map(([num, l], k) => `
-          <div class="cs__stat" data-reveal="${k * 80}"><b data-count="${num}">${num}</b><span>${l}</span></div>`).join("")}
+          <div class="cs__stat" data-reveal="${k * 90}"><b data-count="${num}">${num}</b><span>${l}</span></div>`).join("")}
       </div>` : ""}
     </section>`;
+}
+
+/* ------------------------------------------------------------------ */
+/* blocks                                                             */
+/* ------------------------------------------------------------------ */
+
+// before → after, one card per problem
+function compareCards(rows) {
+  return `
+    <ol class="cmp wrap">
+      ${rows.map((r, k) => `
+        <li class="cmp__card" data-reveal="${(k % 2) * 80}">
+          <p class="cmp__topic mono"><span>${pad(k + 1)}</span>${r.topic}</p>
+          <p class="cmp__row cmp__row--then"><span class="cmp__k mono">2024</span><span>${r.before}</span></p>
+          <p class="cmp__row cmp__row--now"><span class="cmp__k mono">2026</span><span>${r.after}</span></p>
+        </li>`).join("")}
+    </ol>`;
+}
+
+// a carousel laid out flat: every slide visible, in order, captioned
+function campaigns(list) {
+  return list.map((c) => `
+    <div class="camp wrap" data-reveal>
+      <div class="camp__head">
+        <h3 class="camp__name">${c.name}</h3>
+        <p class="camp__note">${c.note}</p>
+      </div>
+      <ol class="camp__slides">
+        ${c.slides.map((sl, k) => `
+          <li class="cs__media">
+            ${zoom(sl, `<img src="${sl.src}" alt="${sl.alt}" loading="lazy">`)}
+            <p class="camp__cap mono"><span>${k + 1}</span>${sl.cap}</p>
+          </li>`).join("")}
+      </ol>
+    </div>`).join("");
+}
+
+function figma(frames) {
+  return `
+    <div class="figma wrap">
+      ${frames.map((f, k) => `
+        <figure class="figma__frame cs__media" data-reveal="${k * 80}">
+          <span class="figma__bar mono" aria-hidden="true"><i></i>${f.cap}</span>
+          ${zoom(f, `<img src="${f.src}" alt="${f.alt}" loading="lazy">`)}
+        </figure>`).join("")}
+    </div>`;
+}
+
+function specimen() {
+  const type = [
+    ["poppins", "the voice", "&this is my portfolio", "font-weight:800;letter-spacing:-.04em"],
+    ["silkscreen", "section heads", "> selected works", "font-family:var(--pixel)"],
+    ["marck script", "the hand", "сайн байна уу,", "font-family:var(--script);color:var(--pink)"],
+    ["jetbrains mono", "labels + code", "01 / introduction", "font-family:var(--mono)"],
+  ];
+  const colours = [["pink", "#ea9cc4", "anything you can click"], ["baby blue", "#a9d2f2", "tools + code"], ["charcoal", "#101012", "panels"], ["black", "#000000", "the page"]];
+  return `
+    <div class="spec wrap">
+      <ul class="spec__type">
+        ${type.map(([n, job, sample, css], k) => `
+          <li data-reveal="${k * 70}"><span class="spec__sample" style="${css}">${sample}</span><span class="spec__name mono">${n} · ${job}</span></li>`).join("")}
+      </ul>
+      <ul class="spec__col">
+        ${colours.map(([n, hex, job], k) => `
+          <li data-reveal="${k * 70}"><span class="spec__chip" style="background:${hex}"></span><span class="mono">${n}<br><small>${hex} · ${job}</small></span></li>`).join("")}
+      </ul>
+    </div>`;
+}
+
+// phones side by side, 2024 next to 2026. no slider: just look.
+function phones(s) {
+  return `
+    <div class="phn wrap">
+      ${s.phonesTitle ? `<h3 class="phn__title" data-reveal>${s.phonesTitle}</h3>` : ""}
+      <div class="phn__grid">
+        ${s.phones.map((p) => `
+          <div class="phn__pair" data-reveal>
+            ${["before", "after"].map((side) => `
+              <figure class="phn__fig phn__fig--${side} cs__media">
+                ${zoom(p[side], `<span class="phn__screen"><img src="${p[side].src}" alt="${p[side].alt}" loading="lazy"></span>`, "phn__phone")}
+                <figcaption class="mono"><b>${side === "before" ? "2024" : "2026"}</b> ${p.name}</figcaption>
+              </figure>`).join("")}
+          </div>`).join("")}
+      </div>
+      ${s.phonesNote ? `<p class="phn__note" data-reveal>${s.phonesNote}</p>` : ""}
+    </div>`;
+}
+
+// print pages, fanned out like they're on a table
+function pages(list) {
+  return `
+    <ol class="pages wrap" style="--n:${list.length}">
+      ${list.map((p, k) => `
+        <li class="pages__p" style="--k:${k}" data-reveal="${k * 70}">
+          ${zoom(p, `<img src="${p.src}" alt="${p.alt}" loading="lazy">`)}
+        </li>`).join("")}
+    </ol>`;
+}
+
+// justified rows: pieces in a row share a height and keep their own shape
+function bento(rows, flip, solo) {
+  const item = (g, k) => g.flip ? `
+        <li class="bento__i" style="--ar:${g.ar}" data-reveal="${k * 70}">
+          <button class="w-flip" type="button" aria-label="flip the door hanger">
+            <span class="w-flip__in">
+              <img class="w-flip__front" src="${flip.front.src}" alt="${flip.front.alt}" loading="lazy">
+              <img class="w-flip__back" src="${flip.back.src}" alt="${flip.back.alt}" loading="lazy">
+            </span>
+          </button>
+          <p class="bento__cap">${flip.cap}</p>
+        </li>` : `
+        <li class="bento__i cs__media" style="--ar:${g.ar}" data-reveal="${k * 70}">
+          ${zoom(g, `<img src="${g.src}" alt="${g.alt}" loading="lazy">`, "bento__img")}
+          <p class="bento__cap">${g.cap}</p>
+        </li>`;
+  return `
+    <div class="bento wrap${solo ? " bento--solo" : ""}">
+      ${rows.map((r) => `<ul class="bento__row">${r.map(item).join("")}</ul>`).join("")}
+    </div>`;
+}
+
+function reels(list) {
+  return `
+    <ul class="reels wrap">
+      ${list.map((r, k) => `
+        <li class="reels__i${r.big ? " reels__i--big" : ""}" data-reveal="${k * 70}">
+          <button class="w-reel" type="button" aria-label="play reel ${k + 1}: ${r.cap}">
+            <video src="${r.src}#t=0.1" muted loop playsinline preload="metadata"></video>
+            <span class="w-reel__play" aria-hidden="true">▶</span>
+            ${r.big ? `<span class="w-reel__badge mono">featured</span>` : ""}
+          </button>
+          <p class="reels__cap mono"><b>${pad(k + 1)}</b> ${r.cap}</p>
+        </li>`).join("")}
+    </ul>
+    <p class="w-hint wrap mono">hover to play on a computer · tap on a phone (sound on)</p>`;
+}
+
+// sub-projects: each one gets a head and its own piece
+function series(list, idx) {
+  return `
+    <div class="ser">
+      ${list.map((p, k) => `
+        <article class="ser__item" style="--accent:${p.accent || "var(--accent)"}">
+          <header class="ser__head wrap" data-reveal>
+            <p class="ser__n pixel">${pad(k + 1)}</p>
+            <div>
+              <h3 class="ser__name">${p.name}</h3>
+              <p class="ser__line">${p.line}</p>
+              <p class="ser__meta mono">${p.year} · ${p.tags.join(" · ")}</p>
+            </div>
+          </header>
+          ${p.widget ? `<div class="cs__stage wrap" data-widget="${p.widget}" data-sec="${idx}" data-ser="${k}" data-reveal></div>` : ""}
+          ${p.gallery ? `
+          <ol class="ser__gallery wrap">
+            ${p.gallery.map((g, j) => `
+              <li class="cs__media" data-reveal="${j * 80}">${zoom(g, `<img src="${g.src}" alt="${g.alt}" loading="lazy">`)}<p class="mono">${g.cap}</p></li>`).join("")}
+          </ol>` : ""}
+        </article>`).join("")}
+    </div>`;
+}
+
+function video(v) {
+  return `
+    <figure class="vid wrap" data-reveal>
+      <div class="vid__frame cs__media"><video src="${v.src}#t=0.1" controls playsinline preload="metadata"></video></div>
+      <figcaption class="mono">${v.cap}</figcaption>
+    </figure>`;
+}
+
+// recap photos, pinned up like the yearbook spread
+function polaroids(list) {
+  const tilt = [-4, 3, -2, 5, -3, 2, -5, 4];
+  return `
+    <ul class="pola wrap">
+      ${list.map((p, k) => `
+        <li class="pola__i" style="--r:${tilt[k % tilt.length]}deg" data-reveal="${(k % 4) * 90}">
+          ${zoom(p, `<span class="pola__photo"><img src="${p.src}" alt="${p.alt}" loading="lazy"></span><span class="pola__cap">${p.cap}</span>`, "pola__card")}
+          <span class="pola__tape" aria-hidden="true"></span>
+        </li>`).join("")}
+    </ul>`;
+}
+
+function devices(list) {
+  return `
+    <div class="dev wrap">
+      ${list.map((d, k) => `
+        <figure class="dev__${d.kind} cs__media" data-reveal="${k * 100}">
+          <span class="dev__screen"><img src="${d.src}" alt="${d.alt}" loading="lazy"></span>
+        </figure>`).join("")}
+    </div>`;
+}
+
+function thenNow({ then, now }) {
+  const col = (c, side) => `
+    <div class="tn__col tn__col--${side}" data-reveal="${side === "now" ? 120 : 0}">
+      <p class="tn__year">${c.year}</p>
+      <h3 class="tn__name">${c.name}</h3>
+      <p class="tn__stack mono">${c.stack}</p>
+      ${list(c.items)}
+      ${c.stats ? `<div class="tn__stats">${c.stats.map(([num, l]) => `<div><b data-count="${num}">${num}</b><span>${l}</span></div>`).join("")}</div>` : ""}
+    </div>`;
+  return `
+    <div class="tn wrap">
+      ${col(then, "then")}
+      <span class="tn__arrow" aria-hidden="true">→</span>
+      ${col(now, "now")}
+    </div>`;
+}
+
+function scrapbook(items) {
+  return `
+    <div class="scrap wrap" aria-label="the printed yearbook, photographed">
+      ${items.map((g, k) => `
+        <figure class="scrap__i scrap__i--${k + 1}" style="--d:${k * 110}ms">
+          ${zoom(g, `<img src="${g.src}" alt="${g.alt}">`)}
+          <span class="scrap__tape" aria-hidden="true"></span>
+        </figure>`).join("")}
+      <span class="scrap__doodle scrap__doodle--star" aria-hidden="true">✶</span>
+      <span class="scrap__doodle scrap__doodle--note script" aria-hidden="true">2024–25 ♡</span>
+    </div>`;
 }
 
 function escape(s) {
   return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 }
+
+/* ------------------------------------------------------------------ */
+/* behaviour                                                          */
+/* ------------------------------------------------------------------ */
 
 // numbers count up the first time they scroll into view: "4,000+" -> 0..4000 + "+"
 function countUp(els) {
@@ -168,44 +380,80 @@ function countUp(els) {
   els.forEach((el) => io.observe(el));
 }
 
+// the opening sentence of each section lights up word by word as you scroll past it
+function litLeads(els) {
+  if (reduceMotion || !els.length) return;
+  const items = els.map((el) => {
+    el.innerHTML = el.textContent.split(/(\s+)/).map((t) => (t.trim() ? `<span>${t}</span>` : t)).join("");
+    el.classList.add("is-scrub");
+    return { el, words: $$("span", el) };
+  });
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const vh = innerHeight;
+    for (const { el, words } of items) {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) continue;
+      // 0 when the top reaches 88% of the screen, 1 when the bottom reaches 55%
+      const p = Math.min(1, Math.max(0, (vh * 0.88 - r.top) / (vh * 0.33 + r.height)));
+      const lit = Math.round(p * words.length);
+      words.forEach((s, k) => s.classList.toggle("on", k < lit));
+    }
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
+  update();
+}
+
+function initFlip(root) {
+  $$(".w-flip", root).forEach((b) => b.addEventListener("click", () => b.classList.toggle("is-flipped")));
+}
+
+// reels: only play on hover (mouse) or tap; one at a time
+function initReels(root) {
+  const reels = $$(".w-reel", root);
+  const stopAll = (except) => reels.forEach((r) => {
+    if (r === except) return;
+    $("video", r).pause();
+    r.classList.remove("is-playing");
+  });
+  const play = (r) => {
+    stopAll(r);
+    $("video", r).play().then(() => r.classList.add("is-playing")).catch(() => {});
+  };
+  reels.forEach((r) => {
+    const v = $("video", r);
+    r.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") play(r); });
+    r.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { v.pause(); r.classList.remove("is-playing"); } });
+    r.addEventListener("click", () => {
+      if (r.classList.contains("is-playing")) { v.pause(); r.classList.remove("is-playing"); }
+      else { v.muted = false; play(r); }
+    });
+  });
+}
+
 /* ------------------------------------------------------------------ */
 /* interactive pieces                                                  */
 /* ------------------------------------------------------------------ */
 
 const WIDGETS = {
-  // fallback: simple zoomable grid
-  gallery(stage, w) {
-    stage.innerHTML = `<div class="w-gallery">${(w.gallery || []).map((g) => `
-      <button type="button" data-zoom="${g.src}" data-alt="${g.alt}"><img src="${g.src}" alt="${g.alt}" loading="lazy"><span class="mono">${g.cap}</span></button>`).join("")}</div>`;
-  },
-
   // menkai: before/after slider. pointer drag on the frame (vertical scroll still
   // works on phones), plus a real range input for keyboards and screen readers
   compare(stage, w) {
-    const { before, after } = w.compare;
     stage.innerHTML = `
       <div class="w-compare">
         <div class="w-seg" role="group" aria-label="page">
           ${w.pairs.map((p, k) => `<button type="button" data-pair="${k}" aria-pressed="${k === 0}">${p.name}</button>`).join("")}
         </div>
-        <div class="w-compare__frame" style="--x:50%">
+        <div class="w-compare__frame cs__media" style="--x:50%">
           <img class="w-compare__after" src="${w.pairs[0].after}" alt="${w.pairs[0].afterAlt}" draggable="false">
           <div class="w-compare__before"><img src="${w.pairs[0].before}" alt="${w.pairs[0].beforeAlt}" draggable="false"></div>
-          <span class="w-compare__label w-compare__label--before mono">${before.label}</span>
-          <span class="w-compare__label w-compare__label--after mono">${after.label}</span>
           <span class="w-compare__handle" aria-hidden="true"><span>‹ ›</span></span>
-          <input class="w-compare__range" type="range" min="0" max="100" value="50" aria-label="how much of the original to show, the rest is the redesign">
+          <input class="w-compare__range" type="range" min="0" max="100" value="50" aria-label="how much of the 2024 page to show, the rest is the 2026 redesign">
         </div>
-        <p class="w-hint mono">drag the handle · or tab to it and use ← →</p>
-        ${w.phones ? `
-        <div class="w-compare__phones">
-          ${w.phones.map((p) => `
-            <figure>
-              <button type="button" class="w-compare__phone" data-zoom="${p.src}" data-alt="${p.alt}" aria-label="enlarge: ${p.alt}"><img src="${p.src}" alt="${p.alt}" loading="lazy"></button>
-              <figcaption class="mono">${p.cap}</figcaption>
-            </figure>`).join("")}
-          <p class="w-compare__note">on a phone, the redesign stacks the specs into label and value pairs and keeps “request a price” and tap-to-call within reach.</p>
-        </div>` : ""}
+        <p class="w-compare__legend mono"><span>← 2024</span><span>drag, or tab here and use ← →</span><span>2026 →</span></p>
       </div>`;
 
     const frame = $(".w-compare__frame", stage);
@@ -217,146 +465,26 @@ const WIDGETS = {
       range.value = Math.round(v);
     };
     range.addEventListener("input", () => set(+range.value));
-
     let dragging = false;
     const fromEvent = (e) => {
       const r = frame.getBoundingClientRect();
       set(((e.clientX - r.left) / r.width) * 100);
     };
-    frame.addEventListener("pointerdown", (e) => {
-      dragging = true;
-      frame.setPointerCapture(e.pointerId);
-      fromEvent(e);
-    });
+    frame.addEventListener("pointerdown", (e) => { dragging = true; frame.setPointerCapture(e.pointerId); fromEvent(e); });
     frame.addEventListener("pointermove", (e) => { if (dragging) fromEvent(e); });
     const stop = () => { dragging = false; };
     frame.addEventListener("pointerup", stop);
     frame.addEventListener("pointercancel", stop);
-
     $$("[data-pair]", stage).forEach((b) => b.addEventListener("click", () => {
       const p = w.pairs[+b.dataset.pair];
       $$("[data-pair]", stage).forEach((x) => x.setAttribute("aria-pressed", x === b));
-      imgAfter.src = p.after;
-      imgAfter.alt = p.afterAlt;
-      imgBefore.src = p.before;
-      imgBefore.alt = p.beforeAlt;
+      imgAfter.src = p.after; imgAfter.alt = p.afterAlt;
+      imgBefore.src = p.before; imgBefore.alt = p.beforeAlt;
     }));
   },
 
-  // a+: switchable carousels (freeze / lighting), a flippable door hanger and reels
-  carousel(stage, w) {
-    let slides = w.collections[0].slides;
-    stage.innerHTML = `
-      <div class="w-seg w-feed__switch" role="group" aria-label="campaign">
-        ${w.collections.map((c, k) => `<button type="button" data-col="${k}" aria-pressed="${k === 0}">${c.name}</button>`).join("")}
-      </div>
-      <div class="w-feed">
-        <div class="w-post">
-          <div class="w-post__head mono"><span class="w-post__av">A+</span>a+ gutter &amp; window cleaning<span class="w-post__more">···</span></div>
-          <div class="w-post__track" tabindex="0" aria-label="carousel, use arrow keys">
-            <div class="w-post__slides"></div>
-            <button class="w-post__nav w-post__nav--prev" type="button" aria-label="previous slide">‹</button>
-            <button class="w-post__nav w-post__nav--next" type="button" aria-label="next slide">›</button>
-            <span class="w-post__count mono"></span>
-          </div>
-          <div class="w-post__dots" aria-hidden="true"></div>
-          <p class="w-post__cap mono"></p>
-        </div>
-
-        <div class="w-side">
-          <button class="w-flip" type="button" aria-label="flip the door hanger">
-            <span class="w-flip__in">
-              <img class="w-flip__front" src="${w.extras[0].src}" alt="${w.extras[0].alt}">
-              <img class="w-flip__back" src="${w.extras[1].src}" alt="${w.extras[1].alt}">
-            </span>
-          </button>
-          <p class="w-hint mono">door hanger · click to flip</p>
-        </div>
-
-      </div>
-
-      <div class="w-reels">
-        <p class="w-reels__head mono"><span class="pixel">reels</span> concept, editing and upload · capcut · hover or tap to play</p>
-        <ul class="w-reels__row">
-          ${w.reels.map((r, k) => `
-            <li>
-              <button class="w-reel" type="button" aria-label="play reel ${k + 1}: ${r.cap}">
-                <video src="${r.src}#t=0.1" muted loop playsinline preload="metadata"></video>
-                <span class="w-reel__play" aria-hidden="true">▶</span>
-              </button>
-              <p class="w-hint mono">${String(k + 1).padStart(2, "0")} · ${r.cap}</p>
-            </li>`).join("")}
-        </ul>
-      </div>`;
-
-    const strip = $(".w-post__slides", stage);
-    const track = $(".w-post__track", stage);
-    const dotsBox = $(".w-post__dots", stage);
-    const count = $(".w-post__count", stage);
-    const cap = $(".w-post__cap", stage);
-    let at = 0;
-    const go = (k) => {
-      at = Math.max(0, Math.min(slides.length - 1, k));
-      strip.style.transform = `translateX(${-100 * at}%)`;
-      $$("i", dotsBox).forEach((d, j) => d.classList.toggle("is-on", j === at));
-      count.textContent = `${at + 1}/${slides.length}`;
-      cap.textContent = slides[at].cap;
-    };
-    // switch campaign: swap the slides without animating back to the start
-    const load = (k) => {
-      slides = w.collections[k].slides;
-      $$("[data-col]", stage).forEach((b) => b.setAttribute("aria-pressed", +b.dataset.col === k));
-      strip.style.transition = "none";
-      strip.innerHTML = slides.map((s) => `<img src="${s.src}" alt="${s.alt}" draggable="false">`).join("");
-      dotsBox.innerHTML = slides.map(() => "<i></i>").join("");
-      go(0);
-      void strip.offsetWidth;
-      strip.style.transition = "";
-    };
-    $$("[data-col]", stage).forEach((b) => b.addEventListener("click", () => load(+b.dataset.col)));
-    load(0);
-    $(".w-post__nav--prev", stage).addEventListener("click", () => go(at - 1));
-    $(".w-post__nav--next", stage).addEventListener("click", () => go(at + 1));
-    track.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowLeft") go(at - 1);
-      if (e.key === "ArrowRight") go(at + 1);
-    });
-    // drag / swipe
-    let x0 = null;
-    track.addEventListener("pointerdown", (e) => { if (e.target.closest("button")) return; x0 = e.clientX; track.setPointerCapture(e.pointerId); });
-    track.addEventListener("pointerup", (e) => {
-      if (x0 === null) return;
-      const dx = e.clientX - x0; x0 = null;
-      if (Math.abs(dx) > 40) go(at + (dx < 0 ? 1 : -1));
-    });
-
-    $(".w-flip", stage).addEventListener("click", (e) => e.currentTarget.classList.toggle("is-flipped"));
-
-    // reels: only load + play when you hover (mouse) or tap; one plays at a time
-    const reels = $$(".w-reel", stage);
-    const stopAll = (except) => reels.forEach((r) => {
-      if (r === except) return;
-      const v = $("video", r);
-      v.pause();
-      r.classList.remove("is-playing");
-    });
-    const play = (r) => {
-      stopAll(r);
-      const v = $("video", r);
-      v.play().then(() => r.classList.add("is-playing")).catch(() => {});
-    };
-    reels.forEach((r) => {
-      const v = $("video", r);
-      r.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") play(r); });
-      r.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { v.pause(); r.classList.remove("is-playing"); } });
-      r.addEventListener("click", () => {
-        if (r.classList.contains("is-playing")) { v.pause(); r.classList.remove("is-playing"); }
-        else { v.muted = false; play(r); }
-      });
-    });
-  },
-
-  // umass: pick an event and a channel; the frame reshapes to that format
+  // umass: pick an event and a channel. the image keeps its own shape inside a
+  // fixed-height stage, so every format shows whole, nothing cropped
   formats(stage, w) {
     let set = 0, fmt = 0;
     stage.innerHTML = `
@@ -370,27 +498,29 @@ const WIDGETS = {
           </div>
         </div>
         <div class="w-formats__stage">
-          <figure class="w-formats__frame" style="aspect-ratio:${w.sets[0].items[0].ratio}">
-            <img src="${w.sets[0].items[0].src}" alt="${w.sets[0].items[0].alt}">
-          </figure>
+          <img class="w-formats__img" src="${w.sets[0].items[0].src}" alt="${w.sets[0].items[0].alt}">
+          <span class="w-formats__ratio mono"></span>
         </div>
         <ul class="w-formats__all" aria-label="every format">
           ${w.sets.map((s, k) => s.items.map((it, j) => `
-            <li><button type="button" data-pick="${k}:${j}" style="aspect-ratio:${it.ratio}"><img src="${it.src}" alt="${it.alt}" loading="lazy"></button></li>`).join("")).join("")}
+            <li><button type="button" data-pick="${k}:${j}" style="aspect-ratio:${it.ratio}" aria-label="${s.name}, ${it.cap}"><img src="${it.src}" alt="" loading="lazy"></button></li>`).join("")).join("")}
         </ul>
       </div>`;
 
-    const frame = $(".w-formats__frame", stage);
-    const img = $("img", frame);
+    const img = $(".w-formats__img", stage);
+    const ratio = $(".w-formats__ratio", stage);
     const show = () => {
       const it = w.sets[set].items[fmt];
       $$("[data-set]", stage).forEach((b) => b.setAttribute("aria-pressed", +b.dataset.set === set));
       $$("[data-fmt]", stage).forEach((b) => b.setAttribute("aria-pressed", +b.dataset.fmt === fmt));
       $$("[data-pick]", stage).forEach((b) => b.classList.toggle("is-on", b.dataset.pick === `${set}:${fmt}`));
-      frame.style.aspectRatio = it.ratio;
-      frame.dataset.shape = it.ratio === "9 / 16" ? "tall" : it.ratio === "4 / 5" ? "post" : "wide";
-      img.style.opacity = 0;
-      setTimeout(() => { img.src = it.src; img.alt = it.alt; img.style.opacity = 1; }, reduceMotion ? 0 : 200);
+      ratio.textContent = `${it.cap} · ${it.ratio.replace(/ /g, "")}`;
+      if (img.getAttribute("src") === it.src) return;
+      img.classList.add("is-swapping");
+      const next = new Image();
+      next.src = it.src;
+      const swap = () => { img.src = it.src; img.alt = it.alt; img.classList.remove("is-swapping"); };
+      (next.decode ? next.decode() : Promise.resolve()).then(swap, swap);
     };
     stage.addEventListener("click", (e) => {
       const b = e.target.closest("button");
@@ -404,8 +534,8 @@ const WIDGETS = {
   },
 
   // player select: a character-select screen
-  select(stage, w) {
-    const roster = w.gallery.slice(2);
+  select(stage, w, d) {
+    const roster = d.roster;
     let at = 0;
     stage.innerHTML = `
       <div class="w-select">
@@ -421,10 +551,9 @@ const WIDGETS = {
           <p class="w-select__hint pixel">← → choose · enter to select</p>
         </div>
         <div class="w-select__posters">
-          ${w.gallery.slice(0, 2).map((g) => `<button type="button" data-zoom="${g.src}" data-alt="${g.alt}"><img src="${g.src}" alt="${g.alt}" loading="lazy"><span class="mono">${g.cap}</span></button>`).join("")}
+          ${d.posters.map((g) => zoom(g, `<img src="${g.src}" alt="${g.alt}" loading="lazy"><span class="mono">${g.cap}</span>`)).join("")}
         </div>
       </div>`;
-
     const big = $(".w-select__big", stage);
     const bigImg = $("img", big);
     const list = $(".w-select__roster", stage);
@@ -436,10 +565,7 @@ const WIDGETS = {
       big.classList.remove("is-chosen");
       if (confirm) { void big.offsetWidth; big.classList.add("is-chosen"); }
     };
-    list.addEventListener("click", (e) => {
-      const o = e.target.closest("[role=option]");
-      if (o) pick(+o.dataset.k, true);
-    });
+    list.addEventListener("click", (e) => { const o = e.target.closest("[role=option]"); if (o) pick(+o.dataset.k, true); });
     list.addEventListener("keydown", (e) => {
       if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); pick(at + 1); }
       if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); pick(at - 1); }
@@ -449,8 +575,8 @@ const WIDGETS = {
   },
 
   // $0.00: tap a tool, it prints onto the receipt. the total never moves.
-  receipt(stage, w) {
-    const tools = w.gallery.slice(1);
+  receipt(stage, w, d) {
+    const tools = d.tools;
     stage.innerHTML = `
       <div class="w-receipt">
         <div class="w-receipt__pick">
@@ -458,7 +584,7 @@ const WIDGETS = {
           <div class="w-receipt__tools">
             ${tools.map((t, k) => `<button type="button" data-k="${k}">${t.cap}</button>`).join("")}
           </div>
-          <figure class="w-receipt__preview"><img src="${w.gallery[0].src}" alt="${w.gallery[0].alt}"></figure>
+          <figure class="w-receipt__preview"><img src="${d.cover.src}" alt="${d.cover.alt}"></figure>
         </div>
         <div class="w-receipt__paper mono" aria-live="polite">
           <p class="w-receipt__shop">umass design<br>student tool shop</p>
@@ -470,7 +596,6 @@ const WIDGETS = {
           <svg class="w-receipt__barcode" viewBox="0 0 120 24" aria-hidden="true">${Array.from({ length: 40 }, (_, k) => `<rect x="${k * 3}" width="${1 + ((k * 7) % 3)}" height="24"/>`).join("")}</svg>
         </div>
       </div>`;
-
     const lines = $(".w-receipt__lines", stage);
     const prev = $(".w-receipt__preview img", stage);
     $$(".w-receipt__tools button", stage).forEach((b) => b.addEventListener("click", () => {
@@ -487,13 +612,13 @@ const WIDGETS = {
     }));
   },
 
-  // thanksgiving: a deck — click (or swipe) to deal the next slide
-  deck(stage, w) {
-    const cards = w.gallery;
+  // thanksgiving: a deck — click to deal the next slide
+  deck(stage, w, d) {
+    const cards = d.cards;
     stage.innerHTML = `
       <div class="w-deck">
         <div class="w-deck__pile" tabindex="0" role="button" aria-label="deal the next slide">
-          ${cards.map((c, k) => `<img src="${c.src}" alt="${c.alt}" style="--k:${k}" draggable="false">`).join("")}
+          ${cards.map((c, k) => `<img src="${c.src}" alt="${c.alt}" style="--k:${k}" draggable="false" loading="lazy">`).join("")}
         </div>
         <div class="w-deck__side">
           <p class="w-deck__count pixel">1 / ${cards.length}</p>
@@ -503,7 +628,7 @@ const WIDGETS = {
       </div>`;
     const pile = $(".w-deck__pile", stage);
     const imgs = $$("img", pile);
-    let order = imgs.map((_, k) => k);
+    const order = imgs.map((_, k) => k);
     const layout = () => order.forEach((idx, pos) => {
       imgs[idx].style.setProperty("--pos", pos);
       imgs[idx].style.zIndex = cards.length - pos;
@@ -550,22 +675,19 @@ const WIDGETS = {
       $(".w-book__prev", stage).disabled = at === 0;
       $(".w-book__next", stage).disabled = at === spreads.length - 1;
     };
-    const go = (d) => {
-      const n = at + d;
+    const go = (dir) => {
+      const n = at + dir;
       if (n < 0 || n >= spreads.length) return;
       if (!reduceMotion) {
-        turn.style.backgroundImage = `url("${(d > 0 ? R : L).src}")`;
-        turn.className = `w-book__turn is-${d > 0 ? "fwd" : "back"}`;
+        turn.style.backgroundImage = `url("${(dir > 0 ? R : L).src}")`;
+        turn.className = `w-book__turn is-${dir > 0 ? "fwd" : "back"}`;
         setTimeout(() => (turn.className = "w-book__turn"), 600);
       }
       at = n;
       show();
     };
     spread.addEventListener("click", (e) => go(e.clientX > spread.getBoundingClientRect().left + spread.offsetWidth / 2 ? 1 : -1));
-    spread.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight") go(1);
-      if (e.key === "ArrowLeft") go(-1);
-    });
+    spread.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); });
     $(".w-book__prev", stage).addEventListener("click", () => go(-1));
     $(".w-book__next", stage).addEventListener("click", () => go(1));
     show();
@@ -575,7 +697,7 @@ const WIDGETS = {
   blueprint(stage, w) {
     stage.innerHTML = `
       <div class="w-blue">
-        <figure class="w-blue__shot"><img src="${w.gallery[0].src}" alt="${w.gallery[0].alt}"></figure>
+        <figure class="w-blue__shot cs__media"><img src="${w.gallery[0].src}" alt="${w.gallery[0].alt}"></figure>
         <div class="w-blue__panel">
           <label class="w-switch">
             <input type="checkbox" id="blueprint">

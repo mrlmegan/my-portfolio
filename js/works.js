@@ -1,7 +1,6 @@
 // dev.html and design.html: page header + a grid of project cards.
 // dev = clean two-column grid of "screens"; design = a looser, tilted wall.
 import { ofKind } from "./data.js";
-import { postersHTML } from "./posters.js";
 
 const PAGES = {
   dev: {
@@ -10,7 +9,7 @@ const PAGES = {
   },
   design: {
     kicker: "~/design",
-    sub: "posters, campaigns, a yearbook and other visual work, mostly for umass design and a+.",
+    sub: "campaigns, event graphics, a yearbook and a logo, mostly for umass design and a+.",
   },
 };
 
@@ -35,13 +34,13 @@ function devCard(w, i) {
 }
 
 function designCard(w, i) {
-  const sticker = w.slug === "aplus" ? "4k views" : i === 0 ? "fav" : i === 1 ? "new!" : "";
+  const sticker = w.flagship ? "featured" : "";
   return `
     <li class="pcard" data-reveal="${(i % 3) * 80}" style="--tilt:${[-1.6, 1.2, -0.6][i % 3]}deg; --accent:${w.theme.accent}">
       <a href="${caseUrl(w)}" class="pcard__link">
         <span class="pcard__img">
           ${sticker ? `<span class="sticker">${sticker}</span>` : ""}
-          <img src="${w.cover.src}" alt="${w.cover.alt}" loading="lazy">
+          <img src="${w.thumb || w.cover.src}" alt="${w.cover.alt}" loading="lazy">
         </span>
         <span class="pcard__t"><span class="pcard__title">${w.title}</span><span class="mono">${String(i + 1).padStart(2, "0")}</span></span>
         <span class="pcard__x">${w.line}</span>
@@ -67,11 +66,5 @@ export function renderWorks(kind) {
 
     <ul class="${kind === "dev" ? "dgrid" : "pwall"}">
       ${list.map(kind === "dev" ? devCard : designCard).join("")}
-    </ul>
-
-    ${kind === "design" ? `
-      <section class="more" aria-labelledby="more-title">
-        <h2 class="pixel h-section" id="more-title" data-reveal>&gt; more posters</h2>
-        <ul class="pst-grid">${postersHTML("zoom")}</ul>
-      </section>` : ""}`;
+    </ul>`;
 }
