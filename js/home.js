@@ -38,26 +38,23 @@ const PIECES = [
   ["p08-arena.webp", 43.11, 30.36, 29.33],
   ["p09-toddler.webp", 41.06, 53.57, 28.42],
   ["p10-baby.webp", 66.66, 51.04, 26.63],
-  ["signature.webp", 69.5, 78.86, 30.21],
-  ["caption.webp", 41.35, 87.53, 9.38],
 ];
 // on a phone the same photos are stacked two across instead
 const PHONE = ["lanterns", "icecream", "girls", "mirror", "dogman", "arena", "classroom", "restaurant", "toddler", "baby"];
 const DIR = "assets/img/about/collage/";
 
 function collage() {
-  const desk = PIECES.map(([f, l, t, w], k) => `
-    <img class="collage__p${f.startsWith("p") ? "" : " collage__p--ink"}" src="${DIR}${f}" alt="" style="left:${l}%;top:${t}%;width:${w}%;--k:${k}" loading="lazy" decoding="async">`).join("");
+  const desk = PIECES.map(([f, l, t, w]) => `
+    <img class="collage__p" src="${DIR}${f}" alt="" style="left:${l}%;top:${t}%;width:${w}%" loading="lazy" decoding="async">`).join("");
   const tilt = [-3, 2.5, -1.5, 3, -2.5, 1.5, -3.5, 2, -2, 3];
   const phone = PHONE.map((n, k) => `
     <li style="--r:${tilt[k]}deg;--k:${k}"><img src="${DIR}m-${n}.jpg" alt="" loading="lazy" decoding="async"></li>`).join("");
   return `
     <div class="collage__board">${desk}</div>
-    <ul class="collage__phone">${phone}</ul>
-    <img class="collage__sig" src="${DIR}signature.webp" alt="" loading="lazy">`;
+    <ul class="collage__phone">${phone}</ul>`;
 }
 
-// pop the polaroids in one at a time, the first time the collage is on screen
+// the whole collage sweeps in from above, the first time it's on screen
 function dropIn(el) {
   if (!("IntersectionObserver" in window)) return el.classList.add("is-in");
   const io = new IntersectionObserver((es) => {
@@ -67,8 +64,8 @@ function dropIn(el) {
 }
 
 // tool logos either side of skills.ts. hovering a logo lights up that skill in the code.
-const LEFT = ["javascript", "html", "css", "python", "java", "c++", "react", "vite", "git", "github", "vs code", "intellij"];
-const RIGHT = ["figma", "canva", "davinci resolve", "mailchimp", "meta business suite", "notion", "blender"];
+const LEFT = ["javascript", "html", "css", "python", "java", "c++", "react", "vite", "git", "github"];
+const RIGHT = ["vs code", "intellij", "figma", "canva", "davinci resolve", "mailchimp", "meta business suite", "notion", "blender"];
 const logos = (names) => names.map((n, k) => `<li style="--k:${k}" data-skill="${n}" title="${n}">${icon(n)}</li>`).join("");
 
 export function renderHome() {
@@ -78,8 +75,9 @@ export function renderHome() {
   const board = document.getElementById("collage");
   if (board) { board.innerHTML = collage(); dropIn(board); }
 
-  const sprite = document.getElementById("sprite");
-  if (sprite) sprite.innerHTML = spriteSVG();
+  // 1P walks across under the heading, over and over
+  const walk = document.getElementById("walk");
+  if (walk) walk.innerHTML = `<span class="walk__me">${spriteSVG()}</span>`;
 
   const l = document.getElementById("logos-l");
   const r = document.getElementById("logos-r");
@@ -89,7 +87,7 @@ export function renderHome() {
     const code = document.querySelector(".code");
     const tokens = [...code.querySelectorAll("pre .s")];
     const word = (t) => t.firstChild.textContent.replace(/"/g, "");
-    const ALIAS = { html: "html/css", css: "html/css", blender: "3d / blender" };
+    const ALIAS = { html: "html/css", css: "html/css", "meta business suite": "meta business suite" };
     const match = (name) => tokens.filter((t) => word(t) === (ALIAS[name] || name));
     [l, r].forEach((ul) => ul.addEventListener("pointerover", (e) => {
       const li = e.target.closest("li");

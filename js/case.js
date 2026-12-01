@@ -1,6 +1,7 @@
 // work.html?p=<slug> — one template. each project gets its own accent, a title
 // treatment, and the blocks its sections ask for (see the schema in data.js)
 import { WORKS, bySlug } from "./data.js";
+import { icon } from "./icons.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -87,7 +88,39 @@ const zoom = (g, inner, cls = "") =>
 function section(w, s, n) {
   const id = `s-${s.key}`;
   const idx = w.sections.indexOf(s);
-  const hasBody = s.body || s.points || s.lists;
+  // blocks render in the order the section lists them
+  const BLOCKS = {
+    body: () => `
+      <div class="cs__body wrap" data-reveal>
+        ${(s.body || []).map((p) => `<p>${p}</p>`).join("")}
+        ${s.points ? list(s.points) : ""}
+        ${(s.lists || []).map((l) => `<h3 class="cs__lt mono">${l.title}</h3>${list(l.items)}`).join("")}
+      </div>`,
+    ratios: () => ratios(s.ratios),
+    compare: () => compareCards(s.compare),
+    campaigns: () => campaigns(s.campaigns),
+    figma: () => figma(s.figma),
+    specimen: () => specimen(),
+    widget: () => `<div class="cs__stage wrap" data-widget="${s.widget}" data-sec="${idx}" data-reveal></div>`,
+    phones: () => phones(s),
+    pages: () => pages(s.pages),
+    bento: () => bento(s.bento, s.flip, s.solo),
+    reels: () => reels(s.reels),
+    series: () => series(s.series, idx),
+    video: () => video(s.video),
+    polaroids: () => polaroids(s.polaroids),
+    devices: () => devices(s.devices),
+    weights: () => weights(s.weights),
+    thenNow: () => thenNow(s.thenNow),
+    wip: () => `<div class="wip wrap" data-reveal><span class="wip__tag mono">${s.wip.title}</span><p>${s.wip.body}</p></div>`,
+    stats: () => `
+      <div class="cs__stats wrap">
+        ${s.stats.map(([num, l], k) => `
+          <div class="cs__stat" data-reveal="${k * 90}"><b data-count="${num}">${num}</b><span>${l}</span></div>`).join("")}
+      </div>`,
+  };
+  const keys = Object.keys(s).map((k) => (k === "points" || k === "lists" ? "body" : k));
+  const blocks = [...new Set(keys)].filter((k) => BLOCKS[k]).map((k) => BLOCKS[k]()).join("");
   return `
     <section class="cs__sec" id="${id}" aria-labelledby="${id}-h">
       <header class="cs__sec-head wrap" data-reveal>
@@ -95,36 +128,35 @@ function section(w, s, n) {
         <h2 class="cs__sh" id="${id}-h">${s.title}</h2>
         ${s.lead ? `<p class="cs__lead">${s.lead}</p>` : ""}
       </header>
-
-      ${hasBody ? `
-      <div class="cs__body wrap" data-reveal>
-        ${(s.body || []).map((p) => `<p>${p}</p>`).join("")}
-        ${s.points ? list(s.points) : ""}
-        ${(s.lists || []).map((l) => `<h3 class="cs__lt mono">${l.title}</h3>${list(l.items)}`).join("")}
-      </div>` : ""}
-
-      ${s.compare ? compareCards(s.compare) : ""}
-      ${s.campaigns ? campaigns(s.campaigns) : ""}
-      ${s.figma ? figma(s.figma) : ""}
-      ${s.specimen ? specimen() : ""}
-      ${s.widget ? `<div class="cs__stage wrap" data-widget="${s.widget}" data-sec="${idx}" data-reveal></div>` : ""}
-      ${s.phones ? phones(s) : ""}
-      ${s.pages ? pages(s.pages) : ""}
-      ${s.bento ? bento(s.bento, s.flip, s.solo) : ""}
-      ${s.reels ? reels(s.reels) : ""}
-      ${s.series ? series(s.series, idx) : ""}
-      ${s.video ? video(s.video) : ""}
-      ${s.polaroids ? polaroids(s.polaroids) : ""}
-      ${s.devices ? devices(s.devices) : ""}
-      ${s.thenNow ? thenNow(s.thenNow) : ""}
-      ${s.wip ? `<div class="wip wrap" data-reveal><span class="wip__tag mono">${s.wip.title}</span><p>${s.wip.body}</p><span class="wip__bar" aria-hidden="true"><i></i></span></div>` : ""}
-
-      ${s.stats ? `
-      <div class="cs__stats wrap">
-        ${s.stats.map(([num, l], k) => `
-          <div class="cs__stat" data-reveal="${k * 90}"><b data-count="${num}">${num}</b><span>${l}</span></div>`).join("")}
-      </div>` : ""}
+      ${blocks}
     </section>`;
+}
+
+// format sizes, drawn to scale on a grid, with the channel's logo
+function ratios(list) {
+  return `
+    <ul class="ratios wrap" aria-label="the formats every event needs">
+      ${list.map((f, k) => `
+        <li class="ratios__i" data-reveal="${k * 70}" style="--w:${f.r[0]};--h:${f.r[1]}">
+          <span class="ratios__box">${icon(f.icon, "logo ratios__logo")}<b class="mono">${f.r[0]}:${f.r[1]}</b></span>
+          <span class="ratios__name mono">${f.name}</span>
+        </li>`).join("")}
+    </ul>`;
+}
+
+// horizontal bars, drawn to scale
+function weights({ title, rows }) {
+  const max = Math.max(...rows.map((r) => r[1]));
+  return `
+    <figure class="wts wrap" data-reveal>
+      <figcaption class="wts__t mono">${title}</figcaption>
+      ${rows.map(([label, mb], k) => `
+        <div class="wts__row">
+          <span class="wts__label">${label}</span>
+          <span class="wts__track"><i style="--p:${(mb / max) * 100}%;--k:${k}"></i></span>
+          <b class="wts__mb mono">${mb} mb</b>
+        </div>`).join("")}
+    </figure>`;
 }
 
 /* ------------------------------------------------------------------ */
@@ -294,14 +326,14 @@ function video(v) {
     </figure>`;
 }
 
-// recap photos, pinned up like the yearbook spread
+// recap photos, pinned up in a loose cluster
 function polaroids(list) {
-  const tilt = [-4, 3, -2, 5, -3, 2, -5, 4];
+  const tilt = [-4, 3, -2, 5, -3, 2, -5, 4, -1, 3];
   return `
     <ul class="pola wrap">
       ${list.map((p, k) => `
-        <li class="pola__i" style="--r:${tilt[k % tilt.length]}deg" data-reveal="${(k % 4) * 90}">
-          ${zoom(p, `<span class="pola__photo"><img src="${p.src}" alt="${p.alt}" loading="lazy"></span><span class="pola__cap">${p.cap}</span>`, "pola__card")}
+        <li class="pola__i" style="--r:${tilt[k % tilt.length]}deg" data-reveal="${(k % 5) * 70}">
+          ${zoom(p, `<span class="pola__photo"><img src="${p.src}" alt="${p.alt}" loading="lazy"></span>`, "pola__card")}
           <span class="pola__tape" aria-hidden="true"></span>
         </li>`).join("")}
     </ul>`;
@@ -533,16 +565,15 @@ const WIDGETS = {
     show();
   },
 
-  // player select: a character-select screen
+  // industry panel: the carousel as a character-select screen, the event poster beside it
   select(stage, w, d) {
     const roster = d.roster;
     let at = 0;
     stage.innerHTML = `
       <div class="w-select">
         <div class="w-select__screen">
-          <p class="w-select__title pixel">player select</p>
           <figure class="w-select__big"><img src="${roster[0].src}" alt="${roster[0].alt}"></figure>
-          <ul class="w-select__roster" role="listbox" aria-label="panelists" tabindex="0">
+          <ul class="w-select__roster" role="listbox" aria-label="slides in the post" tabindex="0">
             ${roster.map((r, k) => `
               <li role="option" aria-selected="${k === 0}" data-k="${k}">
                 <img src="${r.src}" alt="" loading="lazy"><span class="pixel">${r.cap}</span>
@@ -550,9 +581,10 @@ const WIDGETS = {
           </ul>
           <p class="w-select__hint pixel">← → choose · enter to select</p>
         </div>
-        <div class="w-select__posters">
-          ${d.posters.map((g) => zoom(g, `<img src="${g.src}" alt="${g.alt}" loading="lazy"><span class="mono">${g.cap}</span>`)).join("")}
-        </div>
+        <figure class="w-select__poster">
+          ${zoom(d.poster, `<img src="${d.poster.src}" alt="${d.poster.alt}" loading="lazy">`)}
+          <figcaption class="mono">${d.poster.cap}</figcaption>
+        </figure>
       </div>`;
     const big = $(".w-select__big", stage);
     const bigImg = $("img", big);
@@ -574,44 +606,6 @@ const WIDGETS = {
     $$("[role=option]", stage).forEach((o) => o.addEventListener("pointerenter", () => pick(+o.dataset.k)));
   },
 
-  // $0.00: tap a tool, it prints onto the receipt. the total never moves.
-  receipt(stage, w, d) {
-    const tools = d.tools;
-    stage.innerHTML = `
-      <div class="w-receipt">
-        <div class="w-receipt__pick">
-          <p class="mono w-hint">tap a tool to ring it up</p>
-          <div class="w-receipt__tools">
-            ${tools.map((t, k) => `<button type="button" data-k="${k}">${t.cap}</button>`).join("")}
-          </div>
-          <figure class="w-receipt__preview"><img src="${d.cover.src}" alt="${d.cover.alt}"></figure>
-        </div>
-        <div class="w-receipt__paper mono" aria-live="polite">
-          <p class="w-receipt__shop">umass design<br>student tool shop</p>
-          <p class="w-receipt__rule">--------------------------------</p>
-          <ol class="w-receipt__lines"><li class="w-receipt__empty">nothing yet</li></ol>
-          <p class="w-receipt__rule">--------------------------------</p>
-          <p class="w-receipt__total"><span>total</span><span>$0.00</span></p>
-          <p class="w-receipt__thanks">thank you for being a student ♡</p>
-          <svg class="w-receipt__barcode" viewBox="0 0 120 24" aria-hidden="true">${Array.from({ length: 40 }, (_, k) => `<rect x="${k * 3}" width="${1 + ((k * 7) % 3)}" height="24"/>`).join("")}</svg>
-        </div>
-      </div>`;
-    const lines = $(".w-receipt__lines", stage);
-    const prev = $(".w-receipt__preview img", stage);
-    $$(".w-receipt__tools button", stage).forEach((b) => b.addEventListener("click", () => {
-      const t = tools[b.dataset.k];
-      $(".w-receipt__empty", lines)?.remove();
-      if (!b.classList.contains("is-rung")) {
-        const li = document.createElement("li");
-        li.innerHTML = `<span>${t.cap}</span><span>$0.00</span>`;
-        lines.append(li);
-        b.classList.add("is-rung");
-      }
-      prev.src = t.src;
-      prev.alt = t.alt;
-    }));
-  },
-
   // thanksgiving: a deck — click to deal the next slide
   deck(stage, w, d) {
     const cards = d.cards;
@@ -630,7 +624,7 @@ const WIDGETS = {
     const imgs = $$("img", pile);
     const order = imgs.map((_, k) => k);
     const layout = () => order.forEach((idx, pos) => {
-      imgs[idx].style.setProperty("--pos", pos);
+      imgs[idx].style.setProperty("--pos", Math.min(pos, 3));
       imgs[idx].style.zIndex = cards.length - pos;
     });
     const deal = () => {

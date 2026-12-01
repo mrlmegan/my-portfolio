@@ -1,5 +1,5 @@
 // dev.html and design.html: page header + a grid of project cards.
-// dev = clean two-column grid of "screens"; design = a looser, tilted wall.
+// dev = two-column grid of "screens"; design = one row per project, alternating sides.
 import { ofKind } from "./data.js";
 
 const PAGES = {
@@ -9,7 +9,7 @@ const PAGES = {
   },
   design: {
     kicker: "~/design",
-    sub: "campaigns, event graphics, a yearbook and a logo, mostly for umass design and a+.",
+    sub: "campaigns, event graphics and a yearbook, mostly for umass design and a+.",
   },
 };
 
@@ -33,19 +33,21 @@ function devCard(w, i) {
     </li>`;
 }
 
+// design: one project per row, image and text swapping sides each time
 function designCard(w, i) {
-  const sticker = w.flagship ? "featured" : "";
   return `
-    <li class="pcard" data-reveal="${(i % 3) * 80}" style="--tilt:${[-1.6, 1.2, -0.6][i % 3]}deg; --accent:${w.theme.accent}">
-      <a href="${caseUrl(w)}" class="pcard__link">
-        <span class="pcard__img">
-          ${sticker ? `<span class="sticker">${sticker}</span>` : ""}
-          <img src="${w.thumb || w.cover.src}" alt="${w.cover.alt}" loading="lazy">
-        </span>
-        <span class="pcard__t"><span class="pcard__title">${w.title}</span><span class="mono">${String(i + 1).padStart(2, "0")}</span></span>
-        <span class="pcard__x">${w.line}</span>
+    <li class="prow${i % 2 ? " prow--flip" : ""}" data-reveal style="--accent:${w.theme.accent}">
+      <a class="prow__img" href="${caseUrl(w)}" tabindex="-1" aria-hidden="true">
+        <img src="${w.thumb || w.cover.src}" alt="" loading="lazy">
       </a>
-      <ul class="tags mono" aria-label="tools">${tags(w.tags)}</ul>
+      <div class="prow__text">
+        <p class="prow__n mono">${String(i + 1).padStart(2, "0")} · ${w.year}</p>
+        <h2 class="prow__t"><a href="${caseUrl(w)}">${w.title}</a></h2>
+        <p class="prow__x">${w.line}</p>
+        <p class="prow__role mono">${w.role}</p>
+        <ul class="tags mono" aria-label="tools">${tags(w.tags)}</ul>
+        <a class="prow__go mono" href="${caseUrl(w)}">view case study <span aria-hidden="true">↗</span><span class="sr-only">: ${w.title}</span></a>
+      </div>
     </li>`;
 }
 
@@ -64,7 +66,7 @@ export function renderWorks(kind) {
       </div>
     </header>
 
-    <ul class="${kind === "dev" ? "dgrid" : "pwall"}">
+    <ul class="${kind === "dev" ? "dgrid" : "prows"}">
       ${list.map(kind === "dev" ? devCard : designCard).join("")}
     </ul>`;
 }

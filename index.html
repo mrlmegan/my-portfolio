@@ -71,58 +71,30 @@
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="wrap">
         <p class="kicker mono" data-reveal>02 / about</p>
-        <div class="about__intro">
-          <div class="about__title">
-            <p class="about__label script" data-reveal>i am...</p>
-            <h2 class="about__h" id="about-title" data-reveal="60">i'm megan<span class="pink">.</span></h2>
-          </div>
-          <aside class="char" data-reveal="120" aria-label="character file">
-            <div class="char__tile" id="sprite"></div>
-            <dl class="char__dl mono">
-              <div><dt>1P</dt><dd>megan</dd></div>
-              <div><dt>class</dt><dd>designer who codes</dd></div>
-              <div><dt>guild</dt><dd>umass amherst · cs '29</dd></div>
-              <div><dt>quest</dt><dd>internships · freelance</dd></div>
-            </dl>
-          </aside>
-        </div>
-        <div class="about__cols">
-          <p class="about__p" data-reveal="80">
+        <h2 class="about__h" id="about-title" data-reveal>i'm megan<span class="pink">.</span></h2>
+        <div class="walk" id="walk" aria-hidden="true"></div>
+        <div class="about__row">
+          <dl class="char mono" data-reveal="80" aria-label="character file">
+            <div><dt>1P</dt><dd>megan</dd></div>
+            <div><dt>class</dt><dd>designer who codes</dd></div>
+            <div><dt>guild</dt><dd>umass amherst · cs '29</dd></div>
+            <div><dt>quest</dt><dd>internships · freelance</dd></div>
+          </dl>
+          <p class="about__p" data-reveal="140">
+            i'm a computer science student at umass amherst, working where engineering meets design.
             the first time i built a website, i split my screen in two and watched every line i typed show up on the page.
-            i've been chasing that feeling since: code that becomes something a person can look at, use, and feel something about.
-          </p>
-          <p class="about__p" data-reveal="160">
-            i'm a computer science student at umass amherst (class of 2029), working where engineering meets design.
-            before cs, i spent years making things for real audiences: i co-founded my high school's digital media program,
-            grew its channels by 2,000+ followers and edited two yearbooks. now i run design and social for umass design
-            and a small business in british columbia.
+            i've been chasing that feeling since. now i run design and social for umass design and a small business in british columbia.
           </p>
         </div>
       </div>
 
-      <div class="collage" id="collage" role="img" aria-label="a collage of polaroids from my yearbook senior page: family, friends, a lantern-lit street at night, signed megan ulambayar"></div>
+      <div class="collage" id="collage" role="img" aria-label="a collage of polaroids from my yearbook senior page: family, friends, a lantern-lit street at night"></div>
 
       <div class="skills wrap">
         <ul class="skills__logos skills__logos--l" id="logos-l" aria-hidden="true"></ul>
           <figure class="code" data-reveal>
             <figcaption class="code__bar mono"><i></i><i></i><i></i><span>skills.ts</span></figcaption>
-<pre class="mono" tabindex="0" aria-label="skills, grouped by type"><code><span class="k">const</span> skills = {
-  development: {
-    languages: [<span class="s t1">"javascript"<span class="sr-only"> (use often)</span></span>, <span class="s t1">"html/css"<span class="sr-only"> (use often)</span></span>, <span class="s t2">"python"<span class="sr-only"> (have used)</span></span>, <span class="s t2">"java"<span class="sr-only"> (have used)</span></span>, <span class="s t2">"c++"<span class="sr-only"> (have used)</span></span>],
-    frontend: [<span class="s t2">"react"<span class="sr-only"> (have used)</span></span>, <span class="s t2">"vite"<span class="sr-only"> (have used)</span></span>, <span class="s t2">"react native"<span class="sr-only"> (have used)</span></span>],
-    tools: [<span class="s t1">"git"<span class="sr-only"> (use often)</span></span>, <span class="s t1">"github"<span class="sr-only"> (use often)</span></span>, <span class="s t1">"vs code"<span class="sr-only"> (use often)</span></span>, <span class="s t2">"intellij"<span class="sr-only"> (have used)</span></span>],
-  },
-  design: {
-    interface: [<span class="s t1">"figma"<span class="sr-only"> (use often)</span></span>, <span class="s t1">"responsive web design"<span class="sr-only"> (use often)</span></span>],
-    visual: [<span class="s t1">"canva"<span class="sr-only"> (use often)</span></span>, <span class="s t2">"editorial layout"<span class="sr-only"> (have used)</span></span>],
-  },
-  media: {
-    video: [<span class="s t1">"capcut"<span class="sr-only"> (use often)</span></span>, <span class="s t2">"davinci resolve"<span class="sr-only"> (have used)</span></span>],
-    marketing: [<span class="s t1">"mailchimp"<span class="sr-only"> (use often)</span></span>, <span class="s t1">"meta business suite"<span class="sr-only"> (use often)</span></span>],
-    workflow: [<span class="s t1">"notion"<span class="sr-only"> (use often)</span></span>],
-  },
-  exploring: [<span class="s t3">"3d / blender"<span class="sr-only"> (exploring)</span></span>], <span class="c">// one red error screen at a time</span>
-};</code></pre>
+<pre class="mono" tabindex="0" aria-label="skills, grouped by type"><code><span class="code__l"><span class="k">const</span> skills = {</span><span class="code__l code__l--g">  <span class="g">languages: </span>[<span class="s t1">"javascript"<span class="sr-only"> (use often)</span></span>, <span class="s t1">"html/css"<span class="sr-only"> (use often)</span></span>, <span class="s t2">"python"<span class="sr-only"> (have used)</span></span>, <span class="s t2">"java"<span class="sr-only"> (have used)</span></span>, <span class="s t2">"c++"<span class="sr-only"> (have used)</span></span>],</span><span class="code__l code__l--g">  <span class="g">frontend:  </span>[<span class="s t2">"react"<span class="sr-only"> (have used)</span></span>, <span class="s t2">"vite"<span class="sr-only"> (have used)</span></span>, <span class="s t2">"react native"<span class="sr-only"> (have used)</span></span>, <span class="s t1">"responsive web design"<span class="sr-only"> (use often)</span></span>],</span><span class="code__l code__l--g">  <span class="g">design:    </span>[<span class="s t1">"figma"<span class="sr-only"> (use often)</span></span>, <span class="s t1">"canva"<span class="sr-only"> (use often)</span></span>, <span class="s t2">"editorial layout"<span class="sr-only"> (have used)</span></span>],</span><span class="code__l code__l--g">  <span class="g">media:     </span>[<span class="s t1">"capcut"<span class="sr-only"> (use often)</span></span>, <span class="s t2">"davinci resolve"<span class="sr-only"> (have used)</span></span>, <span class="s t1">"mailchimp"<span class="sr-only"> (use often)</span></span>, <span class="s t1">"meta business suite"<span class="sr-only"> (use often)</span></span>],</span><span class="code__l code__l--g">  <span class="g">tools:     </span>[<span class="s t1">"git"<span class="sr-only"> (use often)</span></span>, <span class="s t1">"github"<span class="sr-only"> (use often)</span></span>, <span class="s t1">"vs code"<span class="sr-only"> (use often)</span></span>, <span class="s t2">"intellij"<span class="sr-only"> (have used)</span></span>, <span class="s t1">"notion"<span class="sr-only"> (use often)</span></span>],</span><span class="code__l code__l--g">  <span class="g">exploring: </span>[<span class="s t3">"blender"<span class="sr-only"> (exploring)</span></span>],</span><span class="code__l">};</span></code></pre>
             <p class="code__legend mono" aria-hidden="true">
               <span><i class="s t1">"abc"</i> use often</span>
               <span><i class="s t2">"abc"</i> have used</span>

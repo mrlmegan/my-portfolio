@@ -10,7 +10,7 @@ Designed in Figma, built by hand in plain HTML, CSS and JavaScript modules. No f
 | --- | --- |
 | `index.html` | hero, three featured case studies, about (collage, skills, experience), contact |
 | `dev.html` | websites and code |
-| `design.html` | campaigns, event graphics, the yearbook, a logo |
+| `design.html` | campaigns, event graphics and the yearbook, one row each |
 | `work.html?p=<slug>` | a case study for each project, numbered from 01 / introduction. each section is a statement, then the detail, then the work |
 | `404.html` | not-found page; works at any depth on GitHub Pages |
 
