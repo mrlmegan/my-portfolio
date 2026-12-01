@@ -31,18 +31,6 @@ js/site.js        links and contact info
 assets/           images and video, resized for the web
 ```
 
-To add a project, add an entry to `WORKS` in `js/data.js` and drop its images in `assets/img/<slug>/`. Its card and case page are generated from that entry.
-
-## Run it locally
-
-ES modules need a server (opening the file directly won't work):
-
-```
-python -m http.server 8000
-```
-
-then open http://localhost:8000. In IntelliJ, right-click `index.html` → Open in Browser also works.
-
 ## Contact
 
 meganulambayar@gmail.com · [linkedin](https://www.linkedin.com/in/megan-ulambayar/)
