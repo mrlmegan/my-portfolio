@@ -1,5 +1,6 @@
 // home page: selected works rows + side quests strip
-import { WORKS, SELECTED, SIDE_QUESTS, bySlug } from "./data.js";
+import { WORKS, SELECTED, bySlug } from "./data.js";
+import { postersHTML } from "./posters.js";
 
 const caseUrl = (w) => `work.html?p=${w.slug}`;
 const tags = (list) => list.map((t) => `<li>${t}</li>`).join("");
@@ -23,15 +24,7 @@ export function renderHome() {
   }
 
   const strip = document.getElementById("side-quests");
-  if (strip) {
-    strip.innerHTML = SIDE_QUESTS.map((q, i) => `
-      <li data-reveal="${i * 60}">
-        <a class="sq" href="design.html">
-          <span class="sq__img"><img src="${q.src}" alt="${q.alt}" loading="lazy"></span>
-          <span class="sq__file mono">${q.cap}</span>
-        </a>
-      </li>`).join("");
-  }
+  if (strip) strip.innerHTML = postersHTML("link");
 
   const counts = document.getElementById("work-count");
   if (counts) {

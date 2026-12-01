@@ -36,9 +36,8 @@ export const WORKS = [
       "the company used the site from june 2024 to 2026. i'm now redesigning it in figma and rebuilding it with what i've learned since.",
     stats: [["2024–26", "in use by the company"], ["3 mos", "to build, apr – jun 2024"], ["0", "frameworks"]],
     gallery: [
-      { src: img("menkai/home.jpg"), alt: "Menkai home page on desktop", cap: "home · desktop", device: "desktop" },
+      { src: img("menkai/home.jpg"), alt: "Menkai home page on desktop", cap: "home page", device: "desktop" },
       { src: img("menkai/product.jpg"), alt: "Shacman Tongli 110A dump truck spec page", cap: "model spec page", device: "desktop" },
-      { src: img("menkai/mobile.jpg"), alt: "Menkai home page on a phone", cap: "home · phone", device: "phone" },
     ],
     widget: "device",
   },
@@ -271,15 +270,29 @@ export const WORKS = [
   },
 ];
 
-// smaller pieces, shown as a poster strip
+// smaller pieces, shown as a poster strip.
+// items that share a `series` are drawn as one linked set.
+export const SERIES = {
+  "lost-in-translation": { name: "lost in translation", note: "one event, three posts" },
+};
+
 export const SIDE_QUESTS = [
-  { src: img("posters/lost-in-translation.jpg"), alt: "Lost in Translation event poster", cap: "lost-in-translation.png" },
-  { src: img("posters/design-to-code.jpg"), alt: "Design-to-code challenge poster", cap: "design-to-code.png" },
-  { src: img("posters/designers-meet-developers.jpg"), alt: "Designers, meet developers poster", cap: "designers-meet-devs.png" },
-  { src: img("posters/same-team.jpg"), alt: "Same team poster", cap: "same-team.png" },
+  { src: img("posters/lost-in-translation.jpg"), alt: "Lost in Translation event poster", cap: "lost-in-translation.png", series: "lost-in-translation" },
+  { src: img("posters/design-to-code.jpg"), alt: "Design-to-code challenge poster", cap: "design-to-code.png", series: "lost-in-translation" },
+  { src: img("posters/designers-meet-developers.jpg"), alt: "Designers, meet developers poster", cap: "designers-meet-devs.png", series: "lost-in-translation" },
   { src: img("posters/linkedin-clinic.jpg"), alt: "Portfolio and LinkedIn clinic poster", cap: "portfolio-clinic.png" },
-  { src: img("posters/e-board.jpg"), alt: "Meet our new e-board post", cap: "e-board.png" },
 ];
+
+// group consecutive items of the same series: [{ series, items: [...] }, { items: [single] }, ...]
+export function groupPosters(list = SIDE_QUESTS) {
+  const groups = [];
+  for (const p of list) {
+    const last = groups[groups.length - 1];
+    if (p.series && last?.series === p.series) last.items.push(p);
+    else groups.push({ series: p.series || null, items: [p] });
+  }
+  return groups;
+}
 
 export const SELECTED = ["menkai", "aplus", "umass-design"];
 

@@ -282,19 +282,46 @@ main, footer { position: relative; z-index: 1; }
 .side { padding-top: 140px; }
 .side .section-head { margin-bottom: 8px; }
 .side__sub { color: var(--mut); margin-bottom: 32px; }
-.side__grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
-.sq { display: block; text-decoration: none; }
-.sq__img { display: block; border-radius: 8px; overflow: hidden; aspect-ratio: 4 / 5; transition: transform 0.35s var(--ease), box-shadow 0.35s; }
-.side__grid li:nth-child(odd) .sq__img { transform: rotate(-1.2deg); }
-.side__grid li:nth-child(even) .sq__img { transform: rotate(1deg); }
-.sq:hover .sq__img { transform: translateY(-6px) rotate(0); box-shadow: 0 14px 30px rgba(234, 156, 196, 0.18); }
-.sq__img img { width: 100%; height: 100%; object-fit: cover; }
-.sq__file { display: block; margin-top: 10px; font-size: 11px; color: var(--mut); transition: color 0.2s; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sq:hover .sq__file { color: var(--pink); }
+/* poster strip (home side quests + design "more posters") */
+.pst-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; align-items: end; }
+.pst { display: block; width: 100%; text-align: left; text-decoration: none; }
+.pst__img { display: block; border-radius: 8px; overflow: hidden; aspect-ratio: 4 / 5; transition: transform 0.35s var(--ease), box-shadow 0.35s; }
+.pst__img img { width: 100%; height: 100%; object-fit: cover; }
+.pst-one:nth-child(odd) .pst__img { transform: rotate(-1.2deg); }
+.pst-one:nth-child(even) .pst__img { transform: rotate(1deg); }
+.pst:hover .pst__img { transform: translateY(-6px) rotate(0); box-shadow: 0 14px 30px rgba(234, 156, 196, 0.18); }
+.pst__file { display: block; margin-top: 10px; font-size: 11px; color: var(--mut); transition: color 0.2s; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pst__file b { font-weight: 400; color: var(--pink); }
+.pst:hover .pst__file { color: var(--pink); }
+
+/* a series: one frame, one line running through it, everything moves together */
+.pst-series {
+  grid-column: span var(--n); position: relative; padding: 14px 14px 12px;
+  border: 1px dashed rgba(234, 156, 196, 0.45); border-radius: 12px; background: rgba(234, 156, 196, 0.03);
+}
+.pst-series__head { font-size: 11px; color: var(--txt-hi); margin-bottom: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pst-series__head span { color: var(--mut); }
+.pst-series__tag { display: inline-block; margin-right: 8px; padding: 2px 6px; border-radius: 4px; background: var(--pink); color: #161616; font: 10px var(--pixel); letter-spacing: 0.06em; text-transform: uppercase; }
+.pst-series__row { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 12px; padding-top: 10px; }
+.pst-series__row::before {
+  content: ""; position: absolute; top: 3px; left: calc(50% / var(--n)); right: calc(50% / var(--n));
+  height: 2px; background: var(--pink); opacity: 0.7;
+}
+.pst-series__row > li { position: relative; }
+.pst-series__row > li::before {
+  content: ""; position: absolute; top: -10px; left: 50%; translate: -50% 0; width: 8px; height: 8px; border-radius: 50%;
+  background: #000; border: 2px solid var(--pink); z-index: 1;
+}
+.pst-series__row > li::after {
+  content: ""; position: absolute; top: -2px; left: 50%; width: 2px; height: 8px; translate: -50% 0; background: var(--pink); opacity: 0.7;
+}
+.pst-series:hover .pst__img { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(234, 156, 196, 0.18); }
+.pst-series:hover li:nth-child(2) .pst__img { transition-delay: 0.05s; }
+.pst-series:hover li:nth-child(3) .pst__img { transition-delay: 0.1s; }
 
 @media (max-width: 1024px) {
   .row { gap: 32px; }
-  .side__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .pst-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 }
 @media (max-width: 720px) {
   .selected { padding-top: 88px; }
@@ -303,7 +330,8 @@ main, footer { position: relative; z-index: 1; }
   .row .row__text, .row--flip .row__text { order: 2; }
   .row__img { order: 1; }
   .side { padding-top: 96px; }
-  .side__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .pst-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .pst-series { grid-column: 1 / -1; }
 }
 
 /* ---------- dev + design: page header ---------- */
@@ -368,11 +396,6 @@ main, footer { position: relative; z-index: 1; }
 
 .more { padding-top: 64px; }
 .more h2 { margin-bottom: 32px; }
-.more__grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
-.more__item { display: block; width: 100%; text-align: left; }
-.more__item img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; transition: transform 0.35s var(--ease); }
-.more__item:hover img { transform: translateY(-6px) rotate(-1deg); }
-.more__item span { display: block; margin-top: 8px; font-size: 11px; color: var(--mut); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* lightbox */
 .lightbox {
@@ -384,7 +407,6 @@ main, footer { position: relative; z-index: 1; }
 
 @media (max-width: 1024px) {
   .pwall { columns: 2; }
-  .more__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
   .wp { padding-top: calc(var(--nav-h) + 56px); }
@@ -393,7 +415,6 @@ main, footer { position: relative; z-index: 1; }
   .dgrid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
   .dcard__t { font-size: 24px; }
   .pwall { columns: 1; }
-  .more__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* ---------- case study (work.html) ---------- */

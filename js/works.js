@@ -1,6 +1,7 @@
 // dev.html and design.html: page header + a grid of project cards.
 // dev = clean two-column grid of "screens"; design = a looser, tilted wall.
-import { ofKind, SIDE_QUESTS } from "./data.js";
+import { ofKind } from "./data.js";
+import { postersHTML } from "./posters.js";
 
 const PAGES = {
   dev: {
@@ -71,14 +72,6 @@ export function renderWorks(kind) {
     ${kind === "design" ? `
       <section class="more" aria-labelledby="more-title">
         <h2 class="pixel h-section" id="more-title" data-reveal>&gt; more posters</h2>
-        <ul class="more__grid">
-          ${SIDE_QUESTS.map((q, i) => `
-            <li data-reveal="${(i % 3) * 60}">
-              <button class="more__item" type="button" data-zoom="${q.src}" data-alt="${q.alt}">
-                <img src="${q.src}" alt="${q.alt}" loading="lazy">
-                <span class="mono">${q.cap}</span>
-              </button>
-            </li>`).join("")}
-        </ul>
+        <ul class="pst-grid">${postersHTML("zoom")}</ul>
       </section>` : ""}`;
 }
