@@ -1,4 +1,5 @@
-// entry point: shared pieces first, then whatever the page needs
+// entry point: page content first (so the nav knows which section it's in),
+// then the shared pieces
 import { initGrid } from "./grid.js";
 import { renderNav } from "./nav.js";
 import { renderFooter } from "./footer.js";
@@ -8,7 +9,6 @@ import { initLightbox } from "./lightbox.js";
 const page = document.body.dataset.page;
 
 initGrid();
-renderNav(page, document.body.dataset.section);
 
 if (page === "home") {
   const { renderHome } = await import("./home.js");
@@ -16,10 +16,12 @@ if (page === "home") {
 } else if (page === "dev" || page === "design") {
   const { renderWorks } = await import("./works.js");
   renderWorks(page);
+} else if (page === "work") {
+  const { renderCase } = await import("./case.js");
+  renderCase();
 }
 
+renderNav(page, document.body.dataset.section);
 renderFooter();
 initLightbox();
 initReveal();
-
-console.log(`%cmegan.ulambayar%c ${page}`, "color:#ea9cc4;font-weight:bold", "color:inherit");
