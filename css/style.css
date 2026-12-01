@@ -96,6 +96,85 @@ main, footer { position: relative; z-index: 1; }
 .btn .arrow { display: inline-block; transition: transform 0.2s var(--ease); }
 .btn:hover .arrow { transform: translate(2px, -2px); }
 
+/* ---------- nav ---------- */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  transition: transform 0.45s var(--ease);
+}
+.nav.is-hidden { transform: translateY(-110%); }
+.nav::before {
+  content: ""; position: absolute; inset: 0 0 -48px 0; pointer-events: none;
+  background: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.88) 45%, transparent 100%);
+  opacity: 0; transition: opacity 0.3s ease;
+}
+.nav.is-scrolled::before { opacity: 1; }
+.nav__in {
+  position: relative; display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; max-width: var(--wrap); margin: 0 auto; padding: 18px var(--gutter);
+}
+.nav__logo {
+  font: 13px var(--pixel); letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--txt); text-decoration: none; white-space: nowrap; transition: color 0.2s;
+}
+.nav__logo:hover { color: var(--pink); }
+.nav__short { display: none; }
+.nav__links { display: flex; align-items: center; gap: 6px; }
+.nav__a {
+  display: inline-flex; align-items: center; gap: 4px;
+  font: 13px var(--mono); color: rgba(255, 255, 255, 0.78); text-decoration: none;
+  padding: 6px 10px; border-radius: 6px; border: 1px solid transparent; white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.nav__a:hover { color: var(--pink); }
+.nav__a.is-active { color: var(--pink); border-color: rgba(234, 156, 196, 0.7); background: rgba(234, 156, 196, 0.06); }
+.nav__arrow { font-size: 11px; opacity: 0.8; transform: translateY(-1px); transition: transform 0.2s var(--ease); }
+.nav__a:hover .nav__arrow { transform: translate(2px, -3px); }
+
+@media (max-width: 640px) {
+  .nav__in { padding: 12px var(--gutter); gap: 8px; }
+  .nav__long { display: none; }
+  .nav__short { display: inline; }
+  .nav__links { gap: 0; }
+  .nav__a { font-size: 12px; padding: 5px 6px; }
+}
+
+/* ---------- home: hero ---------- */
+.hero {
+  min-height: 100svh; display: grid; grid-template-rows: 1fr auto;
+  align-items: center; padding: calc(var(--nav-h) + 40px) var(--gutter) 56px;
+  max-width: var(--wrap); margin: 0 auto; text-align: center;
+}
+.hero__stage { position: relative; width: fit-content; margin: 0 auto; padding: 0.5em 0; }
+.hero__title {
+  font-weight: 800; color: var(--txt); letter-spacing: -0.06em; line-height: 0.9;
+}
+.hero__line { display: block; font-size: clamp(56px, 10.4vw, 150px); }
+.hero__line--big { font-size: clamp(72px, 13.6vw, 196px); }
+.hero__hello, .hero__name { position: absolute; font-size: clamp(28px, 3.6vw, 52px); line-height: 1; white-space: nowrap; }
+.hero__hello { left: -0.4em; top: -0.75em; transform: rotate(-4deg); }
+.hero__name  { right: -0.6em; bottom: -0.55em; transform: rotate(-3deg); }
+.hero__foot { padding-top: 64px; }
+.hero__tag { font-weight: 600; font-size: clamp(18px, 2vw, 22px); color: var(--txt-hi); }
+.hero__sub { color: var(--mut); max-width: 44ch; margin: 6px auto 24px; }
+.hero__cta { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+/* load-in: quick, staggered */
+.hero__title, .hero__hello, .hero__name, .hero__foot { animation: 0.6s var(--ease) both; }
+.hero__title { animation-name: rise; }
+.hero__hello { animation-name: from-left; animation-delay: 0.1s; }
+.hero__name  { animation-name: from-right; animation-delay: 0.25s; }
+.hero__foot  { animation-name: rise; animation-delay: 0.35s; }
+@keyframes rise { from { opacity: 0; transform: translateY(40px); } }
+@keyframes from-left { from { opacity: 0; translate: -24px 0; } }
+@keyframes from-right { from { opacity: 0; translate: 24px 0; } }
+
+@media (max-width: 640px) {
+  .hero { padding-bottom: 40px; }
+  .hero__hello { left: 0; top: -0.6em; }
+  .hero__name { right: 0; bottom: -0.9em; }
+  .hero__foot { padding-top: 56px; }
+}
+
 /* ---------- scroll reveal ---------- */
 [data-reveal] {
   opacity: 0; transform: translateY(16px);
