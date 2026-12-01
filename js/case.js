@@ -149,21 +149,24 @@ const WIDGETS = {
     }));
   },
 
-  // a+: swipeable launch carousel, a flippable door hanger and the reel
+  // a+: switchable carousels (freeze / lighting), a flippable door hanger and reels
   carousel(stage, w) {
-    const slides = w.gallery;
+    let slides = w.collections[0].slides;
     stage.innerHTML = `
+      <div class="w-seg w-feed__switch" role="group" aria-label="campaign">
+        ${w.collections.map((c, k) => `<button type="button" data-col="${k}" aria-pressed="${k === 0}">${c.name}</button>`).join("")}
+      </div>
       <div class="w-feed">
         <div class="w-post">
           <div class="w-post__head mono"><span class="w-post__av">A+</span>a+ gutter &amp; window cleaning<span class="w-post__more">···</span></div>
-          <div class="w-post__track" tabindex="0" aria-label="launch carousel, use arrow keys">
-            <div class="w-post__slides">${slides.map((s) => `<img src="${s.src}" alt="${s.alt}" draggable="false">`).join("")}</div>
+          <div class="w-post__track" tabindex="0" aria-label="carousel, use arrow keys">
+            <div class="w-post__slides"></div>
             <button class="w-post__nav w-post__nav--prev" type="button" aria-label="previous slide">‹</button>
             <button class="w-post__nav w-post__nav--next" type="button" aria-label="next slide">›</button>
-            <span class="w-post__count mono">1/${slides.length}</span>
+            <span class="w-post__count mono"></span>
           </div>
-          <div class="w-post__dots" aria-hidden="true">${slides.map((_, k) => `<i class="${k ? "" : "is-on"}"></i>`).join("")}</div>
-          <p class="w-post__cap mono">${slides[0].cap}</p>
+          <div class="w-post__dots" aria-hidden="true"></div>
+          <p class="w-post__cap mono"></p>
         </div>
 
         <div class="w-side">
@@ -194,17 +197,30 @@ const WIDGETS = {
 
     const strip = $(".w-post__slides", stage);
     const track = $(".w-post__track", stage);
-    const dots = $$(".w-post__dots i", stage);
+    const dotsBox = $(".w-post__dots", stage);
     const count = $(".w-post__count", stage);
     const cap = $(".w-post__cap", stage);
     let at = 0;
     const go = (k) => {
       at = Math.max(0, Math.min(slides.length - 1, k));
       strip.style.transform = `translateX(${-100 * at}%)`;
-      dots.forEach((d, j) => d.classList.toggle("is-on", j === at));
+      $$("i", dotsBox).forEach((d, j) => d.classList.toggle("is-on", j === at));
       count.textContent = `${at + 1}/${slides.length}`;
       cap.textContent = slides[at].cap;
     };
+    // switch campaign: swap the slides without animating back to the start
+    const load = (k) => {
+      slides = w.collections[k].slides;
+      $$("[data-col]", stage).forEach((b) => b.setAttribute("aria-pressed", +b.dataset.col === k));
+      strip.style.transition = "none";
+      strip.innerHTML = slides.map((s) => `<img src="${s.src}" alt="${s.alt}" draggable="false">`).join("");
+      dotsBox.innerHTML = slides.map(() => "<i></i>").join("");
+      go(0);
+      void strip.offsetWidth;
+      strip.style.transition = "";
+    };
+    $$("[data-col]", stage).forEach((b) => b.addEventListener("click", () => load(+b.dataset.col)));
+    load(0);
     $(".w-post__nav--prev", stage).addEventListener("click", () => go(at - 1));
     $(".w-post__nav--next", stage).addEventListener("click", () => go(at + 1));
     track.addEventListener("keydown", (e) => {

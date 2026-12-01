@@ -7,7 +7,7 @@ export function postersHTML(mode) {
   let n = 0;
   const poster = (p, k, total) => {
     const inner = `
-      <span class="pst__img"><img src="${p.src}" alt="${p.alt}" loading="lazy"></span>
+      <span class="pst__img">${p.tag ? `<span class="sticker">${p.tag}</span>` : ""}<img src="${p.src}" alt="${p.alt}" loading="lazy"></span>
       <span class="pst__file mono">${total ? `<b>${k + 1}/${total}</b> ` : ""}${p.cap}</span>`;
     return mode === "zoom"
       ? `<button class="pst" type="button" data-zoom="${p.src}" data-alt="${p.alt}">${inner}</button>`

@@ -46,28 +46,44 @@ export const WORKS = [
     slug: "aplus",
     kind: "design",
     title: "a+ gutter & window cleaning",
-    line: "a permanent-lighting launch, a door hanger and reels for a local service business in kamloops, bc.",
+    line: "seasonal carousels, a door hanger and reels for a local service business in kamloops, bc.",
     role: "marketing graphic designer (remote)",
     year: "2026",
-    tags: ["canva", "capcut", "mailchimp", "social", "print"],
-    cover: { src: img("aplus/lighting-1.jpg"), alt: "Permanent Christmas lighting is here poster" },
+    tags: ["canva", "capcut", "mailchimp", "meta business suite", "print"],
+    cover: { src: img("aplus/freeze-1.jpg"), alt: "Beat the freeze carousel cover with icicles hanging from a gutter" },
     theme: { accent: "#f2c94c", variant: "feed" },
     brief:
-      "a+ was adding permanent lighting installs to its gutter and window work, and needed homeowners in kamloops to notice. i'm the only designer, from first idea to published post.",
+      "a local gutter and window cleaning business in kamloops needed homeowners to book at the right moment of each season. i'm the solo designer and content producer, from first idea to published post.",
     did: [
-      "designed a five-slide launch carousel, each slide built around one message you can read at a glance.",
-      "made a two-sided door hanger for lighting installs, plus mailchimp newsletters and posters.",
-      "cut short-form reels in capcut from concept to upload, and wrote separate instagram and facebook captions in meta business suite.",
-      "used post analytics to decide what to boost and re-share, publishing at least one new piece a week.",
+      "built each carousel around one message you can read at a glance: book your gutters before the freeze, and permanent lighting installs for the holidays.",
+      "designed mailchimp email newsletters, posters and a two-sided door hanger.",
+      "produce short-form reels from concept through edit and upload in capcut.",
+      "write platform-specific copy for instagram and facebook in meta business suite, and use post analytics to decide what to boost and re-share.",
+      "keep a bi-weekly publishing cadence, at least one new piece every two weeks, through a shared task tracker with deadlines.",
     ],
-    result: "the top reel passed 4,000 views, and one poster reached 1,000 views within three hours of posting, with no paid boost.",
-    stats: [["4,000+", "views on the top reel"], ["1,000", "views in 3 hours, no paid boost"], ["1+", "new piece every week"]],
-    gallery: [
-      { src: img("aplus/lighting-1.jpg"), alt: "Permanent Christmas lighting is here", cap: "1 / the hook" },
-      { src: img("aplus/lighting-2.jpg"), alt: "Our install, every colour, year-round", cap: "2 / the promise" },
-      { src: img("aplus/lighting-3.jpg"), alt: "House lit with permanent lights", cap: "3 / the proof" },
-      { src: img("aplus/lighting-4.jpg"), alt: "Installed by us, trusted by you", cap: "4 / the trust" },
-      { src: img("aplus/lighting-5.jpg"), alt: "Scan to get your quote", cap: "5 / the ask" },
+    result: "the top reel reached 4,000+ views, and one poster reached 1,000 views in 3 hours with no paid boost.",
+    stats: [["4,000+", "views on the top reel"], ["1,000", "views in 3 hours, no paid boost"], ["1+", "new piece every two weeks"]],
+    collections: [
+      {
+        name: "beat the freeze",
+        slides: [
+          { src: img("aplus/freeze-1.jpg"), alt: "Beat the freeze. Get your gutters cleaned before it freezes.", cap: "1 / the hook" },
+          { src: img("aplus/freeze-2.jpg"), alt: "What freezing does to a fall gutter: ice dams, sagging gutters, icy walkways", cap: "2 / the problem" },
+          { src: img("aplus/freeze-3.jpg"), alt: "One visit. Winter-ready. Checklist of what the cleaning covers", cap: "3 / the fix" },
+          { src: img("aplus/freeze-4.jpg"), alt: "Book before we hit 0°C, with a thermometer graphic", cap: "4 / the deadline" },
+          { src: img("aplus/freeze-5.jpg"), alt: "Book before it freezes. Call to book", cap: "5 / the ask" },
+        ],
+      },
+      {
+        name: "permanent lighting",
+        slides: [
+          { src: img("aplus/lighting-1.jpg"), alt: "Permanent outdoor lighting is here", cap: "1 / the hook" },
+          { src: img("aplus/lighting-2.jpg"), alt: "Our install, every colour, year-round", cap: "2 / the promise" },
+          { src: img("aplus/lighting-3.jpg"), alt: "House lit with permanent lights, before and after", cap: "3 / the proof" },
+          { src: img("aplus/lighting-4.jpg"), alt: "Installed by us, trusted by you", cap: "4 / the trust" },
+          { src: img("aplus/lighting-5.jpg"), alt: "Scan to get your quote", cap: "5 / the ask" },
+        ],
+      },
     ],
     extras: [
       { src: img("aplus/door-hanger-front.jpg"), alt: "Door hanger front for light installation", cap: "door hanger · front" },
@@ -142,7 +158,7 @@ export const WORKS = [
     did: [
       "led the yearbook as editor-in-chief two years running, as part of the digital media program i co-founded.",
       "built the book in canva: a sticker-collage cover, full-bleed section openers, and collage spreads for events like homecoming and pep rally.",
-      "worked with the yearbook group inside a 24-student media team split into editing, news video, podcast and yearbook.",
+      "in year two, co-taught 24 students and organized them into four production teams: editing, news video, podcast and yearbook.",
     ],
     result: "a 139-page book covering the 2024–25 school year, the second edition i led.",
     stats: [["139", "pages"], ["2", "editions as editor-in-chief"], ["24", "students on the media team"]],
@@ -286,6 +302,7 @@ export const SIDE_QUESTS = [
   { src: img("posters/design-to-code.jpg"), alt: "Design-to-code challenge poster", cap: "design-to-code.png", series: "lost-in-translation" },
   { src: img("posters/designers-meet-developers.jpg"), alt: "Designers, meet developers poster", cap: "designers-meet-devs.png", series: "lost-in-translation" },
   { src: img("posters/linkedin-clinic.jpg"), alt: "Portfolio and LinkedIn clinic poster", cap: "portfolio-clinic.png" },
+  { src: img("posters/roast-logo.jpg"), alt: "Roast coffee house holiday logo redesign, with an ornament for the o and a star on the t", cap: "roast-logo.png", tag: "contest entry" },
 ];
 
 // group consecutive items of the same series: [{ series, items: [...] }, { items: [single] }, ...]
