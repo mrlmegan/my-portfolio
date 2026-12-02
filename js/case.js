@@ -758,14 +758,14 @@ const WIDGETS = {
   cursor(stage) {
     stage.innerHTML = `
       <div class="w-cur">
-        <canvas class="w-cur__c" aria-label="a pink drafting grid; hovering it magnifies the grid and the snapping cursor"></canvas>
+        <canvas class="w-cur__c" data-own-cursor aria-label="a pink drafting grid; hovering it magnifies the grid and the snapping cursor"></canvas>
         <p class="w-cur__read mono">x 00 · y 00</p>
         <p class="w-hint mono">hover to look closer · the marker snaps every 28px</p>
       </div>`;
     const c = $(".w-cur__c", stage);
     const read = $(".w-cur__read", stage);
     const ctx = c.getContext("2d");
-    const CELL = 28, ZOOM = 3, R = 92;
+    const CELL = 28, ZOOM = 2.5, R = 150;
     let W = 0, H = 0, px = -1, py = -1, sx = 0, sy = 0, on = false;
     const scene = (g, mx, my) => {
       for (let x = 0; x <= W; x += CELL) {

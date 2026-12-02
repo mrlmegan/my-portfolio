@@ -151,7 +151,8 @@ export function initGrid() {
     m.y = e.clientY;
     m.sx = Math.round(m.x / CFG.cell) * CFG.cell;
     m.sy = Math.round(m.y / CFG.cell) * CFG.cell;
-    m.ta = 1;
+    // anything that draws its own cursor (the demo on the portfolio case) hides this one
+    m.ta = e.target?.closest?.("[data-own-cursor]") ? 0 : 1;
     m.thover = e.target?.closest?.(HOVERABLE) ? 1 : 0;
     request();
   }

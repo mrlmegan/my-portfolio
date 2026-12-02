@@ -1057,7 +1057,7 @@ body::after {
 
 /* widget: cursor (this site) */
 .w-cur { position: relative; }
-.w-cur__c { display: block; width: 100%; height: min(340px, 46vh); border: 1px solid var(--line); border-radius: 14px; background: #050506; cursor: none; touch-action: none; }
+.w-cur__c { display: block; width: 100%; height: min(420px, 56vh); border: 1px solid var(--line); border-radius: 14px; background: #050506; cursor: none; touch-action: none; }
 .w-cur__read { position: absolute; top: 12px; right: 14px; font-size: 12px; color: var(--pink); }
 
 /* widget: blueprint (this site). the panel is exactly as tall as the screenshot */
