@@ -58,51 +58,8 @@ export const WORKS = [
         body: ["in 2024 i hand-coded the company's first site in html, css and vanilla javascript. two years later i went back to rebuild it with what i've learned since."],
       },
       {
-        key: "audit", label: "audit", title: "what slowed buyers down",
-        lead: "i went through the 2024 site page by page and wrote down every place a buyer could get stuck.",
-        compare: [
-          { topic: "first screen", before: "a splash screen you had to click through", after: "opens on the trucks and one clear next step" },
-          { topic: "contact", before: "a phone number only on the contacts page", after: "“request a price” in the header and on every model, tap-to-call" },
-          { topic: "navigation", before: "seven menu links to an “under construction” page", after: "only pages that exist are linked" },
-          { topic: "phones", before: "spec tables ran off the screen, under the drawing", after: "specs stack into label / value pairs" },
-          { topic: "key numbers", before: "buried in long tables", after: "the 3–4 numbers buyers compare sit at the top" },
-          { topic: "type + colour", before: "a latin-only font; red, maroon and yellow competing", after: "one cyrillic typeface (onest), a small token palette" },
-          { topic: "images", before: "140 mb of full-size camera photos", after: "44 photos resized to webp: 70 mb → 3.7 mb" },
-          { topic: "upkeep", before: "one hand-copied html file per model", after: "one template, driven by a data file" },
-        ],
-      },
-      {
-        key: "architecture", label: "architecture", title: "data, not pages.",
-        lead: "each product page used to be its own hand-copied html file of 250–400 lines. now all eight models share one template and one json file.",
-        points: [
-          "react 19 and vite, react router for pages, css modules on top of one token file for colour, type and spacing",
-          "a script pulled every model out of the old html spec tables into <code>catalog.json</code>. a model page is <code>Product.jsx</code> plus one entry",
-          "the headline numbers are stored as labels and looked up in the full spec sheet, so they can never disagree with the table",
-          "after each build, <code>index.html</code> is copied to <code>404.html</code> so client-side routes survive a refresh on github pages",
-        ],
-        code: {
-          file: "src/lib/catalog.js",
-          text: `/** finds a spec row by its label anywhere in the product's spec groups */
-export function findSpec(product, label) {
-  for (const group of product.specGroups) {
-    const row = group.rows.find((r) => r.label === label)
-    if (row) return row
-  }
-  return null
-}
-
-/** the headline numbers shown at the top of a product page and on cards */
-export const keySpecs = (product) =>
-  product.keySpecs.map((label) => findSpec(product, label)).filter(Boolean)`,
-        },
-      },
-      {
         key: "design", label: "design → code", title: "same trucks, clearer path.",
         lead: "each page was redesigned in figma first, then built. drag across the screen to compare 2024 with 2026.",
-        devices: [
-          { src: img("menkai/redesign-home.jpg"), alt: "The Menkai redesign home page on a laptop", kind: "laptop" },
-          { src: img("menkai/redesign-product-mobile.jpg"), alt: "The Menkai redesign model page on a phone", kind: "phone" },
-        ],
         widget: "compare",
       },
       {
@@ -130,6 +87,166 @@ export const keySpecs = (product) =>
         ],
       },
       {
+        key: "audit", label: "audit", title: "what slowed buyers down",
+        lead: "i went back through the 2024 site page by page. open any card to see the problem in the original.",
+        compare: [
+          {
+            topic: "first screen", before: "a splash screen you had to click through", after: "opens on the trucks and one clear next step",
+            detail: {
+              media: [
+                { kind: "img", label: "2024", src: img("menkai/original-splash.jpg"), alt: "The 2024 splash screen: a spinning logo you click to enter",
+                  notes: [{ t: "a spinning logo. you click anywhere to enter", y: 30 }, { t: "nothing about trucks yet", y: 72 }] },
+                { kind: "img", label: "2026", src: img("menkai/redesign-home.jpg"), alt: "The redesigned home page opening on a dump truck",
+                  notes: [{ t: "the product, straight away", y: 35 }, { t: "two buttons: see the trucks, ask for a price", y: 68 }] },
+              ],
+            },
+          },
+          {
+            topic: "contact", before: "a phone number only on the contacts page", after: "“request a price” in the header and on every model, tap-to-call",
+            detail: {
+              media: [
+                { kind: "img", label: "2024", src: img("menkai/home.jpg"), alt: "The 2024 home page header with no phone number",
+                  notes: [{ t: "no phone, no way to ask for a price", y: 6 }] },
+                { kind: "img", label: "2026", src: img("menkai/redesign-home.jpg"), alt: "The redesigned header with a phone number and a request-a-price button",
+                  notes: [{ t: "phone + “request a price” in every header", y: 6 }] },
+              ],
+            },
+          },
+          {
+            topic: "navigation", before: "menu links to an “under construction” page", after: "only pages that exist are linked",
+            detail: {
+              media: [
+                { kind: "code", label: "2024", file: "main.html, the menu", text: `<li><a href="emptypages/underconstructionpage.html">Бортовой</a></li>
+<li><a href="emptypages/underconstructionpage.html">Тягачи</a></li>
+<li><a href="emptypages/underconstructionpage.html">Спецтехника</a></li>
+<li><a href="emptypages/underconstructionpage.html">Запчасти</a></li>
+<li><a href="emptypages/underconstructionpage.html">Сервис</a></li>
+<li><a href="emptypages/underconstructionpage.html">Дилеры</a></li>`,
+                  notes: [{ t: "six menu items, one destination", y: 45 }] },
+                { kind: "img", label: "2024", src: img("menkai/original-under-construction.jpg"), alt: "The 2024 page in development screen",
+                  notes: [{ t: "“page in development”, wherever you clicked", y: 45 }] },
+              ],
+            },
+          },
+          {
+            topic: "phones", before: "spec tables ran off the screen, under the drawing", after: "specs stack into label / value pairs",
+            detail: {
+              phone: true,
+              media: [
+                { kind: "img", label: "2024", src: img("menkai/original-product-mobile.jpg"), alt: "The 2024 model page on a phone",
+                  notes: [{ t: "the drawing sits on top of the table", y: 74 }, { t: "the table runs off the right edge", y: 96 }] },
+                { kind: "img", label: "2026", src: img("menkai/redesign-product-mobile.jpg"), alt: "The redesigned model page on a phone",
+                  notes: [{ t: "key numbers first", y: 66 }, { t: "the button stays in reach", y: 92 }] },
+              ],
+            },
+          },
+          {
+            topic: "key numbers", before: "buried in long tables", after: "the 3–4 numbers buyers compare sit at the top",
+            detail: {
+              media: [
+                { kind: "img", label: "2024", src: img("menkai/product.jpg"), alt: "The 2024 spec page, a long table",
+                  notes: [{ t: "the numbers that matter are somewhere in here", y: 70 }] },
+                { kind: "img", label: "2026", src: img("menkai/redesign-product.jpg"), alt: "The redesigned model page with four key numbers under the title",
+                  notes: [{ t: "weight, power, wheels, body volume: up top", y: 52 }] },
+              ],
+            },
+          },
+          {
+            topic: "type + colour", before: "a latin-only font; red, maroon and yellow competing", after: "one cyrillic typeface (onest), a small token palette",
+            detail: {
+              media: [
+                { kind: "code", label: "2024", file: "style.css, excerpts", text: `* {
+    font-family: 'Poppins', sans-serif;
+}
+.nav-menu .nav-item .nav-link {
+    color: red;
+}
+label h1 {
+    color: #fb0100;
+}
+th {
+    background-color: rgb(138, 46, 46);
+}`,
+                  notes: [{ t: "declared, never loaded, and no cyrillic anyway", y: 10 }, { t: "three different reds", y: 62 }] },
+                { kind: "code", label: "2026", file: "src/styles/tokens.css, excerpt", text: `:root {
+  --brand: #d71920;
+  --brand-strong: #b5141a;
+  --ink: #16181b;
+  --paper: #f6f5f2;
+  --font-sans: 'Onest Variable', system-ui, sans-serif;
+}`,
+                  notes: [{ t: "one red, about 5.2:1 against white text", y: 22 }, { t: "onest covers cyrillic", y: 80 }] },
+              ],
+            },
+          },
+          {
+            topic: "images", before: "140 mb of full-size camera photos", after: "44 photos resized to webp: 70 mb → 3.7 mb",
+            detail: {
+              media: [
+                { kind: "code", label: "2024", file: "pics/, the largest files", text: `22.2 MB  slideshow/dumptruckvid.mp4
+ 7.0 MB  …/dumptruckthree.JPG
+ 6.7 MB  slideshow/slideshow5.jpg
+ 6.7 MB  …/semitrailer8.jpg
+ 6.7 MB  …/aboutuspic2.jpg
+──────
+145.7 MB in 94 files`,
+                  notes: [{ t: "straight off the camera", y: 30 }, { t: "all of it downloaded by a phone", y: 88 }] },
+                { kind: "code", label: "2026", file: "scripts/optimize-images.mjs", text: `const settingsFor = (out) => {
+  if (out.startsWith('schematics/')) return { width: 1600, quality: 90 }
+  if (out === 'site/logo.webp') return { width: 240, quality: 90 }
+  if (out.startsWith('site/hero')) return { width: 2400, quality: 72 }
+  return { width: 1600, quality: 74 }
+}`,
+                  notes: [{ t: "drawings keep more detail", y: 20 }, { t: "everything else: 1600px, quality 74", y: 80 }] },
+              ],
+            },
+          },
+          {
+            topic: "upkeep", before: "one hand-copied html file per model", after: "one template, driven by a data file",
+            detail: {
+              media: [
+                { kind: "code", label: "2024", file: "dumptrucks110a.html (391 lines)", text: `<table class="squished-table">
+    <tr>
+        <th>Brand</th>
+        <td>SHACMAN TONGLI</td>
+    </tr>
+    <tr>
+        <th>Модель</th>
+        <td>STL-DK110A</td>
+    </tr>
+    …`,
+                  notes: [{ t: "every row typed by hand, in every model's file", y: 50 }] },
+                { kind: "code", label: "2026", file: "src/data/catalog.json, one entry", text: `{
+  "slug": "shacman-tongli-110",
+  "model": "STL-DK110",
+  "keySpecs": ["Полная масса", "Мощность двигателя", …],
+  "specGroups": [
+    { "title": "Основные характеристики", "rows": [ … ] }
+  ]
+}`,
+                  notes: [{ t: "the page is a template; this is all a model needs", y: 30 }, { t: "key numbers point at rows, never copies", y: 50 }] },
+              ],
+            },
+          },
+        ],
+      },
+      {
+        key: "architecture", label: "architecture", title: "data, not pages.",
+        lead: "each product page used to be its own hand-copied html file of 250–400 lines. now all eight models share one template and one json file.",
+        points: [
+          "react 19 and vite, react router for pages, css modules on top of one token file for colour, type and spacing",
+          "a script pulled every model out of the old html spec tables into <code>catalog.json</code>. a model page is <code>Product.jsx</code> plus one entry",
+          "the headline numbers are stored as labels and looked up in the full spec sheet, so they can never disagree with the table",
+          "after each build, <code>index.html</code> is copied to <code>404.html</code> so client-side routes survive a refresh on github pages",
+        ],
+        code: {
+          file: "src/lib/catalog.js, condensed",
+          text: `// key numbers are labels, looked up in the full sheet
+const keySpecs = (product) =>
+  product.keySpecs.map((label) => findSpec(product, label))`,
+        },
+      },
+      {
         key: "performance", label: "performance", title: "140 mb → 3.7 mb.",
         weights: {
           title: "the photos, before and after the pipeline",
@@ -139,18 +256,6 @@ export const keySpecs = (product) =>
           "a node script runs every original through <code>sharp</code>, with settings per type: photos at 1600px and quality 74, the hero at 2400px and 72, line drawings at 1600px and 90",
           "<code>.rotate()</code> respects each camera's orientation flag, and nothing is ever enlarged",
           "a manifest maps every output file to its original, so the whole set rebuilds with one command",
-        ],
-      },
-      {
-        key: "print", label: "print", title: "the catalog",
-        lead: "the same trucks, on paper.",
-        body: ["i also laid out a print catalog for the company: a commercial offer up front, then a page for each model with its photo and spec table, in the brand's red. here are a few of the pages."],
-        pages: [
-          { src: img("menkai/catalog-1.jpg"), alt: "Catalog cover: Shacman Tongli mining dump trucks" },
-          { src: img("menkai/catalog-2.jpg"), alt: "Catalog page: commercial offer with a truck, a semi-trailer and a container" },
-          { src: img("menkai/catalog-3.jpg"), alt: "Catalog page: Shacman Tongli 110 dump truck with its spec table" },
-          { src: img("menkai/catalog-4.jpg"), alt: "Catalog page: Menkai four-axle container semi-trailer with dimensions and weights" },
-          { src: img("menkai/catalog-5.jpg"), alt: "Catalog page: superstructure specification table for a curtain-side trailer" },
         ],
       },
       {
@@ -174,6 +279,18 @@ export const keySpecs = (product) =>
             stats: [["44", "photos through the pipeline"], ["1", "template for every model"]],
           },
         },
+      },
+      {
+        key: "print", label: "also", title: "the print catalog",
+        lead: "the same trucks, on paper.",
+        body: ["i also laid out a print catalog for the company: a commercial offer up front, then a page for each model with its photo and spec table, in the brand's red. here are a few of the pages."],
+        pages: [
+          { src: img("menkai/catalog-1.jpg"), alt: "Catalog cover: Shacman Tongli mining dump trucks" },
+          { src: img("menkai/catalog-2.jpg"), alt: "Catalog page: commercial offer with a truck, a semi-trailer and a container" },
+          { src: img("menkai/catalog-3.jpg"), alt: "Catalog page: Shacman Tongli 110 dump truck with its spec table" },
+          { src: img("menkai/catalog-4.jpg"), alt: "Catalog page: Menkai four-axle container semi-trailer with dimensions and weights" },
+          { src: img("menkai/catalog-5.jpg"), alt: "Catalog page: superstructure specification table for a curtain-side trailer" },
+        ],
       },
     ],
     pairs: [
@@ -202,10 +319,6 @@ export const keySpecs = (product) =>
     theme: { accent: "#ea9cc4", variant: "blueprint" },
     sections: [
       {
-        key: "brief", label: "the brief", title: "the site is the proof.",
-        lead: "one place for both halves of what i do, where the code half is the site you're reading.",
-      },
-      {
         key: "design", label: "design", title: "drawn first.",
         lead: "every page started as a frame in figma: a drafting grid, a cursor that snaps to it, and four typefaces with one job each.",
         figma: [
@@ -217,7 +330,8 @@ export const keySpecs = (product) =>
       },
       {
         key: "grid", label: "the grid", title: "a cursor that snaps.",
-        lead: "the drafting grid and the cursor are drawn on two canvases, not the dom.",
+        lead: "the drafting grid and the cursor are drawn on two canvases, not the dom. move around the box to try it.",
+        widget: "cursor",
         points: [
           "one canvas sits behind the page, the other on top with <code>pointer-events: none</code>, so the cursor never blocks a click",
           "28px cells with a stronger line every fourth; lines near the pointer brighten",
@@ -237,10 +351,11 @@ export const keySpecs = (product) =>
           "reduced-motion support, visible focus states and alt text throughout",
         ],
         code: {
-          file: "js/case.js",
-          text: `// blocks render in the order the section lists them
-const keys = Object.keys(section)
-const html = keys.filter((k) => BLOCKS[k]).map((k) => BLOCKS[k]()).join("")`,
+          file: "js/case.js, condensed",
+          text: `// blocks render in the order they're written
+Object.keys(section)
+  .filter((key) => BLOCKS[key])
+  .map((key) => BLOCKS[key]())`,
         },
         widget: "blueprint",
       },
@@ -377,7 +492,7 @@ const html = keys.filter((k) => BLOCKS[k]).map((k) => BLOCKS[k]()).join("")`,
     ],
     sections: [
       {
-        key: "concept", label: "the idea", title: "a year, kept like a scrapbook.",
+        key: "concept", label: "the idea", title: "a year, kept like a scrapbook.", split: true,
         lead: "a yearbook is a pile of small moments, so i made the book look like one: taped-on portraits, cut-out letters and doodles in the margins.",
         body: [
           "the cover is a sticker collage. section openers run full-bleed, and event pages are collages of the day.",

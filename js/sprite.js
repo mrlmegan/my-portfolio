@@ -78,39 +78,28 @@ const SIDE_LEGS = [
   ],
 ];
 
-// on hands and knees, facing right, two frames
-const CRAWL = [
+// ducking: the side view with her head down and knees bent, two waddle frames.
+// built from SIDE so it's still unmistakably her.
+const DUCK_BODY = [
+  "...OHHHHHHHBBBBBBBO.....",
+  "....OHHHHHBBBBBBSSO.....",
+  ".....OOOOOBBBBBBSO......",
+];
+const DUCK_LEGS = [
   [
-    "..............OOOOOO....",
-    "............OOHHHHHHO...",
-    "..OOOOOOOOOOHHHHHSSSO...",
-    ".OHHHHHHHHHHHHHHSSeSSO..",
-    "OHHHHHBBBBBBBHHHSSSSPO..",
-    "OHHHBBBBBBBBBBBHHSSSMO..",
-    ".OOBBBBBBBBBBBBBOsSSSO..",
-    "..OBBBBBBBBBBBBBBOOOO...",
-    "..OLLLLLBBBBBBBBSSO.....",
-    "..OLLLLO.OBBBBOSSO......",
-    ".OKKLLO...OBBO.OSO......",
-    "OKKKKO....OSSO..OO......",
-    ".OOOO.....OOO...........",
+    "......OLLLLLLLLO........",
+    ".....OLLLO..OLLLO.......",
+    "....OKKKKO..OKKKKO......",
+    ".....OOOO....OOOO.......",
   ],
   [
-    "..............OOOOOO....",
-    "............OOHHHHHHO...",
-    "..OOOOOOOOOOHHHHHSSSO...",
-    ".OHHHHHHHHHHHHHHSSeSSO..",
-    "OHHHHHBBBBBBBHHHSSSSPO..",
-    "OHHHBBBBBBBBBBBHHSSSMO..",
-    ".OOBBBBBBBBBBBBBOsSSSO..",
-    "..OBBBBBBBBBBBBBBOOOO...",
-    "...OLLLLBBBBBBBBSO......",
-    "....OLLLLO.OBBOSSO......",
-    "...OKKLLO..OSSO.OSO.....",
-    "..OKKKKO...OSO...OO.....",
-    "...OOOO....OO...........",
+    "......OLLLLLLLLO........",
+    "......OLLLOOLLLO........",
+    ".....OKKKKOKKKKO........",
+    "......OOOO.OOOO.........",
   ],
 ];
+const DUCK = DUCK_LEGS.map((legs) => [...SIDE.slice(0, 16), ...DUCK_BODY, ...legs]);
 
 const COL = {
   O: "#1a1320", H: "#231a1f", h: "#4a3a42", S: "#f3d2bc", s: "#dcae95", D: "#231a1f",
@@ -135,8 +124,8 @@ export function spriteSVG(label = "pixel art of megan: long dark hair, black top
       <rect x="21" y="-6" width="2" height="4" fill="#ea9cc4"/><rect x="21" y="-1" width="2" height="1" fill="#ea9cc4"/>
     </g>
     <g class="sprite__crawl">
-      <g class="sprite__crawl--a">${px(CRAWL[0], 16)}</g>
-      <g class="sprite__crawl--b">${px(CRAWL[1], 16)}</g>
+      <g class="sprite__crawl--a">${px(DUCK[0], 30 - DUCK[0].length)}<rect x="18" y="${39 - DUCK[0].length}" width="1" height="1" fill="#fff"/></g>
+      <g class="sprite__crawl--b">${px(DUCK[1], 30 - DUCK[1].length)}<rect x="18" y="${39 - DUCK[1].length}" width="1" height="1" fill="#fff"/></g>
     </g>
     <g class="sprite__side">
       <g class="sprite__torso">${px(SIDE)}<rect x="18" y="9" width="1" height="1" fill="#fff"/></g>
@@ -201,7 +190,7 @@ export function walker(track, heading) {
     const tailBottom = base + drop - heading.getBoundingClientRect().top;
     // pull the lane up so the tail ends at the sprite's forehead
     const laneTop = track.offsetTop - heading.offsetTop;
-    track.style.marginTop = `${tailBottom - 22 - laneTop}px`;
+    track.style.marginTop = `${tailBottom - 15 - laneTop}px`;
     const r = g.getBoundingClientRect();
     const t = track.getBoundingClientRect();
     tail = { from: r.left - t.left + r.width * 0.1, to: r.right - t.left - r.width * 0.15 };
@@ -228,7 +217,7 @@ export function walker(track, heading) {
       await moveTo(tail.from - W + 8, WALK, "is-side is-walking");
       set("is-side is-bump"); await sleep(380);
       set("is-front is-startled"); await sleep(1200);
-      // duck and crawl under it
+      // duck and waddle under it
       await moveTo(tail.to + 6, CRAWL_SPEED, "is-crawl");
       set("is-front is-shake"); await sleep(700);
       // carry on, look around, come back

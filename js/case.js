@@ -65,6 +65,7 @@ export function renderCase() {
     WIDGETS[stage.dataset.widget]?.(stage, w, data || {});
   });
   initFlip(mount);
+  initAudit(mount, w);
   initReels(mount);
   countUp($$("[data-count]", mount));
   litLeads($$(".cs__lead", mount));
@@ -130,16 +131,28 @@ function section(w, s) {
           <div class="cs__stat" data-reveal="${k * 90}"><b data-count="${num}">${num}</b><span>${l}</span></div>`).join("")}
       </div>`,
   };
-  const keys = Object.keys(s).map((k) => (k === "points" || k === "lists" ? "body" : k));
-  const blocks = [...new Set(keys)].filter((k) => BLOCKS[k]).map((k) => BLOCKS[k]()).join("");
-  return `
-    <section class="cs__sec" id="${id}" aria-labelledby="${id}-h">
+  const keys = [...new Set(Object.keys(s).map((k) => (k === "points" || k === "lists" ? "body" : k)))].filter((k) => BLOCKS[k]);
+  const head = `
       <header class="cs__sec-head wrap" data-reveal>
         ${s.label ? `<p class="cs__n mono">${s.label}</p>` : ""}
         <h2 class="cs__sh" id="${id}-h">${s.title}</h2>
         ${s.lead ? `<p class="cs__lead">${s.lead}</p>` : ""}
-      </header>
-      ${blocks}
+      </header>`;
+  if (s.split) {
+    const unwrap = (html) => html.replace(/ wrap"/g, '"');
+    const words = keys.filter((k) => k === "body" || k === "stats").map((k) => BLOCKS[k]()).join("");
+    const piece = keys.filter((k) => k !== "body" && k !== "stats").map((k) => BLOCKS[k]()).join("");
+    return `
+    <section class="cs__sec" id="${id}" aria-labelledby="${id}-h">
+      <div class="split wrap">
+        <div class="split__words">${unwrap(head + words)}</div>
+        <div class="split__piece">${unwrap(piece)}</div>
+      </div>
+    </section>`;
+  }
+  return `
+    <section class="cs__sec" id="${id}" aria-labelledby="${id}-h">${head}
+      ${keys.map((k) => BLOCKS[k]()).join("")}
     </section>`;
 }
 
@@ -179,10 +192,11 @@ function compareCards(rows) {
   return `
     <ol class="cmp wrap">
       ${rows.map((r, k) => `
-        <li class="cmp__card" data-reveal="${(k % 2) * 80}">
+        <li class="cmp__card${r.detail ? " cmp__card--open" : ""}" data-reveal="${(k % 2) * 80}">
           <p class="cmp__topic mono">${r.topic}</p>
           <p class="cmp__row cmp__row--then"><span class="cmp__k mono">2024</span><span>${r.before}</span></p>
           <p class="cmp__row cmp__row--now"><span class="cmp__k mono">2026</span><span>${r.after}</span></p>
+          ${r.detail ? `<button class="cmp__go mono" type="button" data-audit="${k}">see it <span aria-hidden="true">→</span><span class="sr-only">: ${r.topic}</span></button>` : ""}
         </li>`).join("")}
     </ol>`;
 }
@@ -221,7 +235,7 @@ function specimen() {
     ["poppins", "the voice", "&this is my portfolio", "font-weight:800;letter-spacing:-.04em"],
     ["silkscreen", "section heads", "> selected works", "font-family:var(--pixel)"],
     ["marck script", "the hand", "сайн байна уу,", "font-family:var(--script);color:var(--pink)"],
-    ["jetbrains mono", "labels + code", "01 / introduction", "font-family:var(--mono)"],
+    ["jetbrains mono", "labels + code", "dev / menkai.case", "font-family:var(--mono)"],
   ];
   const colours = [["pink", "#ea9cc4", "anything you can click"], ["baby blue", "#a9d2f2", "tools + code"], ["charcoal", "#101012", "panels"], ["black", "#000000", "the page"]];
   return `
@@ -305,23 +319,27 @@ function reels(list) {
     <p class="w-hint wrap mono">hover to play on a computer · tap on a phone (sound on)</p>`;
 }
 
-// sub-projects: each one gets a head and its own piece
+// sub-projects: the words on the left, the piece on the right
 function series(list, idx) {
   return `
     <div class="ser">
       ${list.map((p, k) => `
-        <article class="ser__item" style="--accent:${p.accent || "var(--accent)"}">
-          <header class="ser__head wrap" data-reveal>
-            <p class="ser__meta mono">${p.year} · ${p.tags.join(" · ")}</p>
-            <h3 class="ser__name">${p.name}</h3>
-            <p class="ser__line">${p.line}</p>
-          </header>
-          ${p.widget ? `<div class="cs__stage wrap" data-widget="${p.widget}" data-sec="${idx}" data-ser="${k}" data-reveal></div>` : ""}
-          ${p.gallery ? `
-          <ol class="ser__gallery wrap">
-            ${p.gallery.map((g, j) => `
-              <li class="cs__media" data-reveal="${j * 80}">${zoom(g, `<img src="${g.src}" alt="${g.alt}" loading="lazy">`)}<p class="mono">${g.cap}</p></li>`).join("")}
-          </ol>` : ""}
+        <article class="ser__item${p.widget === "select" ? " ser__item--wide" : ""}" style="--accent:${p.accent || "var(--accent)"}">
+          <div class="ser__grid wrap">
+            <header class="ser__head" data-reveal>
+              <p class="ser__meta mono">${p.year} · ${p.tags.join(" · ")}</p>
+              <h3 class="ser__name">${p.name}</h3>
+              <p class="ser__line">${p.line}</p>
+            </header>
+            <div class="ser__piece">
+              ${p.widget ? `<div class="cs__stage" data-widget="${p.widget}" data-sec="${idx}" data-ser="${k}" data-reveal></div>` : ""}
+              ${p.gallery ? `
+              <ol class="ser__gallery">
+                ${p.gallery.map((g, j) => `
+                  <li class="cs__media" data-reveal="${j * 80}">${zoom(g, `<img src="${g.src}" alt="${g.alt}" loading="lazy">`)}<p class="mono">${g.cap}</p></li>`).join("")}
+              </ol>` : ""}
+            </div>
+          </div>
         </article>`).join("")}
     </div>`;
 }
@@ -445,6 +463,50 @@ function litLeads(els) {
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onScroll);
   update();
+}
+
+// an audit card opens a closer look: the original next to the fix, with notes in the margin
+function initAudit(root, w) {
+  const rows = w.sections.find((s) => s.compare)?.compare;
+  if (!rows) return;
+  let dlg;
+  const media = (m, side) => `
+    <figure class="aud__m aud__m--${side}">
+      <p class="aud__label mono">${m.label}</p>
+      <div class="aud__frame">
+        ${m.kind === "img"
+          ? `<img src="${m.src}" alt="${m.alt}">`
+          : `<div class="snip"><p class="snip__bar mono"><i></i><i></i><i></i><span>${m.file}</span></p><pre class="mono"><code>${escape(m.text)}</code></pre></div>`}
+        ${(m.notes || []).map((n) => `
+          <span class="aud__note aud__note--${side}" style="--y:${n.y}%">
+            <span class="script">${n.t}</span>
+            <svg viewBox="0 0 60 24" aria-hidden="true"><path d="${side === "l" ? "M2 12c18-10 34-10 52 0M54 12l-8-6M54 12l-9 3" : "M58 12c-18-10-34-10-52 0M6 12l8-6M6 12l9 3"}"/></svg>
+          </span>`).join("")}
+      </div>
+    </figure>`;
+  root.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-audit]");
+    if (!b) return;
+    const r = rows[+b.dataset.audit];
+    if (!dlg) {
+      dlg = document.createElement("dialog");
+      dlg.className = "aud";
+      dlg.addEventListener("click", (ev) => { if (ev.target === dlg || ev.target.closest(".aud__x")) dlg.close(); });
+      dlg.addEventListener("close", () => b.focus({ preventScroll: true }));
+      document.body.append(dlg);
+    }
+    dlg.innerHTML = `
+      <div class="aud__in${r.detail.phone ? " aud__in--phone" : ""}" style="--accent:${w.theme.accent}">
+        <header class="aud__head">
+          <p class="cs__n mono">audit · ${r.topic}</p>
+          <h3 class="aud__t">${r.before} <span aria-hidden="true">→</span> ${r.after}</h3>
+          <button class="aud__x mono" type="button">close <span aria-hidden="true">✕</span></button>
+        </header>
+        <div class="aud__grid">${r.detail.media.map((m, k) => media(m, k === 0 ? "l" : "r")).join("")}</div>
+      </div>`;
+    dlg.showModal();
+    dlg.querySelector(".aud__x").focus();
+  });
 }
 
 function initFlip(root) {
@@ -619,14 +681,10 @@ const WIDGETS = {
     const cards = d.cards;
     stage.innerHTML = `
       <div class="w-deck">
-        <div class="w-deck__side">
-          <p class="w-deck__count pixel">1 / ${cards.length}</p>
-          <p class="w-deck__cap">${cards[0].cap}</p>
-          <p class="w-hint mono">click the deck to deal the next slide</p>
-        </div>
         <div class="w-deck__pile" tabindex="0" role="button" aria-label="deal the next slide">
           ${cards.map((c, k) => `<img src="${c.src}" alt="${c.alt}" style="--k:${k}" draggable="false" loading="lazy">`).join("")}
         </div>
+        <p class="w-deck__side mono"><span class="w-deck__count">1 / ${cards.length}</span> · <span class="w-deck__cap">${cards[0].cap}</span> · click to deal the next slide</p>
       </div>`;
     const pile = $(".w-deck__pile", stage);
     const imgs = $$("img", pile);
@@ -693,6 +751,67 @@ const WIDGETS = {
     $(".w-book__prev", stage).addEventListener("click", () => go(-1));
     $(".w-book__next", stage).addEventListener("click", () => go(1));
     show();
+  },
+
+  // this portfolio: the snapping cursor, up close. move (or drag a finger) across the box
+  cursor(stage) {
+    stage.innerHTML = `
+      <div class="w-cur">
+        <canvas class="w-cur__c" aria-label="a grid where a crosshair snaps to the nearest point as you move"></canvas>
+        <p class="w-cur__read mono" aria-live="off">x 00 · y 00</p>
+        <p class="w-hint mono">move across the grid: the marker snaps to the nearest point, 28px apart</p>
+      </div>`;
+    const c = $(".w-cur__c", stage);
+    const read = $(".w-cur__read", stage);
+    const ctx = c.getContext("2d");
+    const CELL = 28;
+    let W = 0, H = 0, tx = -1, ty = -1, x = -1, y = -1, raf = 0;
+    const size = () => {
+      const r = c.getBoundingClientRect();
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      W = r.width; H = r.height;
+      c.width = W * dpr; c.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (tx < 0) { tx = x = Math.round(W / 2 / CELL) * CELL; ty = y = Math.round(H / 2 / CELL) * CELL; }
+      draw();
+    };
+    const draw = () => {
+      ctx.clearRect(0, 0, W, H);
+      for (let gx = 0; gx <= W; gx += CELL) {
+        const major = (gx / CELL) % 4 === 0;
+        const near = Math.max(0, 1 - Math.abs(gx - x) / 160);
+        ctx.strokeStyle = `rgba(234,156,196,${(major ? 0.22 : 0.1) + near * 0.35})`;
+        ctx.beginPath(); ctx.moveTo(gx + 0.5, 0); ctx.lineTo(gx + 0.5, H); ctx.stroke();
+      }
+      for (let gy = 0; gy <= H; gy += CELL) {
+        const major = (gy / CELL) % 4 === 0;
+        const near = Math.max(0, 1 - Math.abs(gy - y) / 160);
+        ctx.strokeStyle = `rgba(234,156,196,${(major ? 0.22 : 0.1) + near * 0.35})`;
+        ctx.beginPath(); ctx.moveTo(0, gy + 0.5); ctx.lineTo(W, gy + 0.5); ctx.stroke();
+      }
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = "rgba(255,255,255,0.35)";
+      ctx.beginPath(); ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, H); ctx.moveTo(0, y + 0.5); ctx.lineTo(W, y + 0.5); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5;
+      ctx.strokeRect(x - 7, y - 7, 14, 14);
+      ctx.beginPath(); ctx.moveTo(x - 12, y); ctx.lineTo(x + 12, y); ctx.moveTo(x, y - 12); ctx.lineTo(x, y + 12); ctx.stroke();
+      ctx.lineWidth = 1;
+      read.textContent = `x ${String(Math.round(x / CELL)).padStart(2, "0")} · y ${String(Math.round(y / CELL)).padStart(2, "0")}`;
+    };
+    const tick = () => {
+      x += (tx - x) * (reduceMotion ? 1 : 0.3);
+      y += (ty - y) * (reduceMotion ? 1 : 0.3);
+      draw();
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.3 ? requestAnimationFrame(tick) : 0;
+    };
+    c.addEventListener("pointermove", (e) => {
+      const r = c.getBoundingClientRect();
+      tx = Math.round((e.clientX - r.left) / CELL) * CELL;
+      ty = Math.round((e.clientY - r.top) / CELL) * CELL;
+      if (!raf) raf = requestAnimationFrame(tick);
+    });
+    new ResizeObserver(size).observe(c);
   },
 
   // this portfolio: blueprint mode outlines every box on the page
