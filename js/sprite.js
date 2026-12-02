@@ -147,13 +147,13 @@ const ROUTINE = [
   { walk: 0.04 },
 ];
 
-const W = 46;          // sprite width in px
 const WALK = 70;       // walking speed, px per second
 const CRAWL_SPEED = 32;
 
 export function walker(track, heading) {
   track.innerHTML = `<span class="walk__me is-front">${spriteSVG()}</span>`;
   const me = track.firstElementChild;
+  const W = () => me.offsetWidth || 46;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -194,7 +194,7 @@ export function walker(track, heading) {
     const r = g.getBoundingClientRect();
     const t = track.getBoundingClientRect();
     tail = { from: r.left - t.left + r.width * 0.1, to: r.right - t.left - r.width * 0.15 };
-    if (tail.to > t.width - W * 2) tail = null;
+    if (tail.to > t.width - W() * 2) tail = null;
   };
 
   (async function loop() {
@@ -210,11 +210,14 @@ export function walker(track, heading) {
         }
         continue;
       }
+      measure();
+      if (!tail) continue;
       const w = track.clientWidth;
+      x = Math.min(x, w - W());
       // hello
       set("is-front"); await sleep(1500);
       // walk right, straight into the g
-      await moveTo(tail.from - W + 8, WALK, "is-side is-walking");
+      await moveTo(tail.from - W() * 0.82, WALK, "is-side is-walking");
       set("is-side is-bump"); await sleep(380);
       set("is-front is-startled"); await sleep(1200);
       // duck and waddle under it
@@ -225,7 +228,7 @@ export function walker(track, heading) {
       set("is-front"); await sleep(1600);
       await moveTo(tail.to + 8, WALK, "is-side is-walking");
       // this time she knows: straight into a crawl
-      await moveTo(tail.from - W - 4, CRAWL_SPEED, "is-crawl");
+      await moveTo(tail.from - W() - 4, CRAWL_SPEED, "is-crawl");
       set("is-front"); await sleep(600);
       await moveTo(w * 0.04, WALK, "is-side is-walking");
     }

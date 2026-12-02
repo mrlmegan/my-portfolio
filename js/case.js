@@ -43,14 +43,12 @@ export function renderCase() {
           ${meta("tools", w.tags.join(" · "))}
         </dl>
         ${w.status ? `<p class="cs__status" data-reveal="240"><span class="cs__status-tag mono">status</span>${w.status}</p>` : ""}
+        ${w.links ? `<p class="cs__links" data-reveal="260">${w.links.map((l) => `<a class="btn" href="${l.href}" target="_blank" rel="noopener noreferrer">${l.label} <span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>`).join("")}</p>` : ""}
       </header>
 
       ${w.scrapbook ? scrapbook(w.scrapbook) : ""}
 
       ${w.sections.map((s) => section(w, s)).join("")}
-
-      ${w.links ? `
-      <p class="cs__links wrap" data-reveal>${w.links.map((l) => `<a class="btn" href="${l.href}" target="_blank" rel="noopener noreferrer">${l.label} <span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>`).join("")}</p>` : ""}
 
       <a class="cs__next wrap" href="work.html?p=${next.slug}" data-reveal>
         <span><small class="mono">next: ${next.slug}.case</small><strong>${next.title}</strong></span>
@@ -124,7 +122,7 @@ function section(w, s) {
     devices: () => devices(s.devices),
     weights: () => weights(s.weights),
     thenNow: () => thenNow(s.thenNow),
-    wip: () => `<div class="wip wrap" data-reveal><span class="wip__tag mono">${s.wip.title}</span><p>${s.wip.body}</p></div>`,
+    wip: () => `<div class="wrap" data-reveal><div class="wip"><span class="wip__tag mono">${s.wip.title}</span><p>${s.wip.body}</p></div></div>`,
     stats: () => `
       <div class="cs__stats wrap">
         ${s.stats.map(([num, l], k) => `
@@ -192,11 +190,10 @@ function compareCards(rows) {
   return `
     <ol class="cmp wrap">
       ${rows.map((r, k) => `
-        <li class="cmp__card${r.detail ? " cmp__card--open" : ""}" data-reveal="${(k % 2) * 80}">
+        <li class="cmp__card${r.detail ? " cmp__card--open" : ""}" data-reveal="${(k % 2) * 80}"${r.detail ? ` data-audit="${k}" tabindex="0" role="button" aria-label="${r.topic}: open a closer look"` : ""}>
           <p class="cmp__topic mono">${r.topic}</p>
           <p class="cmp__row cmp__row--then"><span class="cmp__k mono">2024</span><span>${r.before}</span></p>
           <p class="cmp__row cmp__row--now"><span class="cmp__k mono">2026</span><span>${r.after}</span></p>
-          ${r.detail ? `<button class="cmp__go mono" type="button" data-audit="${k}">see it <span aria-hidden="true">→</span><span class="sr-only">: ${r.topic}</span></button>` : ""}
         </li>`).join("")}
     </ol>`;
 }
@@ -484,7 +481,7 @@ function initAudit(root, w) {
           </span>`).join("")}
       </div>
     </figure>`;
-  root.addEventListener("click", (e) => {
+  const open = (e) => {
     const b = e.target.closest("[data-audit]");
     if (!b) return;
     const r = rows[+b.dataset.audit];
@@ -506,6 +503,10 @@ function initAudit(root, w) {
       </div>`;
     dlg.showModal();
     dlg.querySelector(".aud__x").focus();
+  };
+  root.addEventListener("click", open);
+  root.addEventListener("keydown", (e) => {
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-audit]")) { e.preventDefault(); open(e); }
   });
 }
 
@@ -690,7 +691,7 @@ const WIDGETS = {
     const imgs = $$("img", pile);
     const order = imgs.map((_, k) => k);
     const layout = () => order.forEach((idx, pos) => {
-      imgs[idx].style.setProperty("--pos", Math.min(pos, 3));
+      imgs[idx].style.setProperty("--pos", Math.min(pos, 4));
       imgs[idx].style.zIndex = cards.length - pos;
     });
     const deal = () => {
@@ -753,64 +754,79 @@ const WIDGETS = {
     show();
   },
 
-  // this portfolio: the snapping cursor, up close. move (or drag a finger) across the box
+  // this portfolio: the grid and the snapping cursor, under a magnifier that follows the pointer
   cursor(stage) {
     stage.innerHTML = `
       <div class="w-cur">
-        <canvas class="w-cur__c" aria-label="a grid where a crosshair snaps to the nearest point as you move"></canvas>
-        <p class="w-cur__read mono" aria-live="off">x 00 · y 00</p>
-        <p class="w-hint mono">move across the grid: the marker snaps to the nearest point, 28px apart</p>
+        <canvas class="w-cur__c" aria-label="a pink drafting grid; hovering it magnifies the grid and the snapping cursor"></canvas>
+        <p class="w-cur__read mono">x 00 · y 00</p>
+        <p class="w-hint mono">hover to look closer · the marker snaps every 28px</p>
       </div>`;
     const c = $(".w-cur__c", stage);
     const read = $(".w-cur__read", stage);
     const ctx = c.getContext("2d");
-    const CELL = 28;
-    let W = 0, H = 0, tx = -1, ty = -1, x = -1, y = -1, raf = 0;
+    const CELL = 28, ZOOM = 3, R = 92;
+    let W = 0, H = 0, px = -1, py = -1, sx = 0, sy = 0, on = false;
+    const scene = (g, mx, my) => {
+      for (let x = 0; x <= W; x += CELL) {
+        const major = (x / CELL) % 4 === 0;
+        const near = on ? Math.max(0, 1 - Math.abs(x - mx) / 140) : 0;
+        g.strokeStyle = `rgba(234,156,196,${(major ? 0.42 : 0.2) + near * 0.4})`;
+        g.beginPath(); g.moveTo(x + 0.5, 0); g.lineTo(x + 0.5, H); g.stroke();
+      }
+      for (let y = 0; y <= H; y += CELL) {
+        const major = (y / CELL) % 4 === 0;
+        const near = on ? Math.max(0, 1 - Math.abs(y - my) / 140) : 0;
+        g.strokeStyle = `rgba(234,156,196,${(major ? 0.42 : 0.2) + near * 0.4})`;
+        g.beginPath(); g.moveTo(0, y + 0.5); g.lineTo(W, y + 0.5); g.stroke();
+      }
+      if (!on) return;
+      g.setLineDash([3, 3]);
+      g.strokeStyle = "rgba(255,255,255,0.4)";
+      g.beginPath(); g.moveTo(mx + 0.5, 0); g.lineTo(mx + 0.5, H); g.moveTo(0, my + 0.5); g.lineTo(W, my + 0.5); g.stroke();
+      g.setLineDash([]);
+      g.strokeStyle = "#fff";
+      g.strokeRect(mx - 5, my - 5, 10, 10);
+      g.beginPath(); g.moveTo(mx - 9, my); g.lineTo(mx + 9, my); g.moveTo(mx, my - 9); g.lineTo(mx, my + 9); g.stroke();
+      g.fillStyle = "rgba(255,255,255,0.75)";
+      g.font = "10px JetBrains Mono, monospace";
+      g.fillText(`X${String(Math.round(mx / CELL)).padStart(3, "0")}  Y${String(Math.round(my / CELL)).padStart(3, "0")}`, mx + 12, my - 10);
+    };
+    const draw = () => {
+      ctx.clearRect(0, 0, W, H);
+      scene(ctx, sx, sy);
+      if (!on) return;
+      // the magnifier: the same scene, three times larger, clipped to a circle at the pointer
+      ctx.save();
+      ctx.beginPath(); ctx.arc(px, py, R, 0, Math.PI * 2); ctx.clip();
+      ctx.fillStyle = "#0d080b"; ctx.fillRect(px - R, py - R, R * 2, R * 2);
+      ctx.translate(px, py); ctx.scale(ZOOM, ZOOM); ctx.translate(-px, -py);
+      ctx.lineWidth = 1 / ZOOM * 1.5;
+      scene(ctx, sx, sy);
+      ctx.restore();
+      ctx.strokeStyle = "#ea9cc4"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(px, py, R, 0, Math.PI * 2); ctx.stroke();
+      ctx.lineWidth = 1;
+      read.textContent = `x ${String(Math.round(sx / CELL)).padStart(2, "0")} · y ${String(Math.round(sy / CELL)).padStart(2, "0")}`;
+    };
     const size = () => {
       const r = c.getBoundingClientRect();
       const dpr = Math.min(devicePixelRatio || 1, 2);
       W = r.width; H = r.height;
       c.width = W * dpr; c.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (tx < 0) { tx = x = Math.round(W / 2 / CELL) * CELL; ty = y = Math.round(H / 2 / CELL) * CELL; }
       draw();
     };
-    const draw = () => {
-      ctx.clearRect(0, 0, W, H);
-      for (let gx = 0; gx <= W; gx += CELL) {
-        const major = (gx / CELL) % 4 === 0;
-        const near = Math.max(0, 1 - Math.abs(gx - x) / 160);
-        ctx.strokeStyle = `rgba(234,156,196,${(major ? 0.22 : 0.1) + near * 0.35})`;
-        ctx.beginPath(); ctx.moveTo(gx + 0.5, 0); ctx.lineTo(gx + 0.5, H); ctx.stroke();
-      }
-      for (let gy = 0; gy <= H; gy += CELL) {
-        const major = (gy / CELL) % 4 === 0;
-        const near = Math.max(0, 1 - Math.abs(gy - y) / 160);
-        ctx.strokeStyle = `rgba(234,156,196,${(major ? 0.22 : 0.1) + near * 0.35})`;
-        ctx.beginPath(); ctx.moveTo(0, gy + 0.5); ctx.lineTo(W, gy + 0.5); ctx.stroke();
-      }
-      ctx.setLineDash([4, 4]);
-      ctx.strokeStyle = "rgba(255,255,255,0.35)";
-      ctx.beginPath(); ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, H); ctx.moveTo(0, y + 0.5); ctx.lineTo(W, y + 0.5); ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5;
-      ctx.strokeRect(x - 7, y - 7, 14, 14);
-      ctx.beginPath(); ctx.moveTo(x - 12, y); ctx.lineTo(x + 12, y); ctx.moveTo(x, y - 12); ctx.lineTo(x, y + 12); ctx.stroke();
-      ctx.lineWidth = 1;
-      read.textContent = `x ${String(Math.round(x / CELL)).padStart(2, "0")} · y ${String(Math.round(y / CELL)).padStart(2, "0")}`;
-    };
-    const tick = () => {
-      x += (tx - x) * (reduceMotion ? 1 : 0.3);
-      y += (ty - y) * (reduceMotion ? 1 : 0.3);
-      draw();
-      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.3 ? requestAnimationFrame(tick) : 0;
-    };
-    c.addEventListener("pointermove", (e) => {
+    const move = (e) => {
       const r = c.getBoundingClientRect();
-      tx = Math.round((e.clientX - r.left) / CELL) * CELL;
-      ty = Math.round((e.clientY - r.top) / CELL) * CELL;
-      if (!raf) raf = requestAnimationFrame(tick);
-    });
+      px = e.clientX - r.left; py = e.clientY - r.top;
+      sx = Math.round(px / CELL) * CELL; sy = Math.round(py / CELL) * CELL;
+      on = true;
+      draw();
+    };
+    c.addEventListener("pointermove", move);
+    c.addEventListener("pointerdown", move);
+    c.addEventListener("pointerleave", () => { on = false; draw(); });
     new ResizeObserver(size).observe(c);
   },
 

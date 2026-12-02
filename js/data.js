@@ -145,9 +145,9 @@ export const WORKS = [
             detail: {
               media: [
                 { kind: "img", label: "2024", src: img("menkai/product.jpg"), alt: "The 2024 spec page, a long table",
-                  notes: [{ t: "the numbers that matter are somewhere in here", y: 70 }] },
+                  notes: [{ t: "the numbers that matter are somewhere in here", y: 44 }] },
                 { kind: "img", label: "2026", src: img("menkai/redesign-product.jpg"), alt: "The redesigned model page with four key numbers under the title",
-                  notes: [{ t: "weight, power, wheels, body volume: up top", y: 52 }] },
+                  notes: [{ t: "weight, power, wheels, engine: up top", y: 44 }] },
               ],
             },
           },
@@ -329,8 +329,8 @@ const keySpecs = (product) =>
         specimen: true,
       },
       {
-        key: "grid", label: "the grid", title: "a cursor that snaps.",
-        lead: "the drafting grid and the cursor are drawn on two canvases, not the dom. move around the box to try it.",
+        key: "grid", label: "the grid", title: "a cursor that snaps.", split: true,
+        lead: "the drafting grid and the cursor are drawn on two canvases, not the dom. hover the grid to look closer.",
         widget: "cursor",
         points: [
           "one canvas sits behind the page, the other on top with <code>pointer-events: none</code>, so the cursor never blocks a click",
@@ -417,14 +417,6 @@ Object.keys(section)
               { src: img("aplus/lighting-5.jpg"), alt: "Scan to get your quote", cap: "the ask" },
             ],
           },
-        ],
-      },
-      {
-        key: "process", label: "how it runs", title: "posted, measured, re-shared.",
-        points: [
-          "separate instagram and facebook copy for every post, scheduled in meta business suite",
-          "post analytics decide what gets boosted and what gets re-shared",
-          "a shared task tracker with deadlines keeps the bi-weekly cadence",
         ],
       },
       {
@@ -648,7 +640,7 @@ Object.keys(section)
         ],
       },
       {
-        key: "reel", label: "motion", title: "a reel for an event that doesn't exist.",
+        key: "reel", label: "motion", title: "a reel for an event that doesn't exist.", split: true,
         lead: "for my umass design application, i made a short promo reel for a made-up event.",
         video: { src: "assets/video/umass/event-reel.mp4", cap: "event promo reel · made for my application" },
       },
