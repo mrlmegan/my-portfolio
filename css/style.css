@@ -810,7 +810,8 @@ body::after {
 .w-flip__back { position: absolute; inset: 0; transform: rotateY(180deg); }
 
 /* block: reels, the best one tall in the middle, the others around it */
-.reels { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) minmax(0, 1fr); grid-template-rows: auto auto; gap: var(--sp-4); align-items: start; max-width: min(100%, calc(104vh + 2 * var(--gutter))); }
+/*.reels { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) minmax(0, 1fr); grid-template-rows: auto auto; gap: var(--sp-4); align-items: start; max-width: min(100%, calc(104vh + 2 * var(--gutter))); } */
+.reels { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr) minmax(0, 1fr); grid-template-rows: auto auto; gap: var(--sp-5); align-items: start; max-width: var(--wrap); }
 .reels + .w-hint { text-align: center; }
 .cs__sec > .reels { margin-inline: auto; }
 .reels__i--big { grid-column: 2; grid-row: 1 / span 2; }
@@ -1060,7 +1061,8 @@ body::after {
 
 /* widget: cursor (this site) */
 .w-cur { position: relative; }
-.w-cur__c { display: block; width: 100%; height: min(420px, 56vh); border: 1px solid var(--line); border-radius: 14px; background: #050506; cursor: none; touch-action: none; }
+/*.w-cur__c { display: block; width: 100%; height: min(420px, 56vh); border: 1px solid var(--line); border-radius: 14px; background: #050506; cursor: none; touch-action: none; } */
+.w-cur__c { display: block; width: 100%; height: min(290px, 42vh); border: 1px solid var(--line); border-radius: 14px; background: #050506; cursor: none; touch-action: none; }
 .w-cur__read { position: absolute; top: 12px; right: 14px; font-size: 12px; color: var(--pink); }
 
 /* widget: blueprint (this site). the panel is exactly as tall as the screenshot */
