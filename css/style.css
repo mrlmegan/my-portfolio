@@ -662,7 +662,8 @@ body::after {
 .cs--blueprint .cs__head { background-image: linear-gradient(rgba(234, 156, 196, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(234, 156, 196, 0.07) 1px, transparent 1px); background-size: 28px 28px; }
 
 /* split section: the words on the left, the piece beside them */
-.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--sp-8); align-items: center; }
+/* .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--sp-8); align-items: center; } */
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--sp-8); align-items: start; }
 .split__words > * + * { margin-top: var(--sp-5); }
 .split .cs__lead { font-size: clamp(22px, 2.4vw, 32px); }
 .split__piece .w-book__spread { max-width: min(100%, 90vh); }
