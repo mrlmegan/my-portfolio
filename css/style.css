@@ -999,10 +999,14 @@ body::after {
 .w-formats__all img { height: 100%; width: 100%; object-fit: cover; }
 
 /* widget: character select (industry panel) */
-.w-select { --size: min(290px, 46vh); display: grid; grid-template-columns: auto var(--size) var(--size); justify-content: center; gap: var(--sp-5); align-items: start; }
+/* .w-select { --size: min(290px, 46vh); display: grid; grid-template-columns: auto var(--size) var(--size); justify-content: center; gap: var(--sp-5); align-items: start; }
 .w-select__roster { display: grid; gap: var(--sp-2); outline: none; }
 .w-select__roster li { width: 64px; text-align: center; cursor: pointer; }
-.w-select__roster img { width: 64px; height: 80px; object-fit: cover; object-position: top; border: 2px solid var(--line); border-radius: 6px; transition: border-color 0.15s, transform 0.15s; }
+.w-select__roster img { width: 64px; height: 80px; object-fit: cover; object-position: top; border: 2px solid var(--line); border-radius: 6px; transition: border-color 0.15s, transform 0.15s; } */
+.w-select { --size: min(290px, 46vh); display: grid; grid-template-columns: auto var(--size) var(--size); justify-content: center; gap: var(--sp-5); align-items: stretch; }
+.w-select__roster { display: flex; flex-direction: column; justify-content: space-between; height: calc(var(--size) * 1.25); outline: none; }
+.w-select__roster li { width: 54px; text-align: center; cursor: pointer; }
+.w-select__roster img { width: 54px; height: 67px; object-fit: cover; object-position: top; border: 2px solid var(--line); border-radius: 6px; transition: border-color 0.15s, transform 0.15s; }
 .w-select__roster span { display: block; margin-top: 2px; font-size: 9px; color: var(--mut); }
 .w-select__roster [aria-selected="true"] img { border-color: var(--accent); transform: translateX(4px); }
 .w-select__roster [aria-selected="true"] span { color: var(--accent); }
