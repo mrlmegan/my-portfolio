@@ -494,6 +494,17 @@ Object.keys(section)
         body: [
           "the cover is a sticker collage. section openers run full-bleed, and event pages are collages of the day.",
         ],
+        lists: [
+          {
+            title: "how the 139 pages came together",
+            items: [
+              "built a consistent visual kit in canva—ripped paper edges, masking tape, and hand-drawn doodles—so 24 student editors could design pages that felt cohesive",
+              "used full-bleed photography for major division openers (middle school, high school, organizations) to pace the book between dense event spreads",
+              "designed custom senior superlative and homeroom layouts around taped-on portraits rather than rigid portrait grids",
+              "managed print specs, bleed margins, and final proofing across four student production teams",
+            ],
+          },
+        ],
         widget: "book",
       },
       {
