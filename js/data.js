@@ -224,7 +224,8 @@ th {
     { "title": "Основные характеристики", "rows": [ … ] }
   ]
 }`,
-                  notes: [{ t: "the page is a template; this is all a model needs", y: 30 }, { t: "key numbers point at rows, never copies", y: 50 }] },
+                  /*notes: [{ t: "the page is a template; this is all a model needs", y: 30 }, { t: "key numbers point at rows, never copies", y: 50 }] }, */
+                  notes: [{ t: "the page is a template; this is all a model needs", y: 24 }, { t: "key numbers point at rows, never copies", y: 66 }] },
               ],
             },
           },
