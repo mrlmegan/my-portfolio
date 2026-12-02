@@ -300,9 +300,9 @@ const keySpecs = (product) =>
         after: img("menkai/redesign-home.jpg"), afterAlt: "Redesigned Menkai home page with a request-a-price button in the header",
       },
       {
-        name: "model page",
-        before: img("menkai/product.jpg"), beforeAlt: "Original 2024 spec page for the Shacman Tongli 110A",
-        after: img("menkai/redesign-product.jpg"), afterAlt: "Redesigned Shacman Tongli 110A page with key numbers at the top",
+        name: "spec sheet",
+        before: img("menkai/product-specs.jpg"), beforeAlt: "The 2024 spec page for the Shacman Tongli 110A: long maroon tables, one after another",
+        after: img("menkai/redesign-product-specs.jpg"), afterAlt: "The redesigned spec sheet: groups that fold open, with the drawing beside them",
       },
     ],
   },
@@ -329,8 +329,8 @@ const keySpecs = (product) =>
         specimen: true,
       },
       {
-        key: "grid", label: "the grid", title: "a cursor that snaps.", split: true,
-        lead: "the drafting grid and the cursor are drawn on two canvases, not the dom. hover the grid to look closer.",
+        key: "grid", label: "the grid", title: "a cursor that snaps.", split: "below",
+        lead: "the drafting grid and the cursor are drawn on two canvases, not the dom.",
         widget: "cursor",
         points: [
           "one canvas sits behind the page, the other on top with <code>pointer-events: none</code>, so the cursor never blocks a click",
@@ -357,6 +357,10 @@ Object.keys(section)
   .filter((key) => BLOCKS[key])
   .map((key) => BLOCKS[key]())`,
         },
+      },
+      {
+        key: "blueprint", label: "blueprint", title: "every box, outlined.",
+        lead: "turn on blueprint mode to see the boxes this page is built from: every section, card and block, outlined as the browser lays it out.",
         widget: "blueprint",
       },
       {
@@ -474,18 +478,18 @@ Object.keys(section)
     thumb: img("thumbs/yearbook.jpg"),
     cover: { src: img("yearbook/cover.jpg"), alt: "ASU's 2024-2025 yearbook cover, a sticker collage" },
     theme: { accent: "#f2a93b", variant: "book" },
-    scrapbook: [
-      { src: img("yearbook/book-editors-note.jpg"), alt: "The printed yearbook open to the editor's note and table of contents" },
-      { src: img("yearbook/cover.jpg"), alt: "The 2024-25 yearbook cover, a sticker collage" },
-      { src: img("yearbook/book-superlatives-1.jpg"), alt: "The printed yearbook open to a page of senior superlatives" },
-      { src: img("yearbook/book-homeroom.jpg"), alt: "The printed yearbook open to a homeroom page with taped-on portraits" },
-      { src: img("yearbook/homecoming-1.jpg"), alt: "Homecoming dance collage spread" },
-      { src: img("yearbook/book-superlatives-2.jpg"), alt: "The printed yearbook open to more superlatives, most likely to start a band" },
-    ],
     sections: [
       {
-        key: "concept", label: "the idea", title: "a year, kept like a scrapbook.", split: true,
+        key: "concept", label: "the idea", title: "a year, kept like a scrapbook.", split: "below", full: ["scrapbook"],
         lead: "a yearbook is a pile of small moments, so i made the book look like one: taped-on portraits, cut-out letters and doodles in the margins.",
+        scrapbook: [
+          { src: img("yearbook/book-editors-note.jpg"), alt: "The printed yearbook open to the editor's note and table of contents" },
+          { src: img("yearbook/cover.jpg"), alt: "The 2024-25 yearbook cover, a sticker collage" },
+          { src: img("yearbook/book-superlatives-1.jpg"), alt: "The printed yearbook open to a page of senior superlatives" },
+          { src: img("yearbook/book-homeroom.jpg"), alt: "The printed yearbook open to a homeroom page with taped-on portraits" },
+          { src: img("yearbook/homecoming-1.jpg"), alt: "Homecoming dance collage spread" },
+          { src: img("yearbook/book-superlatives-2.jpg"), alt: "The printed yearbook open to more superlatives, most likely to start a band" },
+        ],
         body: [
           "the cover is a sticker collage. section openers run full-bleed, and event pages are collages of the day.",
         ],

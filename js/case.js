@@ -46,7 +46,6 @@ export function renderCase() {
         ${w.links ? `<p class="cs__links" data-reveal="260">${w.links.map((l) => `<a class="btn" href="${l.href}" target="_blank" rel="noopener noreferrer">${l.label} <span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>`).join("")}</p>` : ""}
       </header>
 
-      ${w.scrapbook ? scrapbook(w.scrapbook) : ""}
 
       ${w.sections.map((s) => section(w, s)).join("")}
 
@@ -93,6 +92,7 @@ function section(w, s) {
         ${(s.lists || []).map((l) => `<h3 class="cs__lt mono">${l.title}</h3>${list(l.items)}`).join("")}
       </div>`,
     ratios: () => ratios(s.ratios),
+    scrapbook: () => scrapbook(s.scrapbook),
     code: () => `
       <figure class="snip wrap" data-reveal>
         <figcaption class="snip__bar mono"><i></i><i></i><i></i><span>${s.code.file}</span></figcaption>
@@ -138,8 +138,19 @@ function section(w, s) {
       </header>`;
   if (s.split) {
     const unwrap = (html) => html.replace(/ wrap"/g, '"');
+    const full = s.full || [];
     const words = keys.filter((k) => k === "body" || k === "stats").map((k) => BLOCKS[k]()).join("");
-    const piece = keys.filter((k) => k !== "body" && k !== "stats").map((k) => BLOCKS[k]()).join("");
+    const piece = keys.filter((k) => k !== "body" && k !== "stats" && !full.includes(k)).map((k) => BLOCKS[k]()).join("");
+    if (s.split === "below") {
+      return `
+    <section class="cs__sec" id="${id}" aria-labelledby="${id}-h">${head}
+      ${full.map((k) => BLOCKS[k]()).join("")}
+      <div class="split split--below wrap">
+        <div class="split__words">${unwrap(words)}</div>
+        <div class="split__piece">${unwrap(piece)}</div>
+      </div>
+    </section>`;
+    }
     return `
     <section class="cs__sec" id="${id}" aria-labelledby="${id}-h">
       <div class="split wrap">
@@ -754,59 +765,52 @@ const WIDGETS = {
     show();
   },
 
-  // this portfolio: the grid and the snapping cursor, under a magnifier that follows the pointer
+  // this portfolio: the grid and the snapping cursor, up close. the box is drawn 2.5x the
+  // site's scale, and the marker snaps to its points as you move
   cursor(stage) {
     stage.innerHTML = `
       <div class="w-cur">
-        <canvas class="w-cur__c" data-own-cursor aria-label="a pink drafting grid; hovering it magnifies the grid and the snapping cursor"></canvas>
+        <canvas class="w-cur__c" data-own-cursor aria-label="the drafting grid and snapping cursor, enlarged; move over it to try the cursor"></canvas>
         <p class="w-cur__read mono">x 00 · y 00</p>
-        <p class="w-hint mono">hover to look closer · the marker snaps every 28px</p>
+        <p class="w-hint mono">the site's grid at 2.5x · the marker snaps to the nearest point</p>
       </div>`;
     const c = $(".w-cur__c", stage);
     const read = $(".w-cur__read", stage);
     const ctx = c.getContext("2d");
-    const CELL = 28, ZOOM = 2.5, R = 150;
-    let W = 0, H = 0, px = -1, py = -1, sx = 0, sy = 0, on = false;
-    const scene = (g, mx, my) => {
-      for (let x = 0; x <= W; x += CELL) {
-        const major = (x / CELL) % 4 === 0;
-        const near = on ? Math.max(0, 1 - Math.abs(x - mx) / 140) : 0;
-        g.strokeStyle = `rgba(234,156,196,${(major ? 0.42 : 0.2) + near * 0.4})`;
-        g.beginPath(); g.moveTo(x + 0.5, 0); g.lineTo(x + 0.5, H); g.stroke();
-      }
-      for (let y = 0; y <= H; y += CELL) {
-        const major = (y / CELL) % 4 === 0;
-        const near = on ? Math.max(0, 1 - Math.abs(y - my) / 140) : 0;
-        g.strokeStyle = `rgba(234,156,196,${(major ? 0.42 : 0.2) + near * 0.4})`;
-        g.beginPath(); g.moveTo(0, y + 0.5); g.lineTo(W, y + 0.5); g.stroke();
-      }
-      if (!on) return;
-      g.setLineDash([3, 3]);
-      g.strokeStyle = "rgba(255,255,255,0.4)";
-      g.beginPath(); g.moveTo(mx + 0.5, 0); g.lineTo(mx + 0.5, H); g.moveTo(0, my + 0.5); g.lineTo(W, my + 0.5); g.stroke();
-      g.setLineDash([]);
-      g.strokeStyle = "#fff";
-      g.strokeRect(mx - 5, my - 5, 10, 10);
-      g.beginPath(); g.moveTo(mx - 9, my); g.lineTo(mx + 9, my); g.moveTo(mx, my - 9); g.lineTo(mx, my + 9); g.stroke();
-      g.fillStyle = "rgba(255,255,255,0.75)";
-      g.font = "10px JetBrains Mono, monospace";
-      g.fillText(`X${String(Math.round(mx / CELL)).padStart(3, "0")}  Y${String(Math.round(my / CELL)).padStart(3, "0")}`, mx + 12, my - 10);
-    };
+    const CELL = 70; // 28px at 2.5x
+    let W = 0, H = 0, mx = 0, my = 0, sx = -1, sy = -1, on = false;
     const draw = () => {
       ctx.clearRect(0, 0, W, H);
-      scene(ctx, sx, sy);
-      if (!on) return;
-      // the magnifier: the same scene, three times larger, clipped to a circle at the pointer
-      ctx.save();
-      ctx.beginPath(); ctx.arc(px, py, R, 0, Math.PI * 2); ctx.clip();
-      ctx.fillStyle = "#0d080b"; ctx.fillRect(px - R, py - R, R * 2, R * 2);
-      ctx.translate(px, py); ctx.scale(ZOOM, ZOOM); ctx.translate(-px, -py);
-      ctx.lineWidth = 1 / ZOOM * 1.5;
-      scene(ctx, sx, sy);
-      ctx.restore();
-      ctx.strokeStyle = "#ea9cc4"; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(px, py, R, 0, Math.PI * 2); ctx.stroke();
+      for (let x = 0, i = 0; x <= W; x += CELL, i++) {
+        const near = on ? Math.max(0, 1 - Math.abs(x - mx) / 260) : 0;
+        ctx.strokeStyle = `rgba(234,156,196,${(i % 4 === 0 ? 0.45 : 0.2) + near * 0.35})`;
+        ctx.lineWidth = i % 4 === 0 ? 1.5 : 1;
+        ctx.beginPath(); ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, H); ctx.stroke();
+      }
+      for (let y = 0, j = 0; y <= H; y += CELL, j++) {
+        const near = on ? Math.max(0, 1 - Math.abs(y - my) / 260) : 0;
+        ctx.strokeStyle = `rgba(234,156,196,${(j % 4 === 0 ? 0.45 : 0.2) + near * 0.35})`;
+        ctx.lineWidth = j % 4 === 0 ? 1.5 : 1;
+        ctx.beginPath(); ctx.moveTo(0, y + 0.5); ctx.lineTo(W, y + 0.5); ctx.stroke();
+      }
       ctx.lineWidth = 1;
+      if (!on) return;
+      // guide lines through the snapped point
+      ctx.setLineDash([6, 6]);
+      ctx.strokeStyle = "rgba(255,255,255,0.35)";
+      ctx.beginPath(); ctx.moveTo(sx + 0.5, 0); ctx.lineTo(sx + 0.5, H); ctx.moveTo(0, sy + 0.5); ctx.lineTo(W, sy + 0.5); ctx.stroke();
+      ctx.setLineDash([]);
+      // the marker, at 2.5x: a box and a cross
+      ctx.strokeStyle = "#fff"; ctx.lineWidth = 2.5;
+      ctx.strokeRect(sx - 9, sy - 9, 18, 18);
+      ctx.beginPath(); ctx.moveTo(sx - 22, sy); ctx.lineTo(sx + 22, sy); ctx.moveTo(sx, sy - 22); ctx.lineTo(sx, sy + 22); ctx.stroke();
+      // the exact pointer
+      ctx.fillStyle = "#fff"; ctx.fillRect(Math.round(mx) - 2.5, Math.round(my) - 2.5, 5, 5);
+      ctx.lineWidth = 1;
+      ctx.fillStyle = "rgba(255,255,255,0.8)";
+      ctx.font = "500 18px JetBrains Mono, monospace";
+      const label = `X${String(Math.round(sx / CELL)).padStart(3, "0")}  Y${String(Math.round(sy / CELL)).padStart(3, "0")}`;
+      ctx.fillText(label, Math.min(sx + 30, W - 170), Math.max(sy - 24, 24));
       read.textContent = `x ${String(Math.round(sx / CELL)).padStart(2, "0")} · y ${String(Math.round(sy / CELL)).padStart(2, "0")}`;
     };
     const size = () => {
@@ -819,8 +823,8 @@ const WIDGETS = {
     };
     const move = (e) => {
       const r = c.getBoundingClientRect();
-      px = e.clientX - r.left; py = e.clientY - r.top;
-      sx = Math.round(px / CELL) * CELL; sy = Math.round(py / CELL) * CELL;
+      mx = e.clientX - r.left; my = e.clientY - r.top;
+      sx = Math.round(mx / CELL) * CELL; sy = Math.round(my / CELL) * CELL;
       on = true;
       draw();
     };

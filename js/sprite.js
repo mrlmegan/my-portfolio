@@ -190,7 +190,8 @@ export function walker(track, heading) {
     const tailBottom = base + drop - heading.getBoundingClientRect().top;
     // pull the lane up so the tail ends at the sprite's forehead
     const laneTop = track.offsetTop - heading.offsetTop;
-    track.style.marginTop = `${tailBottom - 15 - laneTop}px`;
+    // the tail ends a third of the way down the sprite: low enough to bump her head, high enough to duck under
+    track.style.marginTop = `${tailBottom - W() * 0.33 - laneTop}px`;
     const r = g.getBoundingClientRect();
     const t = track.getBoundingClientRect();
     tail = { from: r.left - t.left + r.width * 0.1, to: r.right - t.left - r.width * 0.15 };

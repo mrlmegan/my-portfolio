@@ -225,8 +225,8 @@ body::after {
   font-weight: 800; font-size: clamp(34px, 9.2vw, 128px); letter-spacing: -0.055em; line-height: 0.88; color: var(--txt); white-space: nowrap;
 }
 /* 1P walks a fixed routine under the heading: hello, walk, look at you, walk on, turn back */
-.walk { position: relative; height: 64px; margin-top: 0.3em; border-bottom: 1px dashed rgba(234, 156, 196, 0.35); }
-.walk__me { position: absolute; bottom: -2px; left: 4%; width: 46px; transition: left linear; }
+.walk { position: relative; height: clamp(40px, 4.7vw, 64px); margin-top: 0.3em; border-bottom: 1px dashed rgba(234, 156, 196, 0.35); }
+.walk__me { position: absolute; bottom: -2px; left: 4%; width: clamp(28px, 3.4vw, 46px); transition: left linear; }
 .walk__me .sprite { display: block; width: 100%; height: auto; overflow: visible; }
 .sprite__side, .sprite__crawl, .sprite__shock { display: none; }
 .walk__me.is-side .sprite__side, .walk__me.is-crawl .sprite__crawl { display: inline; }
@@ -394,7 +394,6 @@ body::after {
 }
 @media (max-width: 640px) {
   .about__p { font-size: 15.5px; }
-  .walk__me { width: 40px; animation-duration: 10s; }
   .skills__logos { grid-template-columns: repeat(5, 40px); gap: 12px 14px; }
   .skills__logos li { width: 40px; height: 40px; }
   .code pre { font-size: 12px; padding: 16px; }
@@ -479,6 +478,7 @@ body::after {
 
 /* dev: screens in a two-column grid */
 .dgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 32px; }
+.dgrid > li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 16px); }
 .dcard__screen {
   display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line);
   background: #0f0f11; transition: border-color 0.3s, transform 0.4s var(--ease);
@@ -568,6 +568,7 @@ body::after {
   .wp__row { flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 48px; }
   .wp__sub { font-size: 16px; }
   .dgrid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .dgrid > li:last-child:nth-child(odd) { width: 100%; }
   .dcard__t { font-size: 24px; }
   .pwall { columns: 1; }
 }
@@ -666,8 +667,10 @@ body::after {
 .split .cs__lead { font-size: clamp(22px, 2.4vw, 32px); }
 .split__piece .w-book__spread { max-width: min(100%, 90vh); }
 .split__piece .vid { justify-items: center; }
-.split__piece .vid__frame { width: min(100%, 340px, 40vh); }
+.split__piece .vid__frame { width: min(100%, 420px, 66vh); }
 .split__piece .w-book__spread.is-single { max-width: min(100%, 45vh); }
+.split--below { margin-top: var(--sp-7); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+.split--below .cs__body .cs__list { columns: 1; }
 @media (max-width: 960px) { .split { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } }
 
 /* block: code excerpt */
@@ -896,7 +899,7 @@ body::after {
 .wip p { font-size: 16px; color: var(--txt-soft); }
 
 /* yearbook: a scrapbook of the printed book, taped onto the page */
-.scrap { position: relative; aspect-ratio: 16 / 11; max-width: 1200px; margin: clamp(96px, 12vw, 150px) auto var(--sp-9); }
+.scrap { position: relative; aspect-ratio: 16 / 11; max-width: 1200px; margin: var(--sp-7) auto var(--sp-5); }
 .scrap__i { position: absolute; margin: 0; animation: tape-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: calc(0.3s + var(--d)); }
 .scrap__i button { display: block; width: 100%; }
 .scrap__i img { width: 100%; border: 8px solid #f4f2ee; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6); }
@@ -1107,7 +1110,8 @@ body::after {
   .scrap__doodle--note { position: static; grid-column: 1 / -1; text-align: right; }
   .scrap__doodle--star { display: none; }
   .dev { gap: var(--sp-3); }
-  .figma { grid-template-columns: repeat(3, minmax(180px, 1fr)); overflow-x: auto; }
+  .figma { grid-template-columns: repeat(3, minmax(180px, 1fr)); overflow-x: auto; scrollbar-width: none; }
+  .figma::-webkit-scrollbar { display: none; }
 }
 @media (max-width: 640px) {
   .w-deck__pile { --step: 14px; }
