@@ -1,9 +1,5 @@
 # megan.ulambayar
 
-My portfolio. I design it, then I build it.
-
-Designed in Figma, built by hand in plain HTML, CSS and JavaScript modules. No frameworks, no build step, so it runs straight from GitHub Pages.
-
 ## Pages
 
 | page | what's on it |
@@ -11,8 +7,8 @@ Designed in Figma, built by hand in plain HTML, CSS and JavaScript modules. No f
 | `index.html` | hero, three featured case studies, about (collage, skills, experience), contact |
 | `dev.html` | websites and code |
 | `design.html` | campaigns, event graphics and the yearbook, one row each |
-| `work.html?p=<slug>` | a case study for each project, numbered from 01 / introduction. each section is a statement, then the detail, then the work |
-| `404.html` | not-found page; works at any depth on GitHub Pages |
+| `work.html?p=<slug>` | a case study for each project |
+| `404.html` | not-found page |
 
 ## How it's put together
 
@@ -36,8 +32,6 @@ assets/img/og.jpg link preview image (1200×630)
 assets/img/thumbs card images for the featured projects
 assets/docs/      the re:think essay
 ```
-
-Every page respects `prefers-reduced-motion`, keeps text above 4.5:1 contrast, and works with a keyboard.
 
 ## Contact
 
