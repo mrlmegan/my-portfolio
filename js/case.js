@@ -8,7 +8,7 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const pad = (n) => String(n).padStart(2, "0");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export function renderCase() {
+export async function renderCase() {
   const slug = new URLSearchParams(location.search).get("p");
   const w = bySlug(slug);
   const mount = document.getElementById("case");
@@ -29,6 +29,13 @@ export function renderCase() {
   document.body.dataset.section = w.kind;
   const i = WORKS.indexOf(w);
   const next = WORKS[(i + 1) % WORKS.length];
+
+  // a project can bring its own page instead of the template
+  if (w.custom) {
+    const mod = await import(`./${w.custom}.js`);
+    await mod.render(w, mount, next);
+    return w;
+  }
 
   mount.innerHTML = `
     <article class="cs cs--${w.theme.variant}" style="--accent:${w.theme.accent}">
@@ -70,12 +77,12 @@ export function renderCase() {
 }
 
 // keep the blinking cursor glued to the last word so it never wraps onto its own line
-function withCursor(title) {
+export function withCursor(title) {
   const k = title.lastIndexOf(" ");
   return `${title.slice(0, k + 1)}<span class="nowrap">${title.slice(k + 1)}<span class="cursor" aria-hidden="true"></span></span>`;
 }
 
-const meta = (label, value) => (value ? `<div><dt class="mono">${label}</dt><dd>${value}</dd></div>` : "");
+export const meta = (label, value) => (value ? `<div><dt class="mono">${label}</dt><dd>${value}</dd></div>` : "");
 const list = (items) => `<ul class="cs__list">${items.map((p) => `<li>${p}</li>`).join("")}</ul>`;
 const zoom = (g, inner, cls = "") =>
   `<button type="button" class="${cls}" data-zoom="${g.src}" data-alt="${g.alt}" aria-label="enlarge: ${g.alt}">${inner}</button>`;
