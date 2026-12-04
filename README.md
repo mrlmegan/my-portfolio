@@ -14,6 +14,7 @@
 
 ```
 css/style.css     one stylesheet, sections in page order
+css/desk.css      styles for the little desk's page, loaded only there
 js/main.js        entry point, loads what each page needs
 js/grid.js        canvas grid background + snapping coordinate cursor
 js/nav.js         nav that hides on scroll down, returns on scroll up
@@ -24,6 +25,7 @@ js/sprite.js      the 1P pixel character
 js/icons.js       tool logos as outlines (simple icons)
 js/works.js       dev and design listing pages
 js/case.js        case study template, its blocks and the interactive pieces
+js/desk.js        the little desk's own case page: a lamp to switch on, a desk to explore
 js/reveal.js      fade-in on scroll
 js/lightbox.js    click an image to see it full size
 js/site.js        links and contact info

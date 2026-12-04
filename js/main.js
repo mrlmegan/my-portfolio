@@ -18,7 +18,7 @@ if (page === "home") {
   renderWorks(page);
 } else if (page === "work") {
   const { renderCase } = await import("./case.js");
-  renderCase();
+  await renderCase();
 }
 
 renderNav(page, document.body.dataset.section);

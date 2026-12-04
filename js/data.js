@@ -4,6 +4,7 @@
 // card fields:
 //   slug, kind ("dev" | "design"), flagship (shown on the home page), title, line,
 //   role, year, client, tags, thumb (custom card image), cover
+//   custom: the name of a module in js/ that renders the whole case page itself
 //
 // case study: `sections`, in order. each project tells its own story, so there's no fixed
 // template: dev work leads with the problem and the engineering, design work with the
@@ -308,6 +309,23 @@ const keySpecs = (product) =>
     ],
   },
 
+  {
+    slug: "little-desk",
+    kind: "dev",
+    title: "the little desk",
+    short: "little desk",
+    line: "a study planner disguised as a cozy pixel room. it plans your week around when you're free, then learns how long things really take you.",
+    role: "design and development",
+    year: "2026",
+    tags: ["electron", "react", "three.js", "typescript"],
+    cover: { src: img("little-desk/desk-night.png"), alt: "The little desk at night: an old computer, a lamp, a radio and a calendar in front of a window onto city lights" },
+    status: "the windows app is finished and going up on itch.io soon. the download button will live here.",
+    theme: { accent: "#ffb35c", variant: "desk" },
+    links: [{ label: "source on github", href: "https://github.com/mrlmegan/the-little-desk-app" }],
+    // this one brings its own page (js/desk.js) instead of the section template
+    custom: "desk",
+    sections: [],
+  },
   {
     slug: "portfolio",
     kind: "dev",
