@@ -1,0 +1,77 @@
+# Megan Ulambayar
+
+> Computer science student at UMass Amherst (class of 2029) working across software engineering and interface design: "i design interfaces, then i build them." This is Megan's portfolio of case studies.
+
+Each case study page carries its full text in the HTML. Home: https://mrlmegan.github.io/my-portfolio/
+
+## Development
+
+### menkai website redesign
+
+A truck dealer's first website, rebuilt two years later in react.
+
+- case study: https://mrlmegan.github.io/my-portfolio/menkai.html
+- role: original: freelance web developer · redesign: design and front-end
+- year: 2024 · 2026
+- client: ООО «Мэнкай», novosibirsk
+- tools: react 19, vite, css modules, sharp
+- status: the original site was live from june 2024 to 2026. the redesign is my own unofficial concept and hasn't been deployed for the client.
+
+### the little desk
+
+A study planner disguised as a cozy pixel room. it plans your week around when you're free, then learns how long things really take you.
+
+- case study: https://mrlmegan.github.io/my-portfolio/little-desk.html
+- role: design and development
+- year: 2026
+- tools: electron, react, three.js, typescript
+- status: out now on itch.io. free, for windows.
+- download for windows: https://mrlmegan.itch.io/the-little-desk
+- source on github: https://github.com/mrlmegan/the-little-desk-app
+
+### this portfolio
+
+Designed in figma, hand-coded with no framework and no build step.
+
+- case study: https://mrlmegan.github.io/my-portfolio/portfolio.html
+- role: design and development
+- year: 2026
+- tools: html, css, javascript, canvas
+- source on github: https://github.com/mrlmegan/my-portfolio
+
+## Design
+
+### a+ gutter & window cleaning
+
+Seasonal campaigns, reels and newsletters for a local service business.
+
+- case study: https://mrlmegan.github.io/my-portfolio/aplus.html
+- role: marketing graphic designer · solo, remote
+- year: 2026
+- client: a+ gutter & window cleaning, kamloops
+- tools: canva, capcut, mailchimp, meta business suite
+
+### the asu yearbook
+
+Two editions as editor-in-chief, designed like a scrapbook.
+
+- case study: https://mrlmegan.github.io/my-portfolio/yearbook.html
+- role: yearbook editor-in-chief
+- year: 2023–25
+- tools: canva, editorial design, team lead
+
+### umass design
+
+Event graphics for a student design club: a new theme every time, one identity throughout.
+
+- case study: https://mrlmegan.github.io/my-portfolio/umass-design.html
+- role: social media coordinator
+- year: 2026
+- tools: figma, canva, mailchimp
+
+## Contact
+
+- email: meganulambayar@gmail.com
+- linkedin: https://www.linkedin.com/in/megan-ulambayar/
+- github: https://github.com/mrlmegan
+- resume: https://mrlmegan.github.io/my-portfolio/assets/UlambayarMegan_Resume.pdf

@@ -320,6 +320,8 @@ const keySpecs = (product) =>
     tags: ["electron", "react", "three.js", "typescript"],
     cover: { src: img("little-desk/desk-night.png"), alt: "The little desk at night: an old computer, a lamp, a radio and a calendar in front of a window onto city lights" },
     status: "out now on itch.io. free, for windows.",
+    // the home page leads with this one while it's new
+    spotlight: { kicker: "new release · out now on itch.io", cta: "download for windows" },
     theme: { accent: "#ffb35c", variant: "desk" },
     links: [
       { label: "download for windows", href: "https://mrlmegan.itch.io/the-little-desk", fill: true },
@@ -727,5 +729,6 @@ Object.keys(section)
 ];
 
 export const FLAGSHIPS = () => WORKS.filter((w) => w.flagship);
+export const SPOTLIGHT = () => WORKS.find((w) => w.spotlight);
 export const bySlug = (slug) => WORKS.find((w) => w.slug === slug);
 export const ofKind = (kind) => WORKS.filter((w) => w.kind === kind);

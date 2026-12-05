@@ -4,10 +4,10 @@
 
 | page | what's on it |
 | --- | --- |
-| `index.html` | hero, three featured case studies, about (collage, skills, experience), contact |
+| `index.html` | hero, the newest release, three featured case studies, about (collage, skills, experience), contact |
 | `dev.html` | websites and code |
 | `design.html` | campaigns, event graphics and the yearbook, one row each |
-| `<slug>.html` | a case study for each project, written from `work.html` by `node tools/pages.mjs` |
+| `<slug>.html` | a case study for each project, written from `work.html` by `node tools/build.mjs` |
 | `404.html` | not-found page |
 
 ## How it's put together
@@ -34,6 +34,17 @@ assets/img/og.jpg link preview image (1200×630)
 assets/img/thumbs card images for the featured projects
 assets/docs/      the re:think essay
 ```
+
+## Building
+
+The pages are drawn by JavaScript, so a build step copies what each one draws into its HTML. Search engines, link previews and AI tools that don't run scripts still read the full text. Run it after changing `data.js` or any page:
+
+```
+node tools/build.mjs
+```
+
+- `tools/pages.mjs` writes `<slug>.html` from `work.html`, plus `sitemap.xml` and `llms.txt` (a plain-text guide to the site for AI tools)
+- `tools/prerender.mjs` opens each page in headless Edge and saves the drawn content between `<!--pre-->` markers. The scripts redraw the same thing on load.
 
 ## Contact
 
