@@ -40,8 +40,7 @@ export async function renderCase() {
   mount.innerHTML = `
     <article class="cs cs--${w.theme.variant}" style="--accent:${w.theme.accent}">
       <header class="cs__head wrap" id="s-intro">
-        <p class="cs__crumb mono" data-reveal><a href="${w.kind}.html">${w.kind}</a> / ${w.slug}.case</p>
-        <h1 class="cs__h" data-reveal="80">${withCursor(w.title)}</h1>
+        <h1 class="cs__h" data-reveal>${withCursor(w.title)}</h1>
         <p class="cs__tag" data-reveal="140">${w.line}</p>
         <dl class="cs__meta" data-reveal="200">
           ${meta("role", w.role)}
@@ -57,7 +56,7 @@ export async function renderCase() {
       ${w.sections.map((s) => section(w, s)).join("")}
 
       <a class="cs__next wrap" href="${next.slug}.html" data-reveal>
-        <span><small class="mono">next: ${next.slug}.case</small><strong>${next.title}</strong></span>
+        <span><small class="mono">next project</small><strong>${next.title}</strong></span>
         <span class="cs__arrow" aria-hidden="true">&gt;</span>
       </a>
     </article>`;

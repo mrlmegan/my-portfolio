@@ -54,17 +54,17 @@ export const WORKS = [
     theme: { accent: "#e5342b", variant: "browser" },
     sections: [
       {
-        key: "brief", label: "the brief", title: "a dealer with no website.",
+        key: "brief", label: "the brief", title: "a dealer with no website",
         lead: "buyers are quarries and logistics firms. prices are on request, so the site has one job: show the right truck, then get the buyer to sales.",
         body: ["in 2024 i hand-coded the company's first site in html, css and vanilla javascript. two years later i went back to rebuild it with what i've learned since."],
       },
       {
-        key: "design", label: "design → code", title: "same trucks, clearer path.",
+        key: "design", label: "design → code", title: "same trucks, clearer path",
         lead: "each page was redesigned in figma first, then built. drag across the screen to compare 2024 with 2026.",
         widget: "compare",
       },
       {
-        key: "mobile", label: "mobile", title: "now, built for a phone first.",
+        key: "mobile", label: "mobile", title: "now, built for a phone first",
         lead: "the 2024 spec table ran off the screen with the drawing on top of it. the redesign was laid out for the phone first, then widened.",
         phones: [
           {
@@ -233,7 +233,7 @@ th {
         ],
       },
       {
-        key: "architecture", label: "architecture", title: "data, not pages.",
+        key: "architecture", label: "architecture", title: "data, not pages",
         lead: "each product page used to be its own hand-copied html file of 250–400 lines. now all eight models share one template and one json file.",
         points: [
           "react 19 and vite, react router for pages, css modules on top of one token file for colour, type and spacing",
@@ -249,7 +249,7 @@ const keySpecs = (product) =>
         },
       },
       {
-        key: "performance", label: "performance", title: "140 mb → 3.7 mb.",
+        key: "performance", label: "performance", title: "140 mb → 3.7 mb",
         weights: {
           title: "the photos, before and after the pipeline",
           rows: [["every photo, as shot", 140], ["the 44 in use, full size", 70], ["the same 44, resized to webp", 3.7]],
@@ -261,7 +261,7 @@ const keySpecs = (product) =>
         ],
       },
       {
-        key: "outcome", label: "then and now", title: "two versions, two years apart.",
+        key: "outcome", label: "then and now", title: "two versions, two years apart",
         thenNow: {
           then: {
             year: "2024", name: "the original", stack: "html · css · vanilla js",
@@ -344,7 +344,7 @@ const keySpecs = (product) =>
     theme: { accent: "#ea9cc4", variant: "blueprint" },
     sections: [
       {
-        key: "design", label: "design", title: "drawn first.",
+        key: "design", label: "design", title: "drawn first",
         lead: "every page started as a frame in figma: a drafting grid, a cursor that snaps to it, and four typefaces with one job each.",
         figma: [
           { src: img("portfolio/figma-0.jpg"), alt: "Figma frame of the home page hero: &this is my portfolio", cap: "figma · home" },
@@ -354,7 +354,7 @@ const keySpecs = (product) =>
         specimen: true,
       },
       {
-        key: "grid", label: "the grid", title: "a cursor that snaps.", split: "below",
+        key: "grid", label: "the grid", title: "a cursor that snaps", split: "below",
         lead: "the drafting grid and the cursor are drawn on two canvases, not the dom.",
         widget: "cursor",
         points: [
@@ -366,7 +366,7 @@ const keySpecs = (product) =>
         ],
       },
       {
-        key: "architecture", label: "architecture", title: "one data file.",
+        key: "architecture", label: "architecture", title: "one data file",
         lead: "no framework, no build step. github pages serves the repo exactly as it is.",
         points: [
           "every card and case page is rendered from <code>data.js</code>. a case study is an ordered list of sections, and each section an ordered list of blocks",
@@ -384,12 +384,12 @@ Object.keys(section)
         },
       },
       {
-        key: "blueprint", label: "blueprint", title: "every box, outlined.",
+        key: "blueprint", label: "blueprint", title: "every box, outlined",
         lead: "turn on blueprint mode to see the boxes this page is built from: every section, card and block, outlined as the browser lays it out.",
         widget: "blueprint",
       },
       {
-        key: "responsive", label: "responsive", title: "every screen.",
+        key: "responsive", label: "responsive", title: "every screen",
         lead: "checked at 375, 430, 768, 1024, 1366 and 1920 pixels wide.",
         devices: [
           { src: img("portfolio/screen-desktop.jpg"), alt: "The portfolio home page on a laptop", kind: "laptop" },
@@ -418,12 +418,12 @@ Object.keys(section)
     theme: { accent: "#f2c94c", variant: "feed" },
     sections: [
       {
-        key: "results", label: "results", title: "marketing on a schedule.",
+        key: "results", label: "results", title: "marketing on a schedule",
         lead: "bookings follow the weather: gutters before the freeze, windows in summer, lights before the holidays. every campaign goes out ahead of the season it sells.",
         stats: [["4,000+", "views on the top reel"], ["1,000", "views in 3 hours on one post, no paid boost"], ["1+", "new piece every two weeks"]],
       },
       {
-        key: "campaigns", label: "campaigns", title: "one message, five beats.",
+        key: "campaigns", label: "campaigns", title: "one message, five beats",
         lead: "every carousel follows the same order: the hook, the problem, the fix, the deadline, the ask.",
         campaigns: [
           {
@@ -449,7 +449,7 @@ Object.keys(section)
         ],
       },
       {
-        key: "feed", label: "the feed", title: "one idea per piece.",
+        key: "feed", label: "the feed", title: "one idea per piece",
         lead: "mailchimp newsletters for seasonal offers, posters for the feed, covers and print.",
         bento: [
           [
@@ -480,7 +480,7 @@ Object.keys(section)
         },
       },
       {
-        key: "reels", label: "reels", title: "four reels, four styles.",
+        key: "reels", label: "reels", title: "four reels, four styles",
         lead: "concept, filming notes, editing and upload, all in capcut.",
         reels: [
           { src: "assets/video/aplus/reel-1.mp4", cap: "emotional storytelling · seasonal" },
@@ -505,7 +505,7 @@ Object.keys(section)
     theme: { accent: "#f2a93b", variant: "book" },
     sections: [
       {
-        key: "concept", label: "the idea", title: "a year, kept like a scrapbook.", split: "below", full: ["scrapbook"],
+        key: "concept", label: "the idea", title: "a year, kept like a scrapbook", split: "below", full: ["scrapbook"],
         lead: "a yearbook is a pile of small moments, so i made the book look like one: taped-on portraits, cut-out letters and doodles in the margins.",
         scrapbook: [
           { src: img("yearbook/book-editors-note.jpg"), alt: "The printed yearbook open to the editor's note and table of contents" },
@@ -532,7 +532,7 @@ Object.keys(section)
         widget: "book",
       },
       {
-        key: "team", label: "the team", title: "editor-in-chief, twice.",
+        key: "team", label: "the team", title: "editor-in-chief, twice",
         body: ["i led the yearbook two years running, as part of the digital media program i co-founded. in year two i co-taught 24 students and split them into four production teams: editing, news video, podcast and yearbook."],
         stats: [["139", "pages in 2024–25"], ["2", "editions"], ["24", "students on the team"]],
       },
@@ -576,7 +576,7 @@ Object.keys(section)
     theme: { accent: "#9b7fd4", variant: "formats" },
     sections: [
       {
-        key: "approach", label: "approach", title: "push the theme, keep the club.",
+        key: "approach", label: "approach", title: "push the theme, keep the club",
         lead: "i like to take each event's theme as far as it'll go without letting go of the club's design identity.",
         body: ["as the club's social media coordinator, every event gets a graphic, and every graphic gets rebuilt for five places: instagram, discord, linkedin and two kinds of campus screen."],
         ratios: [
@@ -588,7 +588,7 @@ Object.keys(section)
         ],
       },
       {
-        key: "process", label: "process", title: "how a graphic gets made.",
+        key: "process", label: "process", title: "how a graphic gets made",
         steps: [
           { title: "find the reference", text: "a format everyone already knows: a character-select screen, a receipt, a pie chart, a blindfolded bust." },
           { title: "keep what's fixed", text: "the club's purple, the umass design mark, and the same date, time and room block." },
@@ -597,12 +597,12 @@ Object.keys(section)
         ],
       },
       {
-        key: "style", label: "style", title: "my hand is in the spacing.",
+        key: "style", label: "style", title: "my hand is in the spacing",
         lead: "whatever the theme, you can tell it's mine: generous margins, one strong headline, and small type doing the quiet work.",
         widget: "formats",
       },
       {
-        key: "series", label: "the work", title: "a new idea every event.",
+        key: "series", label: "the work", title: "a new idea every event",
         series: [
           {
             name: "industry panel", year: "nov 2026",
@@ -679,12 +679,12 @@ Object.keys(section)
         ],
       },
       {
-        key: "reel", label: "motion", title: "a reel for an event that doesn't exist.", split: true,
+        key: "reel", label: "motion", title: "a reel for an event that doesn't exist", split: true,
         lead: "for my umass design application, i made a short promo reel for a made-up event.",
         video: { src: "assets/video/umass/event-reel.mp4", cap: "event promo reel · made for my application" },
       },
       {
-        key: "recaps", label: "recaps", title: "after the event.",
+        key: "recaps", label: "recaps", title: "after the event",
         lead: "day-of stories, then a recap carousel once it's over.",
         polaroids: [
           { src: img("umass/photo-whiteboard-title.jpg"), alt: "UMass Design drawn in bubble letters on a whiteboard" },
