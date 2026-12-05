@@ -126,8 +126,7 @@ export async function render(w, mount, next) {
       <header class="dk-head" id="s-intro">
         <div class="wrap dk-head__in">
           <div class="dk-head__text">
-            <p class="cs__crumb mono" data-reveal><a href="${w.kind}.html">${w.kind}</a> / ${w.slug}.case</p>
-            <h1 class="cs__h dk-title" data-reveal="80">${withCursor(w.title)}</h1>
+            <h1 class="cs__h dk-title" data-reveal>${withCursor(w.title)}</h1>
             <p class="cs__tag" data-reveal="140">${w.line}</p>
           </div>
           <div class="dk-lamp" data-reveal="200">
@@ -152,7 +151,7 @@ export async function render(w, mount, next) {
         </div>
       </header>
 
-      ${section("s-desk", "00", "the desk", "everything on it does one thing.",
+      ${section("s-desk", "00", "the desk", "everything on it does one thing",
         "hover around. each object is one feature, and it tells you what it does, not what it is. that's how the app works too.", `
         <figure class="dk-room wrap" data-reveal>
           <div class="dk-room__frame">
@@ -172,7 +171,7 @@ export async function render(w, mount, next) {
             aria-label="A screen recording of the little desk: looking around the room and opening each object"></video>
         </figure>` : ""}`)}
 
-      ${section("s-computer", "01", "the computer", "planners ask too much.", null, `
+      ${section("s-computer", "01", "the computer", "planners ask too much", null, `
         <div class="dk-crt wrap" data-reveal>
           <div class="dk-crt__glass">
             <p class="dk-crt__file mono">&gt; why_another_planner.txt</p>
@@ -186,7 +185,7 @@ export async function render(w, mount, next) {
           <figcaption class="mono">lean in to the computer: one thing to do next, and what's after it.</figcaption>
         </figure>`)}
 
-      ${section("s-calendar", "02", "the calendar", "you say when you're free. it plans the rest.",
+      ${section("s-calendar", "02", "the calendar", "you say when you're free, it plans the rest",
         "the week is drawn on the calendar's own paper. miss a session, and everything after it shuffles to make room.", `
         <div class="dk-week wrap" data-reveal>
           <div class="dk-paper">
@@ -216,7 +215,7 @@ export async function render(w, mount, next) {
           <figcaption class="mono">the real thing: drag a session to move it, or click an empty time to add something, to the minute, with repeats.</figcaption>
         </figure>`)}
 
-      ${section("s-clock", "03", "the clock", "it learns by watching, not asking.",
+      ${section("s-clock", "03", "the clock", "it learns by watching, not asking",
         "the clock is the focus timer. every session it times is a little data, and the plan quietly bends to it.", `
         <div class="dk-learn wrap">
           <figure class="dk-shot dk-shot--tight" data-reveal>
@@ -242,7 +241,7 @@ export async function render(w, mount, next) {
           <li><b>none of it is shown back</b>no stats page, no streaks, nothing to rate. it just plans a little better.</li>
         </ul>`)}
 
-      ${section("s-notebook", "04", "the notebook", "it took three tries to sit down.",
+      ${section("s-notebook", "04", "the notebook", "it took three tries to sit down",
         "each version kept what worked and dropped what didn't. the look moved closer to a game, and the planning asked for less.", `
         <div class="dk-vers wrap" data-reveal>
           <div class="dk-vers__tabs" role="tablist" aria-label="versions">
@@ -271,7 +270,7 @@ export async function render(w, mount, next) {
             </div>`).join("")}
         </div>`)}
 
-      ${section("s-under", "05", "under the desk", "real pixels, drawn in code.",
+      ${section("s-under", "05", "under the desk", "real pixels, drawn in code",
         "no sprites and no image files in the room. every surface is painted at runtime, then rendered small and scaled up.", `
         <figure class="dk-res wrap" data-reveal>
           <div class="dk-res__stage" data-size="screen">
@@ -305,7 +304,7 @@ const blended = (n * hist + PRIOR_WEIGHT * item.guessMin) / (n + PRIOR_WEIGHT)
 planned = blended * (1 + (margin * PRIOR_WEIGHT) / (n + PRIOR_WEIGHT))</code></pre>
         </figure>`)}
 
-      ${section("s-out", "06", "lights out", "out now on itch.io.",
+      ${section("s-out", "06", "lights out", "out now on itch.io",
         "it's free for windows on itch.io. pull up a chair.", `
         <div class="wrap dk-out" data-reveal>
           <p class="cs__links">${links(w)}</p>
@@ -316,7 +315,7 @@ planned = blended * (1 + (margin * PRIOR_WEIGHT) / (n + PRIOR_WEIGHT))</code></p
         </div>`)}
 
       <a class="cs__next wrap" href="${next.slug}.html" data-reveal>
-        <span><small class="mono">next: ${next.slug}.case</small><strong>${next.title}</strong></span>
+        <span><small class="mono">next project</small><strong>${next.title}</strong></span>
         <span class="cs__arrow" aria-hidden="true">&gt;</span>
       </a>
     </article>`;

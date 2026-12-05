@@ -12,10 +12,8 @@ function card(w, i) {
     <li data-reveal="${i * 90}"><article class="fcard" style="--accent:${w.theme.accent}">
       <span class="fcard__thumb"><img src="${w.thumb || w.cover.src}" alt="" loading="lazy"></span>
       <div class="fcard__body">
-        <p class="fcard__meta mono">${w.kind} · ${w.year}</p>
         <h3 class="fcard__title"><a href="${caseUrl(w)}">${w.title}</a></h3>
         <p class="fcard__line">${w.line}</p>
-        <span class="fcard__cta mono" aria-hidden="true">view case study <span class="arrow">↗</span></span>
       </div>
     </article></li>`;
 }
@@ -49,7 +47,7 @@ function collage() {
     <ul class="collage__phone">${phone}</ul>`;
 }
 
-// tool logos either side of skills.ts. hovering a logo lights up that skill in the code.
+// tool logos either side of skills.ts
 const LEFT = ["javascript", "html", "css", "python", "java", "c++", "react", "vite", "git", "github"];
 const RIGHT = ["vs code", "intellij", "figma", "canva", "davinci resolve", "mailchimp", "meta business suite", "notion", "blender"];
 const logos = (names) => names.map((n, k) => `<li style="--k:${k}" data-skill="${n}" title="${n}">${icon(n)}</li>`).join("");
@@ -90,16 +88,5 @@ export function renderHome() {
   if (l && r) {
     l.innerHTML = logos(LEFT);
     r.innerHTML = logos(RIGHT);
-    const code = document.querySelector(".code");
-    const tokens = [...code.querySelectorAll("pre .s")];
-    const word = (t) => t.firstChild.textContent.replace(/"/g, "");
-    const ALIAS = { html: "html/css", css: "html/css", "meta business suite": "meta business suite" };
-    const match = (name) => tokens.filter((t) => word(t) === (ALIAS[name] || name));
-    [l, r].forEach((ul) => ul.addEventListener("pointerover", (e) => {
-      const li = e.target.closest("li");
-      tokens.forEach((t) => t.classList.remove("is-lit"));
-      if (li) match(li.dataset.skill).forEach((t) => t.classList.add("is-lit"));
-    }));
-    [l, r].forEach((ul) => ul.addEventListener("pointerleave", () => tokens.forEach((t) => t.classList.remove("is-lit"))));
   }
 }

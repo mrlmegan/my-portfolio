@@ -3,18 +3,11 @@
 import { ofKind } from "./data.js";
 
 const PAGES = {
-  dev: {
-    kicker: "~/dev",
-    sub: "websites and code. designed first, then built by hand.",
-  },
-  design: {
-    kicker: "~/design",
-    sub: "campaigns, event graphics and a yearbook, mostly for umass design and a+.",
-  },
+  dev: { sub: "websites and code. designed first, then built by hand." },
+  design: { sub: "campaigns, event graphics and a yearbook, mostly for umass design and a+." },
 };
 
 const caseUrl = (w) => `${w.slug}.html`;
-const tags = (list) => list.map((t) => `<li>${t}</li>`).join("");
 
 // dev and design use the same card: the picture in a window frame, the name and one line underneath
 function card(w, i) {
@@ -29,7 +22,6 @@ function card(w, i) {
         <span class="dcard__y mono">${w.year}</span>
       </div>
       <p class="dcard__x">${w.line}</p>
-      <ul class="tags mono" aria-label="tools">${tags(w.tags)}</ul>
     </li>`;
 }
 
@@ -40,11 +32,9 @@ export function renderWorks(kind) {
 
   mount.innerHTML = `
     <header class="wp">
-      <p class="wp__kick mono" data-reveal><span class="pink">megan</span>${P.kicker}</p>
-      <h1 class="wp__h" data-reveal="60">${kind}<span class="cursor" aria-hidden="true"></span></h1>
+      <h1 class="wp__h" data-reveal>${kind}<span class="cursor" aria-hidden="true"></span></h1>
       <div class="wp__row" data-reveal="140">
         <p class="wp__sub">${P.sub}</p>
-        <p class="wp__count mono">${list.length} ${list.length === 1 ? "project" : "projects"}</p>
       </div>
     </header>
 
