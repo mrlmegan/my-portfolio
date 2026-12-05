@@ -93,33 +93,29 @@ const VERSIONS = [
     tab: "v1", name: "a picture of a desk", desk: "v1-desk.png", cal: "v1-calendar.png",
     deskAlt: "Version one: a flat painted desk at night with a computer, a lamp, a wall calendar and a sleeping cat",
     calAlt: "Version one's calendar: a full-screen planner with tabs, a day, week and month switch and a back-to-desk link",
-    was: "a painted desk you click on. each object opened a full planner app: tabs for calendar, tasks and timer, a day / week / month switch, a legend, a back button.",
-    why: "the moment you clicked, the desk was gone. it was a normal planner with a cozy loading screen, and it asked as much of you as any other planner.",
+    design: "a flat, painted 2d desk with no motion. you clicked each object with your normal cursor, and its pop-up covered the entire screen, with tabs across the top like any other app.",
+    logic: "it was doing too much. you blocked out your committed times first, then scheduled around them and added your tasks on top. asking for that much forced the ui to be cluttered, and it went against the whole idea of the app: don't ask too much of the person using it.",
   },
   {
-    tab: "in between", name: "a room with windows", desk: "v2-desk.png", cal: "v2-calendar.png",
+    tab: "in between", name: "a room with windows", desk: "mid-desk.png", cal: "mid-calendar.png",
     deskAlt: "The in-between version: a 3D lamp-lit desk seen from the side, with a banker's lamp, a flip calendar and a cat",
     calAlt: "The in-between version's calendar: a floating paper window over a blurred room, with a week grid, a today list and a sticky note",
-    was: "the room became 3D and lamp-lit, seen from the side. objects opened calm floating windows you could move and fold, over a blurred room.",
-    why: "closer, but the windows still covered the desk, and the calendar still felt like a computer window. too much squeezed in: a week, a today list, a sticky note.",
+    design: "i wanted a real 3d atmosphere, so the room went 3d, and the pop-ups got much simpler, which i liked. but the room looked off: it wasn't angled nicely, and the cat was too complicated to make and looked weird. the ui also didn't fit the room yet, so its design had to change.",
+    logic: "scaled way down, and focused on students. it only asks for assignment deadlines and exam dates, and instead of your entire schedule, just when you're free.",
+    more: [
+      ["mid-computer.png", "the computer", "The in-between version's computer window: what's now, today's plan and what's due soon"],
+      ["mid-clock.png", "the clock", "The in-between version's clock: a large pixel clock with a focus for 30 min button"],
+      ["mid-task.png", "a new task", "The in-between version's new task sheet: assignment or exam, a due day, and a rough guess of how long"],
+      ["mid-free.png", "when you're free", "The in-between version's free time sheet: weekdays 6:30 to 10p and weekend afternoons"],
+    ],
   },
   {
     tab: "v2 · shipped", name: "a desk you sit at", desk: "desk-night.png", cal: "planner.png",
     deskAlt: "The shipped version: sitting at the desk in first person at night",
     calAlt: "The shipped version's calendar: the week drawn straight onto the calendar's paper",
-    was: "first person. you sit at the desk and look around with the mouse. lean in to an object and its controls sit on the object itself; the week is drawn on the calendar's own paper.",
-    why: "nothing to open and nothing to close, and esc always steps back. the room is the interface, which was the idea from the start.",
+    design: "i changed the system almost entirely. everything is 3d, from a new perspective: you sit at the desk, and the screen isn't static anymore, so you move your cursor to look around. leaning in to an object moves the camera and softens the room with a focus blur. every pop-up follows the game's style now, like the week drawn on the calendar's own paper.",
+    logic: "the same small set of questions, with new ways to use them: click a free time on the calendar to add something right there, and the radio plays music now, not only rain.",
   },
-];
-
-// smaller changes between versions, from trying each build as i made it
-const NOTES = [
-  ["“calendar: plan the week”", "“plan the week”. a hover says what something does, not what it is."],
-  ["questions after a session", "nothing to answer. the timer already knows how long it took."],
-  ["sitting close enough to touch it", "sat back, so the whole desk fits in one look."],
-  ["gliding forward to look down", "you just tilt your head. no moving, no jump."],
-  ["a button for every way out", "esc. tap it to step back, hold it to leave the desk."],
-  ["a logo on a loading screen", "the lamp's chain gets a tug, and the room lights up."],
 ];
 
 export async function render(w, mount, next) {
@@ -247,7 +243,7 @@ export async function render(w, mount, next) {
         </ul>`)}
 
       ${section("s-notebook", "04", "the notebook", "it took three tries to sit down.",
-        "the first version was a regular planner hiding behind a nice picture. each rebuild moved the planning closer to the desk itself, until there was nothing left to open.", `
+        "each version kept what worked and dropped what didn't. the look moved closer to a game, and the planning asked for less.", `
         <div class="dk-vers wrap" data-reveal>
           <div class="dk-vers__tabs" role="tablist" aria-label="versions">
             ${VERSIONS.map((v, i) => `<button type="button" role="tab" id="dk-tab-${i}" aria-controls="dk-ver-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${v.tab}</button>`).join("")}
@@ -258,24 +254,21 @@ export async function render(w, mount, next) {
                 <figure><img src="${pic(v.desk)}" alt="${v.deskAlt}" width="1280" height="800" loading="lazy" data-zoom="${pic(v.desk)}" data-alt="${v.deskAlt}"><figcaption class="mono">the desk</figcaption></figure>
                 <figure><img src="${pic(v.cal)}" alt="${v.calAlt}" width="1280" height="800" loading="lazy" data-zoom="${pic(v.cal)}" data-alt="${v.calAlt}"><figcaption class="mono">the calendar, opened</figcaption></figure>
               </div>
+              ${v.more ? `
+              <div class="dk-ver__more">
+                <p class="dk-ver__k mono">the simpler pop-ups</p>
+                <div class="dk-ver__row">
+                  ${v.more.map(([f, cap, alt]) => `<figure><img src="${pic(f)}" alt="${alt}" width="1280" height="800" loading="lazy" data-zoom="${pic(f)}" data-alt="${alt}"><figcaption class="mono">${cap}</figcaption></figure>`).join("")}
+                </div>
+              </div>` : ""}
               <div class="dk-ver__note">
                 <p class="dk-ver__name script">${v.name}</p>
                 <div class="dk-ver__cols">
-                  <div><p class="dk-ver__k mono">what it was</p><p>${v.was}</p></div>
-                  <div><p class="dk-ver__k mono">${i === VERSIONS.length - 1 ? "why it stuck" : "why it changed"}</p><p>${v.why}</p></div>
+                  <div><p class="dk-ver__k mono">design</p><p>${v.design}</p></div>
+                  <div><p class="dk-ver__k mono">logic</p><p>${v.logic}</p></div>
                 </div>
               </div>
             </div>`).join("")}
-        </div>
-        <div class="dk-book wrap" data-reveal>
-          <div class="dk-book__page">
-            <p class="dk-book__head script">smaller changes along the way</p>
-            <ol class="dk-book__notes">
-              ${NOTES.map(([was, now], i) => `
-                <li data-reveal="${i * 70}"><s>${was}</s><span>${now}</span></li>`).join("")}
-            </ol>
-            <p class="dk-book__doodle script" aria-hidden="true">less, but cozier ♡</p>
-          </div>
         </div>`)}
 
       ${section("s-under", "05", "under the desk", "real pixels, drawn in code.",

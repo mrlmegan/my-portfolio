@@ -194,23 +194,6 @@
 .dk-tags b { display: block; margin-bottom: 6px; font-weight: 600; color: var(--txt-hi); }
 
 /* ---------- 04 · the notebook ---------- */
-.dk-book { max-width: calc(880px + 2 * var(--gutter)); }
-.dk-book__page {
-  --line: 36px;
-  position: relative; padding: 36px 48px 72px 100px; border-radius: 4px 14px 14px 4px; color: #2f2a26;
-  background:
-    linear-gradient(90deg, transparent 70px, rgba(208, 69, 58, 0.55) 70px 72px, transparent 72px),
-    repeating-linear-gradient(transparent 0 calc(var(--line) - 1px), rgba(80, 120, 170, 0.3) calc(var(--line) - 1px) var(--line)) 0 -7px / 100% var(--line),
-    #f6eedc;
-  box-shadow: -12px 0 0 #3b2317, 0 30px 80px rgba(0, 0, 0, 0.55);
-  transform: rotate(-0.8deg);
-}
-.dk-book__head { font-size: 34px; line-height: var(--line); color: #a8336a; }
-.dk-book__notes { margin: var(--line) 0 0; padding: 0; list-style: none; }
-.dk-book__notes li { font-size: 16px; line-height: var(--line); }
-.dk-book__notes s { color: #85796d; text-decoration-color: #d0453a; text-decoration-thickness: 2px; }
-.dk-book__notes s::after { content: "→"; display: inline-block; margin: 0 10px; color: #d0453a; text-decoration: none; }
-.dk-book__doodle { position: absolute; right: 40px; bottom: 22px; font-size: 28px; color: #a8336a; transform: rotate(-6deg); }
 
 .dk [data-zoom] { cursor: zoom-in; }
 
@@ -231,12 +214,15 @@
 .dk-ver__shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .dk-ver__shots img { display: block; width: 100%; height: auto; border-radius: 6px; image-rendering: pixelated; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); }
 .dk-ver__shots figcaption { margin-top: 8px; font-size: 11px; color: #6f6358; }
+.dk-ver__more { margin-top: 22px; }
+.dk-ver__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.dk-ver__row img { display: block; width: 100%; height: auto; border-radius: 5px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22); }
+.dk-ver__row figcaption { margin-top: 6px; font-size: 11px; color: #6f6358; }
 .dk-ver__note { margin-top: 22px; padding-top: 18px; border-top: 1px dashed rgba(59, 42, 30, 0.3); }
 .dk-ver__name { font-size: 32px; line-height: 1.1; color: #a8336a; }
 .dk-ver__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 12px; }
 .dk-ver__k { margin-bottom: 6px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #a0301c; }
 .dk-ver__cols p:not(.dk-ver__k) { font-size: 15px; line-height: 1.65; }
-.dk-vers + .dk-book { margin-top: var(--sp-8); }
 
 /* ---------- 05 · under the desk ---------- */
 .dk-res { max-width: calc(1040px + 2 * var(--gutter)); }
@@ -298,8 +284,7 @@
   .dk-tags { grid-template-columns: minmax(0, 1fr); }
   .dk-ver { padding: 14px; }
   .dk-ver__shots, .dk-ver__cols { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .dk-book__page { --line: 32px; padding: 28px 22px 64px 58px; background-position: -30px 0, 0 -7px, 0 0; }
-  .dk-book__notes li { font-size: 15px; }
+  .dk-ver__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
