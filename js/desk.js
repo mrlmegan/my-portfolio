@@ -306,7 +306,7 @@ planned = blended * (1 + (margin * PRIOR_WEIGHT) / (n + PRIOR_WEIGHT))</code></p
         </figure>`)}
 
       ${section("s-out", "06", "lights out", "out now on itch.io.",
-        "it's free for windows on itch.io, with the code on github. pull up a chair.", `
+        "it's free for windows on itch.io. pull up a chair.", `
         <div class="wrap dk-out" data-reveal>
           <p class="cs__links">${links(w)}</p>
           <button class="dk-off mono" type="button" aria-pressed="false">
