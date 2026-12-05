@@ -13,7 +13,7 @@ const PAGES = {
   },
 };
 
-const caseUrl = (w) => `work.html?p=${w.slug}`;
+const caseUrl = (w) => `${w.slug}.html`;
 const tags = (list) => list.map((t) => `<li>${t}</li>`).join("");
 
 // dev and design use the same card: the picture in a window frame, the name and one line underneath

@@ -1,5 +1,5 @@
 // every project lives here. cards on home / dev / design and each case page
-// (work.html?p=<slug>) are all rendered from this list.
+// (<slug>.html, written by tools/pages.mjs) are all rendered from this list.
 //
 // card fields:
 //   slug, kind ("dev" | "design"), flagship (shown on the home page), title, line,
@@ -324,6 +324,8 @@ const keySpecs = (product) =>
     links: [{ label: "source on github", href: "https://github.com/mrlmegan/the-little-desk-app" }],
     // this one brings its own page (js/desk.js) instead of the section template
     custom: "desk",
+    // a screen recording in assets/img/little-desk/ shows up under the desk when this is set
+    // video: "demo.mp4",
     sections: [],
   },
   {
