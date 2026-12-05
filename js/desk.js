@@ -144,7 +144,7 @@ export async function render(w, mount, next) {
         <div class="wrap">
           <dl class="cs__meta" data-reveal="240">
             ${meta("role", w.role)}
-            ${meta("year", w.year)}
+            ${w.timeline ? meta("timeline", w.timeline) : meta("year", w.year)}
             ${meta("tools", w.tags.join(" · "))}
           </dl>
           <p class="cs__status" data-reveal="280"><span class="cs__status-tag mono">status</span>${w.status}</p>
