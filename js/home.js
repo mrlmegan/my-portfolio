@@ -1,6 +1,6 @@
 // home page: the three featured case studies, the about collage, the 1P sprite
 // and the tool logos around skills.ts
-import { FLAGSHIPS } from "./data.js";
+import { FLAGSHIPS, SPOTLIGHT } from "./data.js";
 import { walker } from "./sprite.js";
 import { icon } from "./icons.js";
 
@@ -18,6 +18,26 @@ function card(w, i) {
         <span class="fcard__cta mono" aria-hidden="true">view case study <span class="arrow">↗</span></span>
       </div>
     </article></li>`;
+}
+
+// the newest project gets the whole row above the cards: the picture, why it exists,
+// and a way to get it, not only to read about it
+function spotlight(w) {
+  const get = w.links.find((l) => l.fill) || w.links[0];
+  return `
+    <article class="spot" style="--accent:${w.theme.accent}" data-reveal>
+      <a class="spot__pic" href="${caseUrl(w)}" tabindex="-1" aria-hidden="true"><img src="${w.cover.src}" alt="" loading="lazy" width="1280" height="800"></a>
+      <div class="spot__body">
+        <p class="spot__kick mono"><span class="spot__dot" aria-hidden="true"></span>${w.spotlight.kicker}</p>
+        <h3 class="spot__title"><a href="${caseUrl(w)}">${w.title}</a></h3>
+        <p class="spot__line">${w.line}</p>
+        <p class="spot__meta mono">${w.tags.join(" · ")}</p>
+        <div class="spot__btns">
+          <a class="btn btn--fill" href="${get.href}" target="_blank" rel="noopener noreferrer">${w.spotlight.cta} <span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+          <a class="btn" href="${caseUrl(w)}">read the case study <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </article>`;
 }
 
 // the senior-page collage from the yearbook, cut into its polaroids.
@@ -57,6 +77,9 @@ const logos = (names) => names.map((n, k) => `<li style="--k:${k}" data-skill="$
 export function renderHome() {
   const works = document.getElementById("selected-list");
   if (works) works.innerHTML = FLAGSHIPS().map(card).join("");
+  const spot = document.getElementById("spotlight");
+  const w = SPOTLIGHT();
+  if (spot && w) spot.innerHTML = spotlight(w);
 
   // the photos stay in their folder until you open it
   const board = document.getElementById("collage");

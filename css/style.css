@@ -449,6 +449,34 @@ body::after {
 .fcard__cta .arrow { transition: transform 0.2s var(--ease); }
 .fcard:hover .fcard__cta .arrow { transform: translate(2px, -2px); }
 
+/* the newest release, a full row above the cards */
+.spot {
+  --accent: var(--pink);
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--sp-7); align-items: center;
+  margin-bottom: var(--sp-8); padding: var(--sp-5);
+  border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 22px;
+  background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 9%, transparent), transparent 60%), #0b0b0d;
+}
+.spot__pic { display: block; overflow: hidden; border-radius: 14px; aspect-ratio: 16 / 10; background: #0f0f11; }
+.spot__pic img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
+.spot:hover .spot__pic img { transform: scale(1.03); }
+.spot__body { padding-right: var(--sp-4); }
+.spot__kick { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; color: var(--accent); margin-bottom: var(--sp-4); }
+.spot__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
+.spot__title { font-weight: 800; font-size: var(--fs-xl); letter-spacing: -0.035em; line-height: 1.05; color: var(--txt-hi); }
+.spot__title a { text-decoration: none; transition: color 0.2s; }
+.spot__title a:hover { color: var(--accent); }
+.spot__line { margin-top: var(--sp-3); font-size: 16px; line-height: 1.6; color: var(--txt-soft); }
+.spot__meta { margin-top: var(--sp-3); font-size: 11px; color: var(--mut); }
+.spot__btns { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-5); }
+.spot .btn--fill { background: var(--accent); }
+.spot .btn--fill:hover { background: color-mix(in srgb, var(--accent) 80%, white); }
+.spot .btn:not(.btn--fill):hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+@media (max-width: 900px) {
+  .spot { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); padding: var(--sp-4); }
+  .spot__body { padding: 0 var(--sp-1) var(--sp-2); }
+}
+
 @media (max-width: 1100px) {
   .fcards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-7) var(--sp-5); }
   .fcards > li:last-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - var(--sp-5) / 2); }

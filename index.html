@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>megan ulambayar · i design interfaces, then i build them</title>
-  <meta name="description" content="Megan Ulambayar, computer science student at UMass Amherst working across software engineering and interface design. Case studies: the Menkai website redesign, A+ marketing campaigns and UMass Design event graphics.">
+  <meta name="description" content="Megan Ulambayar, computer science student at UMass Amherst working across software engineering and interface design. Case studies: the little desk (a study planner disguised as a cozy pixel room, out now for Windows), the Menkai website redesign, A+ marketing campaigns and UMass Design event graphics.">
   <meta name="theme-color" content="#000000">
   <link rel="canonical" href="https://mrlmegan.github.io/my-portfolio/">
   <meta property="og:type" content="website">
@@ -32,7 +32,24 @@
 </head>
 <body data-page="home">
   <a class="skip" href="#main">skip to content</a>
-  <div id="site-nav"></div>
+  <div id="site-nav"><!--pre-->
+<nav class="nav" aria-label="main">
+      <div class="nav__in">
+        <a class="nav__logo" href="index.html" aria-label="home">
+          <span class="nav__long">megan.ulambayar</span><span class="nav__short" aria-hidden="true">m.u</span>
+        </a>
+        <ul class="nav__links"><li><a class="nav__a" href="dev.html">
+      dev
+    </a></li><li><a class="nav__a" href="design.html">
+      design
+    </a></li><li><a class="nav__a" href="https://www.linkedin.com/in/megan-ulambayar/" target="_blank" rel="noopener noreferrer">
+      linkedin<span class="nav__arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>
+    </a></li><li><a class="nav__a" href="assets/UlambayarMegan_Resume.pdf" target="_blank" rel="noopener noreferrer">
+      resume<span class="nav__arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>
+    </a></li></ul>
+      </div>
+    </nav>
+<!--/pre--></div>
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
@@ -64,7 +81,48 @@
           <a href="design.html">all design →</a>
         </p>
       </div>
-      <ol class="fcards" id="selected-list"></ol>
+      <div id="spotlight"><!--pre-->
+    <article class="spot" style="--accent:#ffb35c" data-reveal="">
+      <a class="spot__pic" href="little-desk.html" tabindex="-1" aria-hidden="true"><img src="assets/img/little-desk/desk-night.png" alt="" loading="lazy" width="1280" height="800"></a>
+      <div class="spot__body">
+        <p class="spot__kick mono"><span class="spot__dot" aria-hidden="true"></span>new release · out now on itch.io</p>
+        <h3 class="spot__title"><a href="little-desk.html">the little desk</a></h3>
+        <p class="spot__line">a study planner disguised as a cozy pixel room. it plans your week around when you're free, then learns how long things really take you.</p>
+        <p class="spot__meta mono">electron · react · three.js · typescript</p>
+        <div class="spot__btns">
+          <a class="btn btn--fill" href="https://mrlmegan.itch.io/the-little-desk" target="_blank" rel="noopener noreferrer">download for windows <span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+          <a class="btn" href="little-desk.html">read the case study <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </article><!--/pre--></div>
+      <ol class="fcards" id="selected-list"><!--pre-->
+    <li data-reveal="0" style="--d: 0ms;"><article class="fcard" style="--accent:#e5342b">
+      <span class="fcard__thumb"><img src="assets/img/thumbs/menkai.jpg" alt="" loading="lazy"></span>
+      <div class="fcard__body">
+        <p class="fcard__meta mono">dev · 2024 · 2026</p>
+        <h3 class="fcard__title"><a href="menkai.html">menkai website redesign</a></h3>
+        <p class="fcard__line">a truck dealer's first website, rebuilt two years later in react.</p>
+        <span class="fcard__cta mono" aria-hidden="true">view case study <span class="arrow">↗</span></span>
+      </div>
+    </article></li>
+    <li data-reveal="90" style="--d: 90ms;"><article class="fcard" style="--accent:#f2c94c">
+      <span class="fcard__thumb"><img src="assets/img/thumbs/aplus.jpg" alt="" loading="lazy"></span>
+      <div class="fcard__body">
+        <p class="fcard__meta mono">design · 2026</p>
+        <h3 class="fcard__title"><a href="aplus.html">a+ gutter &amp; window cleaning</a></h3>
+        <p class="fcard__line">seasonal campaigns, reels and newsletters for a local service business.</p>
+        <span class="fcard__cta mono" aria-hidden="true">view case study <span class="arrow">↗</span></span>
+      </div>
+    </article></li>
+    <li data-reveal="180" style="--d: 180ms;"><article class="fcard" style="--accent:#9b7fd4">
+      <span class="fcard__thumb"><img src="assets/img/thumbs/umass-design.jpg" alt="" loading="lazy"></span>
+      <div class="fcard__body">
+        <p class="fcard__meta mono">design · 2026</p>
+        <h3 class="fcard__title"><a href="umass-design.html">umass design</a></h3>
+        <p class="fcard__line">event graphics for a student design club: a new theme every time, one identity throughout.</p>
+        <span class="fcard__cta mono" aria-hidden="true">view case study <span class="arrow">↗</span></span>
+      </div>
+    </article></li><!--/pre--></ol>
     </section>
 
     <section class="about" id="about" aria-labelledby="about-title">
@@ -213,6 +271,29 @@
 
   </main>
 
-  <div id="site-footer" data-variant="home"></div>
+  <div id="site-footer" data-variant="home"><!--pre-->
+<footer class="foot wrap" id="contact">
+      <h2 class="foot__h" data-reveal="">let's build<br>something<span class="pink">.</span></h2>
+      
+      <div class="term mono" data-reveal="80" style="--d: 80ms;">
+        <p><span class="term__p">$</span> say-hi --to megan</p>
+        <p>→ <a href="mailto:meganulambayar@gmail.com">meganulambayar@gmail.com</a></p>
+        <p>→ open to [internships / freelance / collabs]<span class="caret" aria-hidden="true"></span></p>
+      </div>
+      <div class="foot__btns" data-reveal="140" style="--d: 140ms;">
+        <a class="btn btn--fill" href="mailto:meganulambayar@gmail.com" data-copy="meganulambayar@gmail.com">email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/megan-ulambayar/" target="_blank" rel="noopener noreferrer">linkedin <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://github.com/mrlmegan" target="_blank" rel="noopener noreferrer">github <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="btn" href="assets/UlambayarMegan_Resume.pdf" target="_blank" rel="noopener noreferrer">resume <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+      <div class="foot__end" data-reveal="">
+        <div>
+          <p class="foot__thanks script" lang="mn">баярлалаа!</p>
+          <p class="foot__saved">progress saved ✓</p>
+        </div>
+        <p class="foot__copy mono">© 2026 megan ulambayar · designed in figma, built by me</p>
+      </div>
+    </footer>
+<!--/pre--></div>
 </body>
 </html>
