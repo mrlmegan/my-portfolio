@@ -23,6 +23,13 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Marck+Script&family=Poppins:wght@400;500;600;800&family=Silkscreen&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script>
+    // old links: work.html?p=little-desk now lives at little-desk.html
+    (function () {
+      var p = new URLSearchParams(location.search).get("p");
+      if (p && /^[a-z0-9-]+$/.test(p)) location.replace(p + ".html" + location.hash);
+    })();
+  </script>
+  <script>
     document.documentElement.classList.remove("no-js");
     // if the scripts never start, don't leave anything hidden
     setTimeout(function () { if (!document.documentElement.classList.contains("reveal-ready")) document.documentElement.classList.add("reveal-off"); }, 2500);

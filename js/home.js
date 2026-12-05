@@ -4,7 +4,7 @@ import { FLAGSHIPS } from "./data.js";
 import { walker } from "./sprite.js";
 import { icon } from "./icons.js";
 
-const caseUrl = (w) => `work.html?p=${w.slug}`;
+const caseUrl = (w) => `${w.slug}.html`;
 
 // a card is just the picture, the name and one line
 function card(w, i) {

@@ -42,8 +42,7 @@ const SPOTS = [
   { id: "computer", label: "computer", say: "see what's next", go: "s-computer", box: [42.5, 37, 29.5, 46] },
   { id: "calendar", label: "calendar", say: "plan the week", go: "s-calendar", box: [77, 58.5, 22.5, 27] },
   { id: "clock", label: "clock", say: "focus timer", go: "s-clock", box: [30.8, 64.5, 11.5, 12.5] },
-  { id: "notebook", label: "notebook", say: "read my notes", go: "s-notebook", box: [12.5, 80.5, 26, 18.5] },
-  { id: "radio", label: "radio", say: "turn on the rain", act: "rain", box: [19, 48, 18, 16] },
+  { id: "notebook", label: "notebook", say: "see the old versions", go: "s-notebook", box: [12.5, 80.5, 26, 18.5] },
   { id: "lamp", label: "lamp", say: "lights off", act: "lamp", box: [69, 21, 26, 16] },
   { id: "window", label: "window", say: "make it day", act: "sky", box: [27, 1, 41, 29] },
 ];
@@ -88,11 +87,37 @@ function planned(actualsNewestFirst) {
   return { min, why: `based on your last ${n === 1 ? "one" : n}, about ${hist} min each` };
 }
 
+// the three versions in the app's git history, oldest first
+const VERSIONS = [
+  {
+    tab: "v1", name: "a picture of a desk", desk: "v1-desk.png", cal: "v1-calendar.png",
+    deskAlt: "Version one: a flat painted desk at night with a computer, a lamp, a wall calendar and a sleeping cat",
+    calAlt: "Version one's calendar: a full-screen planner with tabs, a day, week and month switch and a back-to-desk link",
+    was: "a painted desk you click on. each object opened a full planner app: tabs for calendar, tasks and timer, a day / week / month switch, a legend, a back button.",
+    why: "the moment you clicked, the desk was gone. it was a normal planner with a cozy loading screen, and it asked as much of you as any other planner.",
+  },
+  {
+    tab: "in between", name: "a room with windows", desk: "v2-desk.png", cal: "v2-calendar.png",
+    deskAlt: "The in-between version: a 3D lamp-lit desk seen from the side, with a banker's lamp, a flip calendar and a cat",
+    calAlt: "The in-between version's calendar: a floating paper window over a blurred room, with a week grid, a today list and a sticky note",
+    was: "the room became 3D and lamp-lit, seen from the side. objects opened calm floating windows you could move and fold, over a blurred room.",
+    why: "closer, but the windows still covered the desk, and the calendar still felt like a computer window. too much squeezed in: a week, a today list, a sticky note.",
+  },
+  {
+    tab: "v2 · shipped", name: "a desk you sit at", desk: "desk-night.png", cal: "planner.png",
+    deskAlt: "The shipped version: sitting at the desk in first person at night",
+    calAlt: "The shipped version's calendar: the week drawn straight onto the calendar's paper",
+    was: "first person. you sit at the desk and look around with the mouse. lean in to an object and its controls sit on the object itself; the week is drawn on the calendar's own paper.",
+    why: "nothing to open and nothing to close, and esc always steps back. the room is the interface, which was the idea from the start.",
+  },
+];
+
+// smaller changes between versions, from trying each build as i made it
 const NOTES = [
-  ["every object opens a window", "you lean in, and the controls sit on the object itself. the planner is drawn on the calendar's own paper."],
   ["“calendar: plan the week”", "“plan the week”. a hover says what something does, not what it is."],
-  ["a check-in after every session", "nothing. the timer already knows how long it took, so it doesn't ask."],
-  ["sitting close enough to touch it", "sat back, so the whole desk fits in one look and nothing needs a walk over."],
+  ["questions after a session", "nothing to answer. the timer already knows how long it took."],
+  ["sitting close enough to touch it", "sat back, so the whole desk fits in one look."],
+  ["gliding forward to look down", "you just tilt your head. no moving, no jump."],
   ["a button for every way out", "esc. tap it to step back, hold it to leave the desk."],
   ["a logo on a loading screen", "the lamp's chain gets a tug, and the room lights up."],
 ];
@@ -137,14 +162,19 @@ export async function render(w, mount, next) {
           <div class="dk-room__frame">
             <img class="dk-room__img" src="${pic("desk-night.png")}" alt="The little desk at night: an old computer, a desk lamp, a radio, a clock, a notebook and a flip calendar in front of a window onto city lights" width="1280" height="800">
             <img class="dk-room__img dk-room__day" src="${pic("desk-day.png")}" alt="" aria-hidden="true" width="1280" height="800" loading="lazy">
-            <span class="dk-rain" aria-hidden="true"></span>
             ${SPOTS.map((s) => `
               <button class="dk-spot" type="button" data-spot="${s.id}" ${s.go ? `data-go="${s.go}"` : `data-act="${s.act}"`}
                 style="left:${s.box[0]}%;top:${s.box[1]}%;width:${s.box[2]}%;height:${s.box[3]}%"
                 aria-label="${s.label}: ${s.say}"><span class="dk-say mono" aria-hidden="true">${s.say}</span></button>`).join("")}
           </div>
           <figcaption class="dk-cap mono"><span class="dk-cap__dot"></span><span data-readout>10:00p · the window follows your real clock</span></figcaption>
-        </figure>`)}
+        </figure>
+        ${w.video ? `
+        <figure class="dk-film wrap" data-reveal>
+          <p class="dk-film__k mono">or watch a minute of it</p>
+          <video src="${pic(w.video)}" poster="${pic("desk-night.png")}" controls muted playsinline preload="metadata" width="1280" height="800"
+            aria-label="A screen recording of the little desk: looking around the room and opening each object"></video>
+        </figure>` : ""}`)}
 
       ${section("s-computer", "01", "the computer", "planners ask too much.", null, `
         <div class="dk-crt wrap" data-reveal>
@@ -156,7 +186,7 @@ export async function render(w, mount, next) {
           </div>
         </div>
         <figure class="dk-shot wrap" data-reveal>
-          <img src="${pic("whats-next.png")}" alt="The computer's screen up close: reading, chapter 7 is next, with a start button and four more things coming up" width="1280" height="800" loading="lazy" data-zoom>
+          <img src="${pic("whats-next.png")}" alt="The computer's screen up close: reading, chapter 7 is next, with a start button and four more things coming up" width="1280" height="800" loading="lazy" data-zoom="${pic("whats-next.png")}" data-alt="The computer's screen up close: reading, chapter 7 is next, with a start button and four more things coming up">
           <figcaption class="mono">lean in to the computer: one thing to do next, and what's after it.</figcaption>
         </figure>`)}
 
@@ -186,7 +216,7 @@ export async function render(w, mount, next) {
           </div>
         </div>
         <figure class="dk-shot wrap" data-reveal>
-          <img src="${pic("planner.png")}" alt="The week planner drawn on the calendar's paper, with coloured study sessions spread through the week" width="1280" height="800" loading="lazy" data-zoom>
+          <img src="${pic("planner.png")}" alt="The week planner drawn on the calendar's paper, with coloured study sessions spread through the week" width="1280" height="800" loading="lazy" data-zoom="${pic("planner.png")}" data-alt="The week planner drawn on the calendar's paper, with coloured study sessions spread through the week">
           <figcaption class="mono">the real thing: drag a session to move it, or click an empty time to add something, to the minute, with repeats.</figcaption>
         </figure>`)}
 
@@ -194,7 +224,7 @@ export async function render(w, mount, next) {
         "the clock is the focus timer. every session it times is a little data, and the plan quietly bends to it.", `
         <div class="dk-learn wrap">
           <figure class="dk-shot dk-shot--tight" data-reveal>
-            <img src="${pic("timer.png")}" alt="The desk clock up close, set to a 30 minute focus timer, with a paper tag to pick the task and length" width="1280" height="800" loading="lazy" data-zoom>
+            <img src="${pic("timer.png")}" alt="The desk clock up close, set to a 30 minute focus timer, with a paper tag to pick the task and length" width="1280" height="800" loading="lazy" data-zoom="${pic("timer.png")}" data-alt="The desk clock up close, set to a 30 minute focus timer, with a paper tag to pick the task and length">
           </figure>
           <div class="dk-est" data-reveal="120">
             <p class="dk-est__task mono">math pset · every week · you guessed <b>${GUESS} min</b></p>
@@ -216,11 +246,30 @@ export async function render(w, mount, next) {
           <li><b>none of it is shown back</b>no stats page, no streaks, nothing to rate. it just plans a little better.</li>
         </ul>`)}
 
-      ${section("s-notebook", "04", "the notebook", "the first versions asked too much too.",
-        "i used it every day while i built it. these are the notes i kept, crossed out where the idea didn't survive.", `
+      ${section("s-notebook", "04", "the notebook", "it took three tries to sit down.",
+        "the first version was a regular planner hiding behind a nice picture. each rebuild moved the planning closer to the desk itself, until there was nothing left to open.", `
+        <div class="dk-vers wrap" data-reveal>
+          <div class="dk-vers__tabs" role="tablist" aria-label="versions">
+            ${VERSIONS.map((v, i) => `<button type="button" role="tab" id="dk-tab-${i}" aria-controls="dk-ver-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${v.tab}</button>`).join("")}
+          </div>
+          ${VERSIONS.map((v, i) => `
+            <div class="dk-ver" role="tabpanel" id="dk-ver-${i}" aria-labelledby="dk-tab-${i}" ${i ? "hidden" : ""}>
+              <div class="dk-ver__shots">
+                <figure><img src="${pic(v.desk)}" alt="${v.deskAlt}" width="1280" height="800" loading="lazy" data-zoom="${pic(v.desk)}" data-alt="${v.deskAlt}"><figcaption class="mono">the desk</figcaption></figure>
+                <figure><img src="${pic(v.cal)}" alt="${v.calAlt}" width="1280" height="800" loading="lazy" data-zoom="${pic(v.cal)}" data-alt="${v.calAlt}"><figcaption class="mono">the calendar, opened</figcaption></figure>
+              </div>
+              <div class="dk-ver__note">
+                <p class="dk-ver__name script">${v.name}</p>
+                <div class="dk-ver__cols">
+                  <div><p class="dk-ver__k mono">what it was</p><p>${v.was}</p></div>
+                  <div><p class="dk-ver__k mono">${i === VERSIONS.length - 1 ? "why it stuck" : "why it changed"}</p><p>${v.why}</p></div>
+                </div>
+              </div>
+            </div>`).join("")}
+        </div>
         <div class="dk-book wrap" data-reveal>
           <div class="dk-book__page">
-            <p class="dk-book__head script">notes to self</p>
+            <p class="dk-book__head script">smaller changes along the way</p>
             <ol class="dk-book__notes">
               ${NOTES.map(([was, now], i) => `
                 <li data-reveal="${i * 70}"><s>${was}</s><span>${now}</span></li>`).join("")}
@@ -263,25 +312,7 @@ const blended = (n * hist + PRIOR_WEIGHT * item.guessMin) / (n + PRIOR_WEIGHT)
 planned = blended * (1 + (margin * PRIOR_WEIGHT) / (n + PRIOR_WEIGHT))</code></pre>
         </figure>`)}
 
-      ${section("s-radio", "06", "the radio", "sound is half of cozy.",
-        "the rain is made live from filtered noise, so there's nothing to license. the lofi is licensed for the app, so it stays in the app.", `
-        <div class="dk-radio wrap" data-reveal>
-          <div class="dk-box">
-            <span class="dk-box__handle" aria-hidden="true"></span>
-            <span class="dk-box__spk" aria-hidden="true"></span>
-            <div class="dk-box__mid">
-              <p class="dk-box__lcd mono" data-lcd aria-live="polite">off</p>
-              <div class="dk-box__keys">
-                <button type="button" class="dk-key" data-rain aria-pressed="false">rain</button>
-                <button type="button" class="dk-key" data-lofi>lofi</button>
-              </div>
-            </div>
-            <span class="dk-box__spk" aria-hidden="true"></span>
-          </div>
-          <p class="dk-radio__note script">turn on the rain, then scroll back up ↑</p>
-        </div>`)}
-
-      ${section("s-out", "07", "lights out", "coming soon to itch.io.",
+      ${section("s-out", "06", "lights out", "coming soon to itch.io.",
         "the windows build is done. it's going up on itch.io, and this page gets a download button when it does. until then, the code is on github.", `
         <div class="wrap dk-out" data-reveal>
           <p class="cs__links">${links(w)}</p>
@@ -291,7 +322,7 @@ planned = blended * (1 + (margin * PRIOR_WEIGHT) / (n + PRIOR_WEIGHT))</code></p
           <p class="dk-night script" aria-live="polite"></p>
         </div>`)}
 
-      <a class="cs__next wrap" href="work.html?p=${next.slug}" data-reveal>
+      <a class="cs__next wrap" href="${next.slug}.html" data-reveal>
         <span><small class="mono">next: ${next.slug}.case</small><strong>${next.title}</strong></span>
         <span class="cs__arrow" aria-hidden="true">&gt;</span>
       </a>
@@ -302,8 +333,8 @@ planned = blended * (1 + (margin * PRIOR_WEIGHT) / (n + PRIOR_WEIGHT))</code></p
   desk(root);
   week(root);
   clock(root);
+  versions(root);
   sizes(root);
-  radio(root);
 }
 
 function section(id, n, label, title, lead, inner) {
@@ -396,8 +427,6 @@ function desk(root) {
       readout.textContent = day ? "2:00p · or pick a sky yourself" : "10:00p · the window follows your real clock";
     } else if (act === "lamp") {
       root.lamp.pull();
-    } else if (act === "rain") {
-      root.rain?.toggle();
     }
   });
 }
@@ -468,6 +497,29 @@ function tick(el, from, to) {
   requestAnimationFrame(step);
 }
 
+// ---- the notebook: flip between the three versions (arrow keys move between tabs)
+function versions(root) {
+  const tabs = $$('[role="tab"]', root);
+  const pick = (t) => {
+    tabs.forEach((o) => {
+      const on = o === t;
+      o.setAttribute("aria-selected", String(on));
+      o.tabIndex = on ? 0 : -1;
+      document.getElementById(o.getAttribute("aria-controls")).hidden = !on;
+    });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => pick(t));
+    t.addEventListener("keydown", (e) => {
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (!d) return;
+      const n = tabs[(i + d + tabs.length) % tabs.length];
+      pick(n);
+      n.focus();
+    });
+  });
+}
+
 // ---- under the desk: see the room at the size it is really drawn
 function sizes(root) {
   const stage = $(".dk-res__stage", root);
@@ -477,70 +529,4 @@ function sizes(root) {
       $$("[data-size-btn]", root).forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
     })
   );
-}
-
-// ---- the radio: rain made from noise, the same recipe as the app
-function radio(root) {
-  const btn = $("[data-rain]", root);
-  const lofi = $("[data-lofi]", root);
-  const lcd = $("[data-lcd]", root);
-  const spot = $('[data-spot="radio"]', root);
-  let ctx, master, drops = 0, on = false;
-
-  const noise = (c, seconds) => {
-    const buf = c.createBuffer(1, c.sampleRate * seconds, c.sampleRate);
-    const d = buf.getChannelData(0);
-    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-    return buf;
-  };
-  const setup = () => {
-    ctx = new (window.AudioContext || window.webkitAudioContext)();
-    master = ctx.createGain();
-    master.gain.value = 0;
-    master.connect(ctx.destination);
-    const src = ctx.createBufferSource();
-    src.buffer = noise(ctx, 4);
-    src.loop = true;
-    const hp = ctx.createBiquadFilter();
-    hp.type = "highpass";
-    hp.frequency.value = 400;
-    const lp = ctx.createBiquadFilter();
-    lp.type = "lowpass";
-    lp.frequency.value = 2600;
-    src.connect(hp).connect(lp).connect(master);
-    src.start();
-  };
-  const droplet = () => {
-    const src = ctx.createBufferSource();
-    src.buffer = noise(ctx, 0.05);
-    const bp = ctx.createBiquadFilter();
-    bp.type = "bandpass";
-    bp.frequency.value = 1800 + Math.random() * 2400;
-    bp.Q.value = 8;
-    const g = ctx.createGain();
-    const t = ctx.currentTime;
-    g.gain.setValueAtTime(0.25 + Math.random() * 0.25, t);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
-    src.connect(bp).connect(g).connect(master);
-    src.start();
-  };
-  const toggle = () => {
-    on = !on;
-    if (!ctx) setup();
-    if (ctx.state === "suspended") ctx.resume();
-    master.gain.setTargetAtTime(on ? 0.13 : 0, ctx.currentTime, 0.6);
-    clearInterval(drops);
-    if (on) drops = setInterval(() => Math.random() < 0.5 && droplet(), 260);
-    root.classList.toggle("is-raining", on);
-    btn.setAttribute("aria-pressed", String(on));
-    lcd.textContent = on ? "rain · live" : "off";
-    spot.setAttribute("aria-label", `radio: ${on ? "stop the rain" : "turn on the rain"}`);
-    $(".dk-say", spot).textContent = on ? "stop the rain" : "turn on the rain";
-  };
-  btn.addEventListener("click", toggle);
-  lofi.addEventListener("click", () => {
-    lcd.textContent = "lofi lives in the app";
-    setTimeout(() => (lcd.textContent = on ? "rain · live" : "off"), 2200);
-  });
-  root.rain = { toggle };
 }

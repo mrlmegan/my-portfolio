@@ -7,7 +7,7 @@
 | `index.html` | hero, three featured case studies, about (collage, skills, experience), contact |
 | `dev.html` | websites and code |
 | `design.html` | campaigns, event graphics and the yearbook, one row each |
-| `work.html?p=<slug>` | a case study for each project |
+| `<slug>.html` | a case study for each project, written from `work.html` by `node tools/pages.mjs` |
 | `404.html` | not-found page |
 
 ## How it's put together

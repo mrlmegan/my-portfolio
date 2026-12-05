@@ -1,4 +1,4 @@
-// work.html?p=<slug> — one template. each project gets its own accent, a title
+// <slug>.html (made from work.html by tools/pages.mjs) — one template. each project gets its own accent, a title
 // treatment, and the blocks its sections ask for (see the schema in data.js)
 import { WORKS, bySlug } from "./data.js";
 import { icon } from "./icons.js";
@@ -9,7 +9,7 @@ const pad = (n) => String(n).padStart(2, "0");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export async function renderCase() {
-  const slug = new URLSearchParams(location.search).get("p");
+  const slug = document.body.dataset.slug || new URLSearchParams(location.search).get("p");
   const w = bySlug(slug);
   const mount = document.getElementById("case");
 
@@ -56,7 +56,7 @@ export async function renderCase() {
 
       ${w.sections.map((s) => section(w, s)).join("")}
 
-      <a class="cs__next wrap" href="work.html?p=${next.slug}" data-reveal>
+      <a class="cs__next wrap" href="${next.slug}.html" data-reveal>
         <span><small class="mono">next: ${next.slug}.case</small><strong>${next.title}</strong></span>
         <span class="cs__arrow" aria-hidden="true">&gt;</span>
       </a>
@@ -856,7 +856,7 @@ const WIDGETS = {
           <pre class="w-blue__tree mono">my-portfolio/
 ├─ index.html
 ├─ dev.html · design.html
-├─ work.html   <span class="pink">← you are here</span>
+├─ portfolio.html   <span class="pink">← you are here</span>
 ├─ css/style.css
 ├─ js/
 │  ├─ main.js     entry
