@@ -305,8 +305,8 @@ const blended = (n * hist + PRIOR_WEIGHT * item.guessMin) / (n + PRIOR_WEIGHT)
 planned = blended * (1 + (margin * PRIOR_WEIGHT) / (n + PRIOR_WEIGHT))</code></pre>
         </figure>`)}
 
-      ${section("s-out", "06", "lights out", "coming soon to itch.io.",
-        "the windows build is done. it's going up on itch.io, and this page gets a download button when it does. until then, the code is on github.", `
+      ${section("s-out", "06", "lights out", "out now on itch.io.",
+        "it's free for windows on itch.io, with the code on github. pull up a chair.", `
         <div class="wrap dk-out" data-reveal>
           <p class="cs__links">${links(w)}</p>
           <button class="dk-off mono" type="button" aria-pressed="false">
@@ -345,8 +345,7 @@ function section(id, n, label, title, lead, inner) {
 const list = (items) => `<ul class="cs__list">${items.map((p) => `<li>${p}</li>`).join("")}</ul>`;
 
 function links(w) {
-  return `${w.links.map((l) => `<a class="btn" href="${l.href}" ${ext}>${l.label} ${newTab}</a>`).join("")}
-    <span class="btn dk-soon" aria-disabled="true">download for windows · soon</span>`;
+  return w.links.map((l) => `<a class="btn${l.fill ? " btn--fill" : ""}" href="${l.href}" ${ext}>${l.label} ${newTab}</a>`).join("");
 }
 
 function loadStyles(href) {

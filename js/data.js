@@ -319,9 +319,12 @@ const keySpecs = (product) =>
     year: "2026",
     tags: ["electron", "react", "three.js", "typescript"],
     cover: { src: img("little-desk/desk-night.png"), alt: "The little desk at night: an old computer, a lamp, a radio and a calendar in front of a window onto city lights" },
-    status: "the windows app is finished and going up on itch.io soon. the download button will live here.",
+    status: "out now on itch.io. free, for windows.",
     theme: { accent: "#ffb35c", variant: "desk" },
-    links: [{ label: "source on github", href: "https://github.com/mrlmegan/the-little-desk-app" }],
+    links: [
+      { label: "download for windows", href: "https://mrlmegan.itch.io/the-little-desk", fill: true },
+      { label: "source on github", href: "https://github.com/mrlmegan/the-little-desk-app" },
+    ],
     // this one brings its own page (js/desk.js) instead of the section template
     custom: "desk",
     // a screen recording in assets/img/little-desk/, shown under the desk

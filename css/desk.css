@@ -64,8 +64,6 @@
 .dk.was-pulled .dk-hint { opacity: 0; }
 
 .dk .cs__meta { margin-top: 40px; }
-.dk-soon { border-style: dashed; color: var(--mut); border-color: rgba(255, 255, 255, 0.3); cursor: default; }
-.dk-soon:hover { background: none; transform: none; }
 
 /* ---------- sections ---------- */
 .dk-sec { padding-block: clamp(96px, 12vw, 160px); scroll-margin-top: var(--nav-h); }
