@@ -319,6 +319,8 @@ const keySpecs = (product) =>
     role: "design and development",
     year: "2026",
     tags: ["electron", "react", "three.js", "typescript"],
+    // the repo's history only starts when it moved to github, so the page says how long it really took
+    timeline: "built through november 2026, three versions in. on github since december.",
     thumb: img("thumbs/little-desk.jpg"),
     cover: { src: img("little-desk/desk-night.png"), alt: "The little desk at night: an old computer, a lamp, a radio and a calendar in front of a window onto city lights" },
     status: "out now on itch.io. free, for windows.",
