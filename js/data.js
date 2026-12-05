@@ -319,16 +319,13 @@ const keySpecs = (product) =>
     role: "design and development",
     year: "2026",
     tags: ["electron", "react", "three.js", "typescript"],
-    // the repo's history only starts when it moved to github, so the page says how long it really took
-    timeline: "built through november 2026, three versions in. on github since december.",
+    // the page says how long it really took
+    timeline: "built through november 2026, three versions in. out in december.",
     thumb: img("thumbs/little-desk.jpg"),
     cover: { src: img("little-desk/desk-night.png"), alt: "The little desk at night: an old computer, a lamp, a radio and a calendar in front of a window onto city lights" },
     status: "out now on itch.io. free, for windows.",
     theme: { accent: "#ffb35c", variant: "desk" },
-    links: [
-      { label: "download for windows", href: "https://mrlmegan.itch.io/the-little-desk", fill: true },
-      { label: "source on github", href: "https://github.com/mrlmegan/the-little-desk-app" },
-    ],
+    links: [{ label: "download for windows", href: "https://mrlmegan.itch.io/the-little-desk", fill: true }],
     // this one brings its own page (js/desk.js) instead of the section template
     custom: "desk",
     // a screen recording in assets/img/little-desk/, shown under the desk

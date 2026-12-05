@@ -27,7 +27,6 @@ A study planner disguised as a cozy pixel room. it plans your week around when y
 - tools: electron, react, three.js, typescript
 - status: out now on itch.io. free, for windows.
 - download for windows: https://mrlmegan.itch.io/the-little-desk
-- source on github: https://github.com/mrlmegan/the-little-desk-app
 
 ### this portfolio
 
