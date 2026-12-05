@@ -22,7 +22,7 @@ if (!EDGE) throw new Error("prerender needs microsoft edge installed");
 
 // which parts of each page the scripts fill in
 const PAGES = [
-  { file: "index.html", mounts: ["spotlight", "selected-list"] },
+  { file: "index.html", mounts: ["selected-list"] },
   { file: "dev.html", mounts: ["works"] },
   { file: "design.html", mounts: ["works"] },
   ...WORKS.map((w) => ({ file: `${w.slug}.html`, mounts: ["case"] })),

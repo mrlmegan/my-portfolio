@@ -312,16 +312,16 @@ const keySpecs = (product) =>
   {
     slug: "little-desk",
     kind: "dev",
+    flagship: true,
     title: "the little desk",
     short: "little desk",
     line: "a study planner disguised as a cozy pixel room. it plans your week around when you're free, then learns how long things really take you.",
     role: "design and development",
     year: "2026",
     tags: ["electron", "react", "three.js", "typescript"],
+    thumb: img("thumbs/little-desk.jpg"),
     cover: { src: img("little-desk/desk-night.png"), alt: "The little desk at night: an old computer, a lamp, a radio and a calendar in front of a window onto city lights" },
     status: "out now on itch.io. free, for windows.",
-    // the home page leads with this one while it's new
-    spotlight: { kicker: "new release · out now on itch.io", cta: "download for windows" },
     theme: { accent: "#ffb35c", variant: "desk" },
     links: [
       { label: "download for windows", href: "https://mrlmegan.itch.io/the-little-desk", fill: true },
@@ -566,7 +566,6 @@ Object.keys(section)
   {
     slug: "umass-design",
     kind: "design",
-    flagship: true,
     title: "umass design",
     short: "umass design",
     line: "event graphics for a student design club: a new theme every time, one identity throughout.",
@@ -729,6 +728,5 @@ Object.keys(section)
 ];
 
 export const FLAGSHIPS = () => WORKS.filter((w) => w.flagship);
-export const SPOTLIGHT = () => WORKS.find((w) => w.spotlight);
 export const bySlug = (slug) => WORKS.find((w) => w.slug === slug);
 export const ofKind = (kind) => WORKS.filter((w) => w.kind === kind);
