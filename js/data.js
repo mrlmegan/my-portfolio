@@ -324,8 +324,8 @@ const keySpecs = (product) =>
     links: [{ label: "source on github", href: "https://github.com/mrlmegan/the-little-desk-app" }],
     // this one brings its own page (js/desk.js) instead of the section template
     custom: "desk",
-    // a screen recording in assets/img/little-desk/ shows up under the desk when this is set
-    // video: "demo.mp4",
+    // a screen recording in assets/img/little-desk/, shown under the desk
+    video: "demo.mp4",
     sections: [],
   },
   {
