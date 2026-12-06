@@ -333,6 +333,7 @@ th {
     role: "design and development",
     year: "2026",
     tags: ["html", "css", "javascript", "canvas"],
+    thumb: img("thumbs/portfolio.jpg"),
     cover: { src: img("portfolio/home.jpg"), alt: "This portfolio's home page" },
     theme: { accent: "#ea9cc4", variant: "blueprint" },
     sections: [

@@ -9,20 +9,18 @@ const PAGES = {
 
 const caseUrl = (w) => `${w.slug}.html`;
 
-// dev and design use the same card: the picture, the name and one line underneath
-function card(w, i) {
+// every project card on the site (home, dev, design): one picture with the name set on it
+export function tile(w, h = "h2") {
   return `
-    <li class="dcard" data-reveal="${(i % 2) * 90}">
-      <a class="dcard__screen" href="${caseUrl(w)}" aria-label="${w.title}">
-        <img src="${w.kind === "design" ? w.thumb || w.cover.src : w.cover.src}" alt="${w.cover.alt}" loading="lazy">
-      </a>
-      <div class="dcard__meta">
-        <h2 class="dcard__t"><a href="${caseUrl(w)}">${w.title}</a></h2>
-        <span class="dcard__y mono">${w.year}</span>
-      </div>
-      <p class="dcard__x">${w.line}</p>
-    </li>`;
+      <a class="tile" href="${caseUrl(w)}" style="--accent:${w.theme.accent}">
+        <img class="tile__img" src="${w.thumb || w.cover.src}" alt="" loading="lazy" decoding="async">
+        <span class="tile__chip mono">${w.year}</span>
+        <${h} class="tile__t">${w.title}</${h}>
+      </a>`;
 }
+const card = (w, i) => `
+    <li data-reveal="${(i % 2) * 90}">${tile(w)}
+    </li>`;
 
 export function renderWorks(kind) {
   const P = PAGES[kind];

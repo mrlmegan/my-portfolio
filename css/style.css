@@ -184,7 +184,7 @@ body::after {
 /* ---------- home: hero ---------- */
 /* three rows: the title sits in the true middle of the screen, the intro under it */
 .hero {
-  min-height: 90svh; display: grid; grid-template-rows: 0.55fr auto 1fr; justify-items: center;
+  min-height: 100svh; display: grid; grid-template-rows: 0.55fr auto 1fr; justify-items: center;
   padding: var(--nav-h) var(--gutter) var(--sp-6); max-width: var(--wrap); margin: 0 auto; text-align: center;
 }
 .hero__stage { grid-row: 2; position: relative; width: fit-content; margin: 0 auto; padding: 0.5em 0; }
@@ -378,27 +378,39 @@ body::after {
 /* ---------- home: selected work (flagship cards) ---------- */
 .selected { scroll-margin-top: var(--nav-h); padding-bottom: var(--section); }
 .fcards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5); }
-.fcard {
+
+/* project tile (home, dev, design): the picture is the card, the name sits on it */
+.tile {
   --accent: var(--pink);
-  position: relative; display: flex; flex-direction: column; height: 100%;
-  transition: transform 0.45s var(--ease);
+  position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; isolation: isolate;
+  container-type: inline-size; border-radius: 22px; background: #0f0f11; text-decoration: none;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+  transition: transform 0.5s var(--ease);
 }
-.fcard:hover { transform: translateY(-6px); }
-.fcard__thumb { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 16px; background: #0f0f11; }
-.fcard__thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
-.fcard:hover .fcard__thumb img { transform: scale(1.04); }
-.fcard__body { padding: var(--sp-5) var(--sp-1) 0; }
-.fcard__title { font-weight: 800; font-size: var(--fs-lg); letter-spacing: -0.03em; line-height: 1.15; color: var(--txt-hi); transition: color 0.2s; }
-.fcard__title a { text-decoration: none; }
-/* the title link covers the whole card, so the card is one tab stop and one click target */
-.fcard__title a::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 16px; }
-.fcard__title a:focus-visible { outline: none; }
-.fcard:has(.fcard__title a:focus-visible) { outline: 2px solid var(--pink); outline-offset: 6px; border-radius: 16px; }
-.fcard:hover .fcard__title { color: var(--accent); }
-.fcard__line { margin-top: var(--sp-2); font-size: 15px; line-height: 1.55; color: var(--txt-soft); }
+.tile__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+/* a soft dark fade so the name always reads, and a hairline edge over the picture */
+.tile::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(to top, rgba(8, 8, 10, 0.9), rgba(8, 8, 10, 0.5) 24%, rgba(8, 8, 10, 0) 50%);
+}
+.tile::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); pointer-events: none; }
+.tile__t {
+  position: absolute; left: 6cqi; right: 6cqi; bottom: 5.5cqi;
+  font-weight: 800; font-size: clamp(22px, 7.4cqi, 46px); letter-spacing: -0.04em; line-height: 1.02;
+  color: #fff; text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45); transition: color 0.25s;
+}
+.tile__chip {
+  position: absolute; top: 5cqi; right: 5cqi; padding: 6px 11px; border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 6px;
+  font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #fff;
+  background: rgba(10, 10, 12, 0.35); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.tile:hover { transform: translateY(-6px); }
+.tile:hover .tile__img { transform: scale(1.04); }
+.tile:hover .tile__t { color: var(--accent); }
+.tile:focus-visible { outline: 2px solid var(--pink); outline-offset: 6px; }
 
 @media (max-width: 1100px) {
-  .fcards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-7) var(--sp-5); }
+  .fcards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5); }
   .fcards > li:last-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - var(--sp-5) / 2); }
 }
 @media (max-width: 720px) {
@@ -423,22 +435,8 @@ body::after {
 .wp__sub { font-size: 18px; color: rgba(255, 255, 255, 0.78); max-width: 560px; }
 
 /* dev: screens in a two-column grid */
-.dgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 32px; }
+.dgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
 .dgrid > li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 16px); }
-.dcard__screen {
-  display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line);
-  background: #0f0f11; transition: border-color 0.3s, transform 0.4s var(--ease);
-}
-.dcard__screen:hover { border-color: rgba(234, 156, 196, 0.7); transform: translateY(-4px); }
-.dcard__screen img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; transition: transform 0.7s var(--ease); }
-.dcard__screen:hover img { transform: scale(1.03); }
-.dcard__meta { display: flex; align-items: baseline; gap: 12px; margin-top: 18px; }
-.dcard__n { font-size: 12px; color: var(--pink); }
-.dcard__t { font-weight: 800; font-size: 28px; letter-spacing: -0.03em; color: var(--txt-hi); }
-.dcard__t a { text-decoration: none; transition: color 0.2s; }
-.dcard__t a:hover { color: var(--pink); }
-.dcard__y { margin-left: auto; font-size: 12px; color: var(--dim); }
-.dcard__x { color: var(--mut); margin: 8px 0 14px; max-width: 520px; }
 
 /* design: a looser, tilted wall */
 .pwall { columns: 3; column-gap: 32px; }
@@ -509,9 +507,8 @@ body::after {
   .wp { padding-top: calc(var(--nav-h) + 56px); }
   .wp__row { flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 48px; }
   .wp__sub { font-size: 16px; }
-  .dgrid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .dgrid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .dgrid > li:last-child:nth-child(odd) { width: 100%; }
-  .dcard__t { font-size: 24px; }
   .pwall { columns: 1; }
 }
 
