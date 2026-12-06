@@ -3,20 +3,12 @@
 import { FLAGSHIPS } from "./data.js";
 import { walker } from "./sprite.js";
 import { icon } from "./icons.js";
+import { tile } from "./works.js";
 
-const caseUrl = (w) => `${w.slug}.html`;
-
-// a card is just the picture, the name and one line
-function card(w, i) {
-  return `
-    <li data-reveal="${i * 90}"><article class="fcard" style="--accent:${w.theme.accent}">
-      <span class="fcard__thumb"><img src="${w.thumb || w.cover.src}" alt="" loading="lazy"></span>
-      <div class="fcard__body">
-        <h3 class="fcard__title"><a href="${caseUrl(w)}">${w.title}</a></h3>
-        <p class="fcard__line">${w.line}</p>
-      </div>
-    </article></li>`;
-}
+// the same picture tile as the dev and design pages
+const card = (w, i) => `
+    <li data-reveal="${i * 90}">${tile(w, "h3")}
+    </li>`;
 
 // the senior-page collage from the yearbook, cut into its polaroids.
 // [file, left %, top %, width %] — bottom of the pile first
