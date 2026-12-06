@@ -9,12 +9,11 @@ const PAGES = {
 
 const caseUrl = (w) => `${w.slug}.html`;
 
-// dev and design use the same card: the picture in a window frame, the name and one line underneath
+// dev and design use the same card: the picture, the name and one line underneath
 function card(w, i) {
   return `
     <li class="dcard" data-reveal="${(i % 2) * 90}">
       <a class="dcard__screen" href="${caseUrl(w)}" aria-label="${w.title}">
-        <span class="dcard__bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono">${w.slug}.case</span></span>
         <img src="${w.kind === "design" ? w.thumb || w.cover.src : w.cover.src}" alt="${w.cover.alt}" loading="lazy">
       </a>
       <div class="dcard__meta">

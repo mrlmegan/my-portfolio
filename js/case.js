@@ -42,13 +42,7 @@ export async function renderCase() {
       <header class="cs__head wrap" id="s-intro">
         <h1 class="cs__h" data-reveal>${withCursor(w.title)}</h1>
         <p class="cs__tag" data-reveal="140">${w.line}</p>
-        <dl class="cs__meta" data-reveal="200">
-          ${meta("role", w.role)}
-          ${meta("client", w.client)}
-          ${meta("year", w.year)}
-          ${meta("tools", w.tags.join(" · "))}
-        </dl>
-        ${w.status ? `<p class="cs__status" data-reveal="240"><span class="cs__status-tag mono">status</span>${w.status}</p>` : ""}
+        ${facts(w)}
         ${w.links ? `<p class="cs__links" data-reveal="260">${w.links.map((l) => `<a class="btn" href="${l.href}" target="_blank" rel="noopener noreferrer">${l.label} <span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>`).join("")}</p>` : ""}
       </header>
 
@@ -56,7 +50,7 @@ export async function renderCase() {
       ${w.sections.map((s) => section(w, s)).join("")}
 
       <a class="cs__next wrap" href="${next.slug}.html" data-reveal>
-        <span><small class="mono">next project</small><strong>${next.title}</strong></span>
+        <strong>${next.title}</strong>
         <span class="cs__arrow" aria-hidden="true">&gt;</span>
       </a>
     </article>`;
@@ -81,7 +75,16 @@ export function withCursor(title) {
   return `${title.slice(0, k + 1)}<span class="nowrap">${title.slice(k + 1)}<span class="cursor" aria-hidden="true"></span></span>`;
 }
 
-export const meta = (label, value) => (value ? `<div><dt class="mono">${label}</dt><dd>${value}</dd></div>` : "");
+export const meta = (label, value) => (value ? `<div><dt>${label}</dt><dd>${value}</dd></div>` : "");
+// the project's facts, laid out like the character file on the home page
+export const facts = (w) => `
+        <dl class="char cs__facts mono" data-reveal="200">
+          ${meta("role", w.role)}
+          ${meta("client", w.client)}
+          ${w.timeline ? meta("timeline", w.timeline) : meta("year", w.year)}
+          ${meta("tools", w.tags.join(" · "))}
+          ${meta("status", w.status)}
+        </dl>`;
 const list = (items) => `<ul class="cs__list">${items.map((p) => `<li>${p}</li>`).join("")}</ul>`;
 const zoom = (g, inner, cls = "") =>
   `<button type="button" class="${cls}" data-zoom="${g.src}" data-alt="${g.alt}" aria-label="enlarge: ${g.alt}">${inner}</button>`;
@@ -95,20 +98,19 @@ function section(w, s) {
       <div class="cs__body wrap" data-reveal>
         ${(s.body || []).map((p) => `<p>${p}</p>`).join("")}
         ${s.points ? list(s.points) : ""}
-        ${(s.lists || []).map((l) => `<h3 class="cs__lt mono">${l.title}</h3>${list(l.items)}`).join("")}
+        ${(s.lists || []).map((l) => `${l.title ? `<h3 class="cs__lt mono">${l.title}</h3>` : ""}${list(l.items)}`).join("")}
       </div>`,
     ratios: () => ratios(s.ratios),
     scrapbook: () => scrapbook(s.scrapbook),
     code: () => `
       <figure class="snip wrap" data-reveal>
-        <figcaption class="snip__bar mono"><i></i><i></i><i></i><span>${s.code.file}</span></figcaption>
+        <figcaption class="snip__bar mono"><span>${s.code.file}</span></figcaption>
         <pre class="mono"><code>${escape(s.code.text)}</code></pre>
       </figure>`,
     steps: () => `
       <ol class="steps wrap">
         ${s.steps.map((st, k) => `
           <li class="steps__i" data-reveal="${k * 90}">
-            <span class="steps__n pixel">${k + 1}</span>
             <h3 class="steps__t">${st.title}</h3>
             <p>${st.text}</p>
           </li>`).join("")}
@@ -178,7 +180,7 @@ function ratios(list) {
       ${list.map((f, k) => `
         <li class="ratios__i" data-reveal="${k * 70}" style="--w:${f.r[0]};--h:${f.r[1]}">
           <span class="ratios__box">${icon(f.icon, "logo ratios__logo")}<b class="mono">${f.r[0]}:${f.r[1]}</b></span>
-          <span class="ratios__name mono">${f.name}</span>
+          <span class="sr-only">${f.name}</span>
         </li>`).join("")}
     </ul>`;
 }
@@ -188,7 +190,7 @@ function weights({ title, rows }) {
   const max = Math.max(...rows.map((r) => r[1]));
   return `
     <figure class="wts wrap" data-reveal>
-      <figcaption class="wts__t mono">${title}</figcaption>
+      ${title ? `<figcaption class="wts__t mono">${title}</figcaption>` : ""}
       ${rows.map(([label, mb], k) => `
         <div class="wts__row">
           <span class="wts__label">${label}</span>
@@ -208,7 +210,6 @@ function compareCards(rows) {
     <ol class="cmp wrap">
       ${rows.map((r, k) => `
         <li class="cmp__card${r.detail ? " cmp__card--open" : ""}" data-reveal="${(k % 2) * 80}"${r.detail ? ` data-audit="${k}" tabindex="0" role="button" aria-label="${r.topic}: open a closer look"` : ""}>
-          <p class="cmp__topic mono">${r.topic}</p>
           <p class="cmp__row cmp__row--then"><span class="cmp__k mono">2024</span><span>${r.before}</span></p>
           <p class="cmp__row cmp__row--now"><span class="cmp__k mono">2026</span><span>${r.after}</span></p>
         </li>`).join("")}
@@ -221,13 +222,12 @@ function campaigns(list) {
     <div class="camp wrap" data-reveal>
       <div class="camp__head">
         <h3 class="camp__name">${c.name}</h3>
-        <p class="camp__note">${c.note}</p>
+        ${c.note ? `<p class="camp__note">${c.note}</p>` : ""}
       </div>
       <ol class="camp__slides">
-        ${c.slides.map((sl, k) => `
+        ${c.slides.map((sl) => `
           <li class="cs__media">
             ${zoom(sl, `<img src="${sl.src}" alt="${sl.alt}" loading="lazy">`)}
-            <p class="camp__cap mono"><span>${k + 1}</span>${sl.cap}</p>
           </li>`).join("")}
       </ol>
     </div>`).join("");
@@ -238,7 +238,6 @@ function figma(frames) {
     <div class="figma wrap">
       ${frames.map((f, k) => `
         <figure class="figma__frame cs__media" data-reveal="${k * 80}">
-          <span class="figma__bar mono" aria-hidden="true"><i></i>${f.cap}</span>
           ${zoom(f, `<img src="${f.src}" alt="${f.alt}" loading="lazy">`)}
         </figure>`).join("")}
     </div>`;
@@ -246,21 +245,21 @@ function figma(frames) {
 
 function specimen() {
   const type = [
-    ["poppins", "the voice", "&this is my portfolio", "font-weight:800;letter-spacing:-.04em"],
-    ["silkscreen", "section heads", "> selected works", "font-family:var(--pixel)"],
-    ["marck script", "the hand", "сайн байна уу,", "font-family:var(--script);color:var(--pink)"],
-    ["jetbrains mono", "labels + code", "dev / menkai.case", "font-family:var(--mono)"],
+    ["poppins", "font-weight:800;letter-spacing:-.04em"],
+    ["silkscreen", "font-family:var(--pixel)"],
+    ["marck script", "font-family:var(--script);color:var(--pink)"],
+    ["jetbrains mono", "font-family:var(--mono)"],
   ];
-  const colours = [["pink", "#ea9cc4", "anything you can click"], ["baby blue", "#a9d2f2", "tools + code"], ["charcoal", "#101012", "panels"], ["black", "#000000", "the page"]];
+  const colours = [["pink", "#ea9cc4"], ["baby blue", "#a9d2f2"], ["charcoal", "#101012"], ["black", "#000000"]];
   return `
     <div class="spec wrap">
       <ul class="spec__type">
-        ${type.map(([n, job, sample, css], k) => `
-          <li data-reveal="${k * 70}"><span class="spec__sample" style="${css}">${sample}</span><span class="spec__name mono">${n} · ${job}</span></li>`).join("")}
+        ${type.map(([n, css], k) => `
+          <li data-reveal="${k * 70}"><span class="spec__sample" style="${css}">${n}</span></li>`).join("")}
       </ul>
       <ul class="spec__col">
-        ${colours.map(([n, hex, job], k) => `
-          <li data-reveal="${k * 70}"><span class="spec__chip" style="background:${hex}"></span><span class="mono">${n}<br><small>${hex} · ${job}</small></span></li>`).join("")}
+        ${colours.map(([n, hex], k) => `
+          <li data-reveal="${k * 70}"><span class="spec__chip" style="background:${hex}"></span><span class="mono">${n}<br><small>${hex}</small></span></li>`).join("")}
       </ul>
     </div>`;
 }
@@ -322,12 +321,11 @@ function reels(list) {
     <ul class="reels wrap">
       ${list.map((r, k) => `
         <li class="reels__i${r.big ? " reels__i--big" : ""}" data-reveal="${k * 70}">
-          <button class="w-reel" type="button" aria-label="play reel ${k + 1}: ${r.cap}">
+          <button class="w-reel" type="button" aria-label="play reel ${k + 1}">
             <video src="${r.src}#t=0.1" muted loop playsinline preload="metadata"></video>
             <span class="w-reel__play" aria-hidden="true">▶</span>
             ${r.big ? `<span class="w-reel__badge mono">featured</span>` : ""}
           </button>
-          <p class="reels__cap mono">${r.cap}</p>
         </li>`).join("")}
     </ul>
     <p class="w-hint wrap mono">hover to play on a computer · tap on a phone (sound on)</p>`;
@@ -341,7 +339,6 @@ function series(list, idx) {
         <article class="ser__item${p.widget === "select" ? " ser__item--wide" : ""}" style="--accent:${p.accent || "var(--accent)"}">
           <div class="ser__grid wrap">
             <header class="ser__head" data-reveal>
-              <p class="ser__meta mono">${p.year} · ${p.tags.join(" · ")}</p>
               <h3 class="ser__name">${p.name}</h3>
               <p class="ser__line">${p.line}</p>
             </header>
@@ -350,7 +347,7 @@ function series(list, idx) {
               ${p.gallery ? `
               <ol class="ser__gallery">
                 ${p.gallery.map((g, j) => `
-                  <li class="cs__media" data-reveal="${j * 80}">${zoom(g, `<img src="${g.src}" alt="${g.alt}" loading="lazy">`)}<p class="mono">${g.cap}</p></li>`).join("")}
+                  <li class="cs__media" data-reveal="${j * 80}">${zoom(g, `<img src="${g.src}" alt="${g.alt}" loading="lazy">`)}</li>`).join("")}
               </ol>` : ""}
             </div>
           </div>
@@ -394,7 +391,7 @@ function thenNow({ then, now }) {
     <div class="tn__col tn__col--${side}" data-reveal="${side === "now" ? 120 : 0}">
       <p class="tn__year">${c.year}</p>
       <h3 class="tn__name">${c.name}</h3>
-      <p class="tn__stack mono">${c.stack}</p>
+      ${c.stack ? `<p class="tn__stack mono">${c.stack}</p>` : ""}
       ${list(c.items)}
       ${c.stats ? `<div class="tn__stats">${c.stats.map(([num, l]) => `<div><b data-count="${num}">${num}</b><span>${l}</span></div>`).join("")}</div>` : ""}
     </div>`;
@@ -415,7 +412,6 @@ function scrapbook(items) {
           <span class="scrap__tape" aria-hidden="true"></span>
         </figure>`).join("")}
       <span class="scrap__doodle scrap__doodle--star" aria-hidden="true">✶</span>
-      <span class="scrap__doodle scrap__doodle--note script" aria-hidden="true">2024–25 ♡</span>
     </div>`;
 }
 
@@ -490,7 +486,7 @@ function initAudit(root, w) {
       <div class="aud__frame">
         ${m.kind === "img"
           ? `<img src="${m.src}" alt="${m.alt}">`
-          : `<div class="snip"><p class="snip__bar mono"><i></i><i></i><i></i><span>${m.file}</span></p><pre class="mono"><code>${escape(m.text)}</code></pre></div>`}
+          : `<div class="snip"><p class="snip__bar mono"><span>${m.file}</span></p><pre class="mono"><code>${escape(m.text)}</code></pre></div>`}
         ${(m.notes || []).map((n) => `
           <span class="aud__note aud__note--${side}" style="--y:${n.y}%">
             <span class="script">${n.t}</span>
@@ -512,7 +508,6 @@ function initAudit(root, w) {
     dlg.innerHTML = `
       <div class="aud__in${r.detail.phone ? " aud__in--phone" : ""}" style="--accent:${w.theme.accent}">
         <header class="aud__head">
-          <p class="cs__n mono">audit · ${r.topic}</p>
           <h3 class="aud__t">${r.before} <span aria-hidden="true">→</span> ${r.after}</h3>
           <button class="aud__x mono" type="button">close <span aria-hidden="true">✕</span></button>
         </header>
@@ -614,12 +609,11 @@ const WIDGETS = {
             ${w.sets.map((s, k) => `<button type="button" data-set="${k}" aria-pressed="${k === 0}">${s.name}</button>`).join("")}
           </div>
           <div class="w-seg" role="group" aria-label="format">
-            ${w.sets[0].items.map((it, k) => `<button type="button" data-fmt="${k}" aria-pressed="${k === 0}">${it.cap}<small>${it.ratio.replace(/ /g, "")}</small></button>`).join("")}
+            ${w.sets[0].items.map((it, k) => `<button type="button" data-fmt="${k}" aria-pressed="${k === 0}">${it.cap}</button>`).join("")}
           </div>
         </div>
         <div class="w-formats__stage">
           <img class="w-formats__img" src="${w.sets[0].items[0].src}" alt="${w.sets[0].items[0].alt}">
-          <span class="w-formats__ratio mono"></span>
         </div>
         <ul class="w-formats__all" aria-label="every format">
           ${w.sets.map((s, k) => s.items.map((it, j) => `
@@ -628,13 +622,11 @@ const WIDGETS = {
       </div>`;
 
     const img = $(".w-formats__img", stage);
-    const ratio = $(".w-formats__ratio", stage);
     const show = () => {
       const it = w.sets[set].items[fmt];
       $$("[data-set]", stage).forEach((b) => b.setAttribute("aria-pressed", +b.dataset.set === set));
       $$("[data-fmt]", stage).forEach((b) => b.setAttribute("aria-pressed", +b.dataset.fmt === fmt));
       $$("[data-pick]", stage).forEach((b) => b.classList.toggle("is-on", b.dataset.pick === `${set}:${fmt}`));
-      ratio.textContent = `${it.cap} · ${it.ratio.replace(/ /g, "")}`;
       if (img.getAttribute("src") === it.src) return;
       img.classList.add("is-swapping");
       const next = new Image();
@@ -662,16 +654,14 @@ const WIDGETS = {
         <ul class="w-select__roster" role="listbox" aria-label="slides in the post, use the arrow keys" tabindex="0">
           ${roster.map((r, k) => `
             <li role="option" aria-selected="${k === 0}" data-k="${k}">
-              <img src="${r.src}" alt="" loading="lazy"><span class="pixel">${r.cap}</span>
+              <img src="${r.src}" alt="" loading="lazy">
             </li>`).join("")}
         </ul>
         <figure class="w-select__big">
           <img src="${roster[0].src}" alt="${roster[0].alt}">
-          <figcaption class="mono">the carousel · pick a slide</figcaption>
         </figure>
         <figure class="w-select__poster">
           ${zoom(d.poster, `<img src="${d.poster.src}" alt="${d.poster.alt}" loading="lazy">`)}
-          <figcaption class="mono">${d.poster.cap}</figcaption>
         </figure>
       </div>`;
     const big = $(".w-select__big", stage);
@@ -694,7 +684,7 @@ const WIDGETS = {
     $$("[role=option]", stage).forEach((o) => o.addEventListener("pointerenter", () => pick(+o.dataset.k)));
   },
 
-  // thanksgiving: a deck — click to deal the next slide
+  // thanksgiving: a deck. click to deal the next slide
   deck(stage, w, d) {
     const cards = d.cards;
     stage.innerHTML = `
@@ -702,7 +692,6 @@ const WIDGETS = {
         <div class="w-deck__pile" tabindex="0" role="button" aria-label="deal the next slide">
           ${cards.map((c, k) => `<img src="${c.src}" alt="${c.alt}" style="--k:${k}" draggable="false" loading="lazy">`).join("")}
         </div>
-        <p class="w-deck__side mono"><span class="w-deck__count">1 / ${cards.length}</span> · <span class="w-deck__cap">${cards[0].cap}</span> · click to deal the next slide</p>
       </div>`;
     const pile = $(".w-deck__pile", stage);
     const imgs = $$("img", pile);
@@ -715,8 +704,6 @@ const WIDGETS = {
       const top = order.shift();
       imgs[top].classList.add("is-dealt");
       setTimeout(() => { imgs[top].classList.remove("is-dealt"); order.push(top); layout(); }, reduceMotion ? 0 : 380);
-      $(".w-deck__count", stage).textContent = `${order[0] + 1} / ${cards.length}`;
-      $(".w-deck__cap", stage).textContent = cards[order[0]].cap;
     };
     pile.addEventListener("click", deal);
     pile.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); deal(); } });
@@ -777,11 +764,8 @@ const WIDGETS = {
     stage.innerHTML = `
       <div class="w-cur">
         <canvas class="w-cur__c" data-own-cursor aria-label="the drafting grid and snapping cursor, enlarged; move over it to try the cursor"></canvas>
-        <p class="w-cur__read mono">x 00 · y 00</p>
-        <p class="w-hint mono">the site's grid at 2.5x · the marker snaps to the nearest point</p>
       </div>`;
     const c = $(".w-cur__c", stage);
-    const read = $(".w-cur__read", stage);
     const ctx = c.getContext("2d");
     const CELL = 70; // 28px at 2.5x
     let W = 0, H = 0, mx = 0, my = 0, sx = -1, sy = -1, on = false;
@@ -813,11 +797,6 @@ const WIDGETS = {
       // the exact pointer
       ctx.fillStyle = "#fff"; ctx.fillRect(Math.round(mx) - 2.5, Math.round(my) - 2.5, 5, 5);
       ctx.lineWidth = 1;
-      ctx.fillStyle = "rgba(255,255,255,0.8)";
-      ctx.font = "500 18px JetBrains Mono, monospace";
-      const label = `X${String(Math.round(sx / CELL)).padStart(3, "0")}  Y${String(Math.round(sy / CELL)).padStart(3, "0")}`;
-      ctx.fillText(label, Math.min(sx + 30, W - 170), Math.max(sy - 24, 24));
-      read.textContent = `x ${String(Math.round(sx / CELL)).padStart(2, "0")} · y ${String(Math.round(sy / CELL)).padStart(2, "0")}`;
     };
     const size = () => {
       const r = c.getBoundingClientRect();
@@ -851,7 +830,6 @@ const WIDGETS = {
             <span class="w-switch__track" aria-hidden="true"></span>
             <span class="mono">blueprint mode</span>
           </label>
-          <p class="w-hint mono">turn it on to see every box this page is made of.</p>
           <pre class="w-blue__tree mono">my-portfolio/
 ├─ index.html
 ├─ dev.html · design.html

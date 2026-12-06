@@ -11,7 +11,7 @@ Each case study page carries its full text in the HTML. Home: https://mrlmegan.g
 A truck dealer's first website, rebuilt two years later in react.
 
 - case study: https://mrlmegan.github.io/my-portfolio/menkai.html
-- role: original: freelance web developer · redesign: design and front-end
+- role: web developer in 2024, designer and front-end developer for the 2026 redesign
 - year: 2024 · 2026
 - client: ООО «Мэнкай», novosibirsk
 - tools: react 19, vite, css modules, sharp
