@@ -8,7 +8,7 @@
 //
 // case study: `sections`, in order. each project tells its own story, so there's no fixed
 // template: dev work leads with the problem and the engineering, design work with the
-// thinking behind it. a section has an optional `label`, a `title`, and any of:
+// thinking behind it. a section has a `title`, an optional small `label` above it, and any of:
 //   lead          one larger opening sentence
 //   body          paragraphs
 //   points        a list
@@ -18,9 +18,9 @@
 //   phones        [{ name, before, after }]         phone screens side by side
 //   pages         [{ src, alt }]                    print pages, fanned out
 //   bento         [[{ src, alt, cap, ar }]]         justified rows, caption under each piece
-//   campaigns     [{ name, note, slides }]          every slide of a carousel, in a row
-//   reels         [{ src, cap, big }]               videos, one larger
-//   series        [{ name, line, tags, widget, data, gallery }]  sub-projects, each with its own piece
+//   campaigns     [{ name, slides }]                every slide of a carousel, in a row
+//   reels         [{ src, big }]                    videos, one larger
+//   series        [{ name, line, widget, data, gallery }]  sub-projects, each with its own piece
 //   video         { src, cap }
 //   polaroids     [{ src, alt }]
 //   thenNow       { then: {...}, now: {...} }
@@ -28,7 +28,7 @@
 //   figma         [{ src, alt, cap }]               design frames
 //   devices       [{ src, alt, kind }]              laptop / tablet / phone frames
 //   ratios        [{ name, r: [w, h], icon }]       format sizes drawn to scale
-//   weights       { title, rows: [[label, mb]] }    bars drawn to scale
+//   weights       { rows: [[label, mb]] }           bars drawn to scale
 //   wip           { title, body }
 //   stats         [[number, label]]
 //   widget        name of an interactive piece in case.js (data: extra fields for it)
@@ -44,7 +44,7 @@ export const WORKS = [
     title: "menkai website redesign",
     short: "menkai",
     line: "a truck dealer's first website, rebuilt two years later in react.",
-    role: "original: freelance web developer · redesign: design and front-end",
+    role: "web developer in 2024, designer and front-end developer for the 2026 redesign",
     year: "2024 · 2026",
     client: "ООО «Мэнкай», novosibirsk",
     tags: ["react 19", "vite", "css modules", "sharp"],
@@ -54,17 +54,17 @@ export const WORKS = [
     theme: { accent: "#e5342b", variant: "browser" },
     sections: [
       {
-        key: "brief", label: "the brief", title: "a dealer with no website",
+        key: "brief", title: "a dealer with no website",
         lead: "buyers are quarries and logistics firms. prices are on request, so the site has one job: show the right truck, then get the buyer to sales.",
         body: ["in 2024 i hand-coded the company's first site in html, css and vanilla javascript. two years later i went back to rebuild it with what i've learned since."],
       },
       {
-        key: "design", label: "design → code", title: "same trucks, clearer path",
+        key: "design", title: "same trucks, clearer path",
         lead: "each page was redesigned in figma first, then built. drag across the screen to compare 2024 with 2026.",
         widget: "compare",
       },
       {
-        key: "mobile", label: "mobile", title: "now, built for a phone first",
+        key: "mobile", title: "now, built for a phone first",
         lead: "the 2024 spec table ran off the screen with the drawing on top of it. the redesign was laid out for the phone first, then widened.",
         phones: [
           {
@@ -88,7 +88,7 @@ export const WORKS = [
         ],
       },
       {
-        key: "audit", label: "audit", title: "what slowed buyers down",
+        key: "audit", title: "what slowed buyers down",
         lead: "i went back through the 2024 site page by page. open any card to see the problem in the original.",
         compare: [
           {
@@ -233,7 +233,7 @@ th {
         ],
       },
       {
-        key: "architecture", label: "architecture", title: "data, not pages",
+        key: "architecture", title: "data, not pages",
         lead: "each product page used to be its own hand-copied html file of 250–400 lines. now all eight models share one template and one json file.",
         points: [
           "react 19 and vite, react router for pages, css modules on top of one token file for colour, type and spacing",
@@ -241,17 +241,10 @@ th {
           "the headline numbers are stored as labels and looked up in the full spec sheet, so they can never disagree with the table",
           "after each build, <code>index.html</code> is copied to <code>404.html</code> so client-side routes survive a refresh on github pages",
         ],
-        code: {
-          file: "src/lib/catalog.js, condensed",
-          text: `// key numbers are labels, looked up in the full sheet
-const keySpecs = (product) =>
-  product.keySpecs.map((label) => findSpec(product, label))`,
-        },
       },
       {
-        key: "performance", label: "performance", title: "140 mb → 3.7 mb",
+        key: "performance", title: "140 mb → 3.7 mb",
         weights: {
-          title: "the photos, before and after the pipeline",
           rows: [["every photo, as shot", 140], ["the 44 in use, full size", 70], ["the same 44, resized to webp", 3.7]],
         },
         points: [
@@ -261,10 +254,10 @@ const keySpecs = (product) =>
         ],
       },
       {
-        key: "outcome", label: "then and now", title: "two versions, two years apart",
+        key: "outcome", title: "two versions, two years apart",
         thenNow: {
           then: {
-            year: "2024", name: "the original", stack: "html · css · vanilla js",
+            year: "2024", name: "the original",
             items: [
               "a multi-page product site: catalog, a spec page per model, about and contacts",
               "carousel, hamburger menu and product galleries built from scratch",
@@ -272,7 +265,7 @@ const keySpecs = (product) =>
             ],
           },
           now: {
-            year: "2026", name: "the redesign", stack: "react 19 · vite · css modules",
+            year: "2026", name: "the redesign",
             items: [
               "one template and one data file for all eight models",
               "mobile-first layouts and a contact path on every page",
@@ -283,7 +276,7 @@ const keySpecs = (product) =>
         },
       },
       {
-        key: "print", label: "also", title: "the print catalog",
+        key: "print", title: "the print catalog",
         lead: "the same trucks, on paper.",
         body: ["i also laid out a print catalog for the company: a commercial offer up front, then a page for each model with its photo and spec table, in the brand's red. here are a few of the pages."],
         pages: [
@@ -344,29 +337,29 @@ const keySpecs = (product) =>
     theme: { accent: "#ea9cc4", variant: "blueprint" },
     sections: [
       {
-        key: "design", label: "design", title: "drawn first",
+        key: "design", title: "drawn first",
         lead: "every page started as a frame in figma: a drafting grid, a cursor that snaps to it, and four typefaces with one job each.",
         figma: [
-          { src: img("portfolio/figma-0.jpg"), alt: "Figma frame of the home page hero: &this is my portfolio", cap: "figma · home" },
-          { src: img("portfolio/figma-3.jpg"), alt: "Figma frame of a case study page for player select", cap: "figma · case study" },
-          { src: img("portfolio/figma-6.jpg"), alt: "Figma frame of the about page with a portrait and quest log", cap: "figma · about" },
+          { src: img("portfolio/figma-0.jpg"), alt: "Figma frame of the home page hero: &this is my portfolio" },
+          { src: img("portfolio/figma-3.jpg"), alt: "Figma frame of a case study page for player select" },
+          { src: img("portfolio/figma-6.jpg"), alt: "Figma frame of the about page with a portrait and quest log" },
         ],
         specimen: true,
       },
       {
-        key: "grid", label: "the grid", title: "a cursor that snaps", split: "below",
+        key: "grid", title: "a cursor that snaps", split: "below",
         lead: "the drafting grid and the cursor are drawn on two canvases, not the dom.",
         widget: "cursor",
         points: [
           "one canvas sits behind the page, the other on top with <code>pointer-events: none</code>, so the cursor never blocks a click",
           "28px cells with a stronger line every fourth; lines near the pointer brighten",
-          "the cursor snaps to the nearest grid point and prints its x / y. <code>mix-blend-mode: difference</code> keeps it visible over light images",
+          "the cursor snaps to the nearest grid point. <code>mix-blend-mode: difference</code> keeps it visible over light images",
           "it only replaces the cursor on a mouse or trackpad (<code>pointer: fine</code>). touch screens behave normally",
           "both canvases scale with <code>devicePixelRatio</code>, capped at 2 to keep redraws cheap",
         ],
       },
       {
-        key: "architecture", label: "architecture", title: "one data file",
+        key: "architecture", title: "one data file",
         lead: "no framework, no build step. github pages serves the repo exactly as it is.",
         points: [
           "every card and case page is rendered from <code>data.js</code>. a case study is an ordered list of sections, and each section an ordered list of blocks",
@@ -375,21 +368,14 @@ const keySpecs = (product) =>
           "scroll reveals have a failsafe: if the scripts haven't started within 2.5 seconds, everything shows",
           "reduced-motion support, visible focus states and alt text throughout",
         ],
-        code: {
-          file: "js/case.js, condensed",
-          text: `// blocks render in the order they're written
-Object.keys(section)
-  .filter((key) => BLOCKS[key])
-  .map((key) => BLOCKS[key]())`,
-        },
       },
       {
-        key: "blueprint", label: "blueprint", title: "every box, outlined",
+        key: "blueprint", title: "every box, outlined",
         lead: "turn on blueprint mode to see the boxes this page is built from: every section, card and block, outlined as the browser lays it out.",
         widget: "blueprint",
       },
       {
-        key: "responsive", label: "responsive", title: "every screen",
+        key: "responsive", title: "every screen",
         lead: "checked at 375, 430, 768, 1024, 1366 and 1920 pixels wide.",
         devices: [
           { src: img("portfolio/screen-desktop.jpg"), alt: "The portfolio home page on a laptop", kind: "laptop" },
@@ -418,54 +404,54 @@ Object.keys(section)
     theme: { accent: "#f2c94c", variant: "feed" },
     sections: [
       {
-        key: "results", label: "results", title: "marketing on a schedule",
+        key: "results", title: "marketing on a schedule",
         lead: "bookings follow the weather: gutters before the freeze, windows in summer, lights before the holidays. every campaign goes out ahead of the season it sells.",
         stats: [["4,000+", "views on the top reel"], ["1,000", "views in 3 hours on one post, no paid boost"], ["1+", "new piece every two weeks"]],
       },
       {
-        key: "campaigns", label: "campaigns", title: "one message, five beats",
+        key: "campaigns", title: "one message, five beats",
         lead: "every carousel follows the same order: the hook, the problem, the fix, the deadline, the ask.",
         campaigns: [
           {
-            name: "beat the freeze", note: "turns “clean your gutters” into a deadline you can see: a thermometer at 0°c.",
+            name: "beat the freeze",
             slides: [
-              { src: img("aplus/freeze-1.jpg"), alt: "Beat the freeze. Get your gutters cleaned before it freezes.", cap: "the hook" },
-              { src: img("aplus/freeze-2.jpg"), alt: "What freezing does to a full gutter: ice dams, sagging gutters, icy walkways", cap: "the problem" },
-              { src: img("aplus/freeze-3.jpg"), alt: "One visit. Winter-ready. Checklist of what the cleaning covers", cap: "the fix" },
-              { src: img("aplus/freeze-4.jpg"), alt: "Book before we hit 0°C, with a thermometer graphic", cap: "the deadline" },
-              { src: img("aplus/freeze-5.jpg"), alt: "Book before it freezes. Call to book", cap: "the ask" },
+              { src: img("aplus/freeze-1.jpg"), alt: "Beat the freeze. Get your gutters cleaned before it freezes." },
+              { src: img("aplus/freeze-2.jpg"), alt: "What freezing does to a full gutter: ice dams, sagging gutters, icy walkways" },
+              { src: img("aplus/freeze-3.jpg"), alt: "One visit. Winter-ready. Checklist of what the cleaning covers" },
+              { src: img("aplus/freeze-4.jpg"), alt: "Book before we hit 0°C, with a thermometer graphic" },
+              { src: img("aplus/freeze-5.jpg"), alt: "Book before it freezes. Call to book" },
             ],
           },
           {
-            name: "permanent lighting", note: "a new service, so the slides walk from what it is, to proof, to a quote.",
+            name: "permanent lighting",
             slides: [
-              { src: img("aplus/lighting-1.jpg"), alt: "Permanent outdoor lighting is here", cap: "the hook" },
-              { src: img("aplus/lighting-2.jpg"), alt: "Our install, every colour, year-round", cap: "the promise" },
-              { src: img("aplus/lighting-3.jpg"), alt: "House lit with permanent lights, before and after", cap: "the proof" },
-              { src: img("aplus/lighting-4.jpg"), alt: "Installed by us, trusted by you", cap: "the trust" },
-              { src: img("aplus/lighting-5.jpg"), alt: "Scan to get your quote", cap: "the ask" },
+              { src: img("aplus/lighting-1.jpg"), alt: "Permanent outdoor lighting is here" },
+              { src: img("aplus/lighting-2.jpg"), alt: "Our install, every colour, year-round" },
+              { src: img("aplus/lighting-3.jpg"), alt: "House lit with permanent lights, before and after" },
+              { src: img("aplus/lighting-4.jpg"), alt: "Installed by us, trusted by you" },
+              { src: img("aplus/lighting-5.jpg"), alt: "Scan to get your quote" },
             ],
           },
         ],
       },
       {
-        key: "feed", label: "the feed", title: "one idea per piece",
+        key: "feed", title: "one idea per piece",
         lead: "mailchimp newsletters for seasonal offers, posters for the feed, covers and print.",
         bento: [
           [
-            { src: img("aplus/poster-fire.jpg"), alt: "The fire is out, the dirt isn't. A house under wildfire smoke", cap: "the fire is out, the dirt isn't · the headline does all the work", ar: 1 },
-            { src: img("aplus/poster-50-off.jpg"), alt: "Major discount, $50 off all new bookings in August, framed as a price tag", cap: "$50 off in august · the price tag is the frame", ar: 0.8 },
+            { src: img("aplus/poster-fire.jpg"), alt: "The fire is out, the dirt isn't. A house under wildfire smoke", cap: "the headline does all the work", ar: 1 },
+            { src: img("aplus/poster-50-off.jpg"), alt: "Major discount, $50 off all new bookings in August, framed as a price tag", cap: "the price tag is the frame", ar: 0.8 },
           ],
           [
-            { src: img("aplus/poster-sipping-scrubbing.jpg"), alt: "You: sipping. Us: scrubbing. poster", cap: "you: sipping. us: scrubbing. · the joke sells it", ar: 0.8 },
-            { src: img("aplus/newsletter-summer-glow-up.jpg"), alt: "Your home's summer glow-up newsletter", cap: "summer glow-up newsletter · one offer, one button", ar: 0.551 },
-            { src: img("aplus/newsletter-fall-refresh.jpg"), alt: "Give your home a fall refresh newsletter", cap: "fall refresh newsletter · before the weather turns", ar: 0.526 },
+            { src: img("aplus/poster-sipping-scrubbing.jpg"), alt: "You: sipping. Us: scrubbing. poster", cap: "the joke sells it", ar: 0.8 },
+            { src: img("aplus/newsletter-summer-glow-up.jpg"), alt: "Your home's summer glow-up newsletter", cap: "one offer, one button", ar: 0.551 },
+            { src: img("aplus/newsletter-fall-refresh.jpg"), alt: "Give your home a fall refresh newsletter", cap: "before the weather turns", ar: 0.526 },
           ],
           [
-            { src: img("aplus/testimonial.jpg"), alt: "Five-star customer review as a story: the crew did a fantastic job", cap: "a five-star review, as a story", ar: 0.563 },
-            { src: img("aplus/newsletter-summer-15-off.jpg"), alt: "Summer 15% off newsletter", cap: "15% off · the discount is the headline", ar: 0.575 },
-            { src: img("aplus/poster-179.jpg"), alt: "$179 window cleaning poster", cap: "$179 windows · the number is the message", ar: 0.8 },
-            { src: img("aplus/newsletter-why-book.jpg"), alt: "Why homeowners book with us newsletter", cap: "why book with us · trust for first-time customers", ar: 0.554 },
+            { src: img("aplus/testimonial.jpg"), alt: "Five-star customer review as a story: the crew did a fantastic job", cap: "the review, told as a story", ar: 0.563 },
+            { src: img("aplus/newsletter-summer-15-off.jpg"), alt: "Summer 15% off newsletter", cap: "the discount is the headline", ar: 0.575 },
+            { src: img("aplus/poster-179.jpg"), alt: "$179 window cleaning poster", cap: "the number is the message", ar: 0.8 },
+            { src: img("aplus/newsletter-why-book.jpg"), alt: "Why homeowners book with us newsletter", cap: "trust for first-time customers", ar: 0.554 },
             { flip: true, ar: 0.428 },
           ],
           [
@@ -476,17 +462,17 @@ Object.keys(section)
         flip: {
           front: { src: img("aplus/door-hanger-front.jpg"), alt: "Door hanger front for light installation" },
           back: { src: img("aplus/door-hanger-back.jpg"), alt: "Door hanger back with contact details" },
-          cap: "door hanger for the light install · click to flip",
+          cap: "click to flip",
         },
       },
       {
-        key: "reels", label: "reels", title: "four reels, four styles",
+        key: "reels", title: "four reels, four styles",
         lead: "concept, filming notes, editing and upload, all in capcut.",
         reels: [
-          { src: "assets/video/aplus/reel-1.mp4", cap: "emotional storytelling · seasonal" },
-          { src: "assets/video/aplus/reel-2.mp4", cap: "service showcase · promo" },
-          { src: "assets/video/aplus/reel-3.mp4", cap: "service showcase · intro", big: true },
-          { src: "assets/video/aplus/reel-4.mp4", cap: "punchier · trend-based" },
+          { src: "assets/video/aplus/reel-1.mp4" },
+          { src: "assets/video/aplus/reel-2.mp4" },
+          { src: "assets/video/aplus/reel-3.mp4", big: true },
+          { src: "assets/video/aplus/reel-4.mp4" },
         ],
       },
     ],
@@ -505,7 +491,7 @@ Object.keys(section)
     theme: { accent: "#f2a93b", variant: "book" },
     sections: [
       {
-        key: "concept", label: "the idea", title: "a year, kept like a scrapbook", split: "below", full: ["scrapbook"],
+        key: "concept", label: "2024–25", title: "a year, kept like a scrapbook", split: "below", full: ["scrapbook"],
         lead: "a yearbook is a pile of small moments, so i made the book look like one: taped-on portraits, cut-out letters and doodles in the margins.",
         scrapbook: [
           { src: img("yearbook/book-editors-note.jpg"), alt: "The printed yearbook open to the editor's note and table of contents" },
@@ -515,12 +501,8 @@ Object.keys(section)
           { src: img("yearbook/homecoming-1.jpg"), alt: "Homecoming dance collage spread" },
           { src: img("yearbook/book-superlatives-2.jpg"), alt: "The printed yearbook open to more superlatives, most likely to start a band" },
         ],
-        body: [
-          "the cover is a sticker collage. section openers run full-bleed, and event pages are collages of the day.",
-        ],
         lists: [
           {
-            title: "how the 139 pages came together",
             items: [
               "built a consistent visual kit in canva—ripped paper edges, masking tape, and hand-drawn doodles—so 24 student editors could design pages that felt cohesive",
               "used full-bleed photography for major division openers (middle school, high school, organizations) to pace the book between dense event spreads",
@@ -532,7 +514,7 @@ Object.keys(section)
         widget: "book",
       },
       {
-        key: "team", label: "the team", title: "editor-in-chief, twice",
+        key: "team", title: "editor-in-chief, twice",
         body: ["i led the yearbook two years running, as part of the digital media program i co-founded. in year two i co-taught 24 students and split them into four production teams: editing, news video, podcast and yearbook."],
         stats: [["139", "pages in 2024–25"], ["2", "editions"], ["24", "students on the team"]],
       },
@@ -576,7 +558,7 @@ Object.keys(section)
     theme: { accent: "#9b7fd4", variant: "formats" },
     sections: [
       {
-        key: "approach", label: "approach", title: "push the theme, keep the club",
+        key: "approach", title: "push the theme, keep the club",
         lead: "i like to take each event's theme as far as it'll go without letting go of the club's design identity.",
         body: ["as the club's social media coordinator, every event gets a graphic, and every graphic gets rebuilt for five places: instagram, discord, linkedin and two kinds of campus screen."],
         ratios: [
@@ -588,7 +570,7 @@ Object.keys(section)
         ],
       },
       {
-        key: "process", label: "process", title: "how a graphic gets made",
+        key: "process", title: "how a graphic gets made",
         steps: [
           { title: "find the reference", text: "a format everyone already knows: a character-select screen, a receipt, a pie chart, a blindfolded bust." },
           { title: "keep what's fixed", text: "the club's purple, the umass design mark, and the same date, time and room block." },
@@ -597,94 +579,89 @@ Object.keys(section)
         ],
       },
       {
-        key: "style", label: "style", title: "my hand is in the spacing",
+        key: "style", title: "my hand is in the spacing",
         lead: "whatever the theme, you can tell it's mine: generous margins, one strong headline, and small type doing the quiet work.",
         widget: "formats",
       },
       {
-        key: "series", label: "the work", title: "a new idea every event",
+        key: "series", title: "a new idea every event",
         series: [
           {
-            name: "industry panel", year: "nov 2026",
+            name: "industry panel",
             line: "three product designers from ark labs, liberty mutual and pixeledge, announced like a video game character select. one character-file layout, reused for every panelist.",
-            tags: ["event campaign", "templating", "pixel art"],
             accent: "#7ab8e8",
             widget: "select",
             data: {
               roster: [
-                { src: img("umass/meet-the-panelists.jpg"), alt: "Meet the panelists, player select lineup", cap: "lineup" },
-                { src: img("player-select/sahil.jpg"), alt: "Sahil Chaturvedi character file", cap: "1P" },
-                { src: img("player-select/rowena.jpg"), alt: "Rowena Leung character file", cap: "2P" },
-                { src: img("player-select/christiana.jpg"), alt: "Christiana Lee character file", cap: "3P" },
+                { src: img("umass/meet-the-panelists.jpg"), alt: "Meet the panelists, player select lineup" },
+                { src: img("player-select/sahil.jpg"), alt: "Sahil Chaturvedi character file" },
+                { src: img("player-select/rowena.jpg"), alt: "Rowena Leung character file" },
+                { src: img("player-select/christiana.jpg"), alt: "Christiana Lee character file" },
               ],
-              poster: { src: img("player-select/panel.jpg"), alt: "Industry panel poster", cap: "the event poster" },
+              poster: { src: img("player-select/panel.jpg"), alt: "Industry panel poster" },
             },
           },
           {
-            name: "$0.00", year: "fall 2026",
+            name: "$0.00",
             line: "free tools for students, as itemized receipts that always total $0.00. one receipt layout, seven slides.",
-            tags: ["info design", "reusable template", "copywriting"],
             accent: "#c9b8f0",
             widget: "deck",
             data: {
               cards: [
-                { src: img("zero-dollars/cover.jpg"), alt: "$0.00: design tools every UMass student can claim, with a receipt totalling $0.00", cap: "cover" },
-                { src: img("zero-dollars/umass-it.jpg"), alt: "UMass IT receipt: Canva, Adobe Express and LinkedIn Learning, total $0.00", cap: "umass it" },
-                { src: img("zero-dollars/figma.jpg"), alt: "Figma for Education receipt, total $0.00", cap: "figma" },
-                { src: img("zero-dollars/framer.jpg"), alt: "Framer for Students receipt, total $0.00", cap: "framer" },
-                { src: img("zero-dollars/notion.jpg"), alt: "Notion Education Plan receipt, total $0.00", cap: "notion" },
-                { src: img("zero-dollars/fontshare.jpg"), alt: "Fontshare receipt, total $0.00", cap: "fontshare" },
-                { src: img("zero-dollars/github.jpg"), alt: "GitHub Student Developer Pack receipt, total $0.00", cap: "github" },
+                { src: img("zero-dollars/cover.jpg"), alt: "$0.00: design tools every UMass student can claim, with a receipt totalling $0.00" },
+                { src: img("zero-dollars/umass-it.jpg"), alt: "UMass IT receipt: Canva, Adobe Express and LinkedIn Learning, total $0.00" },
+                { src: img("zero-dollars/figma.jpg"), alt: "Figma for Education receipt, total $0.00" },
+                { src: img("zero-dollars/framer.jpg"), alt: "Framer for Students receipt, total $0.00" },
+                { src: img("zero-dollars/notion.jpg"), alt: "Notion Education Plan receipt, total $0.00" },
+                { src: img("zero-dollars/fontshare.jpg"), alt: "Fontshare receipt, total $0.00" },
+                { src: img("zero-dollars/github.jpg"), alt: "GitHub Student Developer Pack receipt, total $0.00" },
               ],
             },
           },
           {
-            name: "thanksgiving, in pie charts", year: "nov 2026",
+            name: "thanksgiving, in pie charts",
             line: "a light holiday post that still feels like it came from designers. one chart style across five slides, so the joke lands as a set.",
-            tags: ["carousel", "illustration", "data viz"],
             accent: "#c98bdc",
             widget: "deck",
             data: {
               cards: [
-                { src: img("thanksgiving/cover.jpg"), alt: "A designer's Thanksgiving in pie charts", cap: "cover" },
-                { src: img("thanksgiving/thankful.jpg"), alt: "What I'm thankful for pie chart", cap: "thankful for" },
-                { src: img("thanksgiving/dinner.jpg"), alt: "Thanksgiving dinner conversation pie chart", cap: "dinner talk" },
-                { src: img("thanksgiving/leftovers.jpg"), alt: "The leftovers pie chart", cap: "leftovers" },
-                { src: img("thanksgiving/semester.jpg"), alt: "What we're thankful for this semester pie chart", cap: "this semester" },
+                { src: img("thanksgiving/cover.jpg"), alt: "A designer's Thanksgiving in pie charts" },
+                { src: img("thanksgiving/thankful.jpg"), alt: "What I'm thankful for pie chart" },
+                { src: img("thanksgiving/dinner.jpg"), alt: "Thanksgiving dinner conversation pie chart" },
+                { src: img("thanksgiving/leftovers.jpg"), alt: "The leftovers pie chart" },
+                { src: img("thanksgiving/semester.jpg"), alt: "What we're thankful for this semester pie chart" },
               ],
             },
           },
           {
-            name: "lost in translation", year: "nov 2026",
+            name: "lost in translation",
             line: "a design-to-code challenge that pairs designers with developers. one event, three posts: the event, how it works, who it's for.",
-            tags: ["event series", "layout"],
             accent: "#b9a3e8",
             gallery: [
-              { src: img("posters/lost-in-translation.jpg"), alt: "Lost in Translation event poster", cap: "the event" },
-              { src: img("posters/design-to-code.jpg"), alt: "Design-to-code challenge poster", cap: "the challenge" },
-              { src: img("posters/designers-meet-developers.jpg"), alt: "Designers, meet developers poster", cap: "who it's for" },
+              { src: img("posters/lost-in-translation.jpg"), alt: "Lost in Translation event poster" },
+              { src: img("posters/design-to-code.jpg"), alt: "Design-to-code challenge poster" },
+              { src: img("posters/designers-meet-developers.jpg"), alt: "Designers, meet developers poster" },
             ],
           },
           {
-            name: "extra posts", year: "fall 2026",
+            name: "extra posts",
             line: "a workshop poster, the month at a glance, and the post that introduced the new e-board.",
-            tags: ["event", "calendar"],
             accent: "#d6c4f5",
             gallery: [
-              { src: img("posters/linkedin-clinic.jpg"), alt: "Portfolio and LinkedIn clinic poster", cap: "portfolio + linkedin clinic" },
-              { src: img("umass/november.jpg"), alt: "November events calendar post", cap: "november, at a glance" },
-              { src: img("umass/e-board.jpg"), alt: "Meet our new e-board post", cap: "meet the e-board" },
+              { src: img("posters/linkedin-clinic.jpg"), alt: "Portfolio and LinkedIn clinic poster" },
+              { src: img("umass/november.jpg"), alt: "November events calendar post" },
+              { src: img("umass/e-board.jpg"), alt: "Meet our new e-board post" },
             ],
           },
         ],
       },
       {
-        key: "reel", label: "motion", title: "a reel for an event that doesn't exist", split: true,
+        key: "reel", title: "a reel for an event that doesn't exist", split: true,
         lead: "for my umass design application, i made a short promo reel for a made-up event.",
         video: { src: "assets/video/umass/event-reel.mp4", cap: "event promo reel · made for my application" },
       },
       {
-        key: "recaps", label: "recaps", title: "after the event",
+        key: "recaps", title: "after the event",
         lead: "day-of stories, then a recap carousel once it's over.",
         polaroids: [
           { src: img("umass/photo-whiteboard-title.jpg"), alt: "UMass Design drawn in bubble letters on a whiteboard" },

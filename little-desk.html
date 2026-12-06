@@ -73,12 +73,14 @@
           </div>
         </div>
         <div class="wrap">
-          <dl class="cs__meta" data-reveal="240" style="--d: 240ms;">
-            <div><dt class="mono">role</dt><dd>design and development</dd></div>
-            <div><dt class="mono">timeline</dt><dd>built through november 2026, three versions in. out in december.</dd></div>
-            <div><dt class="mono">tools</dt><dd>electron · react · three.js · typescript</dd></div>
-          </dl>
-          <p class="cs__status" data-reveal="280" style="--d: 280ms;"><span class="cs__status-tag mono">status</span>out now on itch.io. free, for windows.</p>
+          
+        <dl class="char cs__facts mono" data-reveal="200" style="--d: 200ms;">
+          <div><dt>role</dt><dd>design and development</dd></div>
+          
+          <div><dt>timeline</dt><dd>built through november 2026, three versions in. out in december.</dd></div>
+          <div><dt>tools</dt><dd>electron · react · three.js · typescript</dd></div>
+          <div><dt>status</dt><dd>out now on itch.io. free, for windows.</dd></div>
+        </dl>
           <p class="cs__links" data-reveal="300" style="--d: 300ms;"><a class="btn btn--fill" href="https://mrlmegan.itch.io/the-little-desk" target="_blank" rel="noopener noreferrer">download for windows <span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
         </div>
       </header>
@@ -86,7 +88,6 @@
       
     <section class="dk-sec" id="s-desk" aria-labelledby="s-desk-h">
       <div class="wrap dk-sec__head" data-reveal="">
-        <p class="dk-n mono">00 / the desk</p>
         <h2 class="cs__sh" id="s-desk-h">everything on it does one thing</h2>
         <p class="dk-lead">hover around. each object is one feature, and it tells you what it does, not what it is. that's how the app works too.</p>
       </div>
@@ -103,24 +104,18 @@
               <button class="dk-spot" type="button" data-spot="lamp" data-act="lamp" style="left:69%;top:21%;width:26%;height:16%" aria-label="lamp: lights off"><span class="dk-say mono" aria-hidden="true">lights off</span></button>
               <button class="dk-spot" type="button" data-spot="window" data-act="sky" style="left:27%;top:1%;width:41%;height:29%" aria-label="window: make it day"><span class="dk-say mono" aria-hidden="true">make it day</span></button>
           </div>
-          <figcaption class="dk-cap mono"><span class="dk-cap__dot"></span><span data-readout="">10:00p · the window follows your real clock</span></figcaption>
-        </figure>
-        
-        <figure class="dk-film wrap" data-reveal="">
-          <p class="dk-film__k mono">or watch a minute of it</p>
-          <video src="assets/img/little-desk/demo.mp4" poster="assets/img/little-desk/desk-night.png" controls="" muted="" playsinline="" preload="metadata" width="1280" height="800" aria-label="A screen recording of the little desk: looking around the room and opening each object"></video>
         </figure>
     </section>
 
       
     <section class="dk-sec" id="s-computer" aria-labelledby="s-computer-h">
       <div class="wrap dk-sec__head" data-reveal="">
-        <p class="dk-n mono">01 / the computer</p>
         <h2 class="cs__sh" id="s-computer-h">planners ask too much</h2>
         
       </div>
       
-        <div class="dk-crt wrap" data-reveal="">
+        <div class="dk-row wrap">
+        <div class="dk-crt" data-reveal="">
           <div class="dk-crt__glass">
             <p class="dk-crt__file mono">&gt; why_another_planner.txt</p>
             <p>every planner i tried wanted something from me: categories, priorities, a rating after every session. i'd set one up on sunday and stop opening it by wednesday.</p>
@@ -128,21 +123,21 @@
             <p class="dk-crt__file mono" aria-hidden="true">&gt; <span class="dk-caret"></span></p>
           </div>
         </div>
-        <figure class="dk-shot wrap" data-reveal="">
+        <figure class="dk-shot" data-reveal="120" style="--d: 120ms;">
           <img src="assets/img/little-desk/whats-next.png" alt="The computer's screen up close: reading, chapter 7 is next, with a start button and four more things coming up" width="1280" height="800" loading="lazy" data-zoom="assets/img/little-desk/whats-next.png" data-alt="The computer's screen up close: reading, chapter 7 is next, with a start button and four more things coming up">
           <figcaption class="mono">lean in to the computer: one thing to do next, and what's after it.</figcaption>
         </figure>
+        </div>
     </section>
 
       
     <section class="dk-sec" id="s-calendar" aria-labelledby="s-calendar-h">
       <div class="wrap dk-sec__head" data-reveal="">
-        <p class="dk-n mono">02 / the calendar</p>
         <h2 class="cs__sh" id="s-calendar-h">you say when you're free, it plans the rest</h2>
         <p class="dk-lead">the week is drawn on the calendar's own paper. miss a session, and everything after it shuffles to make room.</p>
       </div>
       
-        <div class="dk-week wrap" data-reveal="">
+        <div class="dk-row dk-week wrap" data-reveal="">
           <div class="dk-paper">
             <div class="dk-paper__rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
             <p class="dk-paper__month">dec 1 – 5 · evenings</p>
@@ -155,71 +150,59 @@
             </div>
           </div>
           <div class="dk-week__side">
+            <ul class="cs__list"><li>you add what's due and when you're free. those hours are the only ones it plans in.</li><li>work is split into 20 to 90 minute sessions, never more than four hours in a day.</li><li>it starts early enough to leave a margin, and the margin shrinks as it gets to know you.</li><li>if something won't fit, it says so once, early, not the night before.</li><li>in the app, drag a session to move it, or click an empty time to add something.</li></ul>
+            <p class="dk-week__log mono" aria-live="polite"></p>
             <button class="btn btn--fill dk-skip" type="button">skip tuesday's session</button>
-            <p class="dk-week__log mono" aria-live="polite">a normal week. nothing's moved.</p>
-            <ul class="cs__list"><li>you add what's due and when you're free. those hours are the only ones it plans in.</li><li>work is split into 20 to 90 minute sessions, never more than four hours in a day.</li><li>it starts early enough to leave a margin, and the margin shrinks as it gets to know you.</li><li>if something won't fit, it says so once, early, not the night before.</li></ul>
           </div>
         </div>
-        <figure class="dk-shot wrap" data-reveal="">
-          <img src="assets/img/little-desk/planner.png" alt="The week planner drawn on the calendar's paper, with coloured study sessions spread through the week" width="1280" height="800" loading="lazy" data-zoom="assets/img/little-desk/planner.png" data-alt="The week planner drawn on the calendar's paper, with coloured study sessions spread through the week">
-          <figcaption class="mono">the real thing: drag a session to move it, or click an empty time to add something, to the minute, with repeats.</figcaption>
-        </figure>
     </section>
 
       
     <section class="dk-sec" id="s-clock" aria-labelledby="s-clock-h">
       <div class="wrap dk-sec__head" data-reveal="">
-        <p class="dk-n mono">03 / the clock</p>
         <h2 class="cs__sh" id="s-clock-h">it learns by watching, not asking</h2>
         <p class="dk-lead">the clock is the focus timer. every session it times is a little data, and the plan quietly bends to it.</p>
       </div>
       
-        <div class="dk-learn wrap">
-          <figure class="dk-shot dk-shot--tight" data-reveal="">
+        <div class="dk-row wrap">
+          <figure class="dk-shot" data-reveal="">
             <img src="assets/img/little-desk/timer.png" alt="The desk clock up close, set to a 30 minute focus timer, with a paper tag to pick the task and length" width="1280" height="800" loading="lazy" data-zoom="assets/img/little-desk/timer.png" data-alt="The desk clock up close, set to a 30 minute focus timer, with a paper tag to pick the task and length">
           </figure>
           <div class="dk-est" data-reveal="120" style="--d: 120ms;">
-            <p class="dk-est__task mono">math pset · every week · you guessed <b>60 min</b></p>
-            <p class="dk-est__label mono">next week it plans</p>
+            <p class="dk-est__task mono">you guessed <b>60 min</b></p>
             <p class="dk-est__big"><span data-est="">72</span><small>min</small></p>
             <p class="dk-est__why mono" data-why="" aria-live="polite">your guess, plus a little extra</p>
-            <ol class="dk-est__weeks mono" data-weeks="" aria-label="how long each week really took"></ol>
+            <ol class="dk-est__weeks mono" data-weeks="" aria-label="how long each week really took"><li class="is-empty"><b></b><span>wk 1</span></li><li class="is-empty"><b></b><span>wk 2</span></li><li class="is-empty"><b></b><span>wk 3</span></li><li class="is-empty"><b></b><span>wk 4</span></li><li class="is-empty"><b></b><span>wk 5</span></li><li class="is-empty"><b></b><span>wk 6</span></li><li class="is-empty"><b></b><span>wk 7</span></li><li class="is-empty"><b></b><span>wk 8</span></li></ol>
             <div class="dk-est__btns">
               <button class="btn btn--fill" type="button" data-do="">do this week's pset</button>
               <button class="btn" type="button" data-reset="" hidden="">start over</button>
             </div>
-            <p class="dk-est__src mono">the same maths as the app: a recency-weighted median, pulled toward your guess until there's enough history to trust.</p>
           </div>
         </div>
-        <ul class="dk-tags wrap" data-reveal="">
-          <li><b>how long things take</b>repeating work follows its own history. one-offs borrow your overall ratio of real time to guessed time.</li>
-          <li><b>when you show up</b>hours when you actually start sessions are gently preferred next time.</li>
-          <li><b>how long your breaks are</b>the gap between back-to-back sessions matches the one you really take.</li>
-          <li><b>none of it is shown back</b>no stats page, no streaks, nothing to rate. it just plans a little better.</li>
-        </ul>
+        <div class="cs__body dk-more wrap" data-reveal="">
+          <ul class="cs__list"><li>one-off tasks borrow your overall ratio of real time to guessed time.</li><li>the hours you actually start at are preferred next time, and breaks match the ones you really take.</li><li>none of it is shown back to you: no stats, no streaks, nothing to rate.</li></ul>
+        </div>
     </section>
 
       
     <section class="dk-sec" id="s-notebook" aria-labelledby="s-notebook-h">
       <div class="wrap dk-sec__head" data-reveal="">
-        <p class="dk-n mono">04 / the notebook</p>
         <h2 class="cs__sh" id="s-notebook-h">it took three tries to sit down</h2>
         <p class="dk-lead">each version kept what worked and dropped what didn't. the look moved closer to a game, and the planning asked for less.</p>
       </div>
       
         <div class="dk-vers wrap" data-reveal="">
           <div class="dk-vers__tabs" role="tablist" aria-label="versions">
-            <button type="button" role="tab" id="dk-tab-0" aria-controls="dk-ver-0" aria-selected="true" tabindex="0">v1</button><button type="button" role="tab" id="dk-tab-1" aria-controls="dk-ver-1" aria-selected="false" tabindex="-1">in between</button><button type="button" role="tab" id="dk-tab-2" aria-controls="dk-ver-2" aria-selected="false" tabindex="-1">v2 · shipped</button>
+            <button type="button" role="tab" id="dk-tab-0" aria-controls="dk-ver-0" aria-selected="true" tabindex="0">v1</button><button type="button" role="tab" id="dk-tab-1" aria-controls="dk-ver-1" aria-selected="false" tabindex="-1">in between</button><button type="button" role="tab" id="dk-tab-2" aria-controls="dk-ver-2" aria-selected="false" tabindex="-1">v2</button>
           </div>
           
             <div class="dk-ver" role="tabpanel" id="dk-ver-0" aria-labelledby="dk-tab-0">
               <div class="dk-ver__shots">
-                <figure><img src="assets/img/little-desk/v1-desk.png" alt="Version one: a flat painted desk at night with a computer, a lamp, a wall calendar and a sleeping cat" width="1280" height="800" loading="lazy" data-zoom="assets/img/little-desk/v1-desk.png" data-alt="Version one: a flat painted desk at night with a computer, a lamp, a wall calendar and a sleeping cat"><figcaption class="mono">the desk</figcaption></figure>
-                <figure><img src="assets/img/little-desk/v1-calendar.png" alt="Version one's calendar: a full-screen planner with tabs, a day, week and month switch and a back-to-desk link" width="1280" height="800" loading="lazy" data-zoom="assets/img/little-desk/v1-calendar.png" data-alt="Version one's calendar: a full-screen planner with tabs, a day, week and month switch and a back-to-desk link"><figcaption class="mono">the calendar, opened</figcaption></figure>
+                <figure><img src="assets/img/little-desk/v1-desk.png" alt="Version one: a flat painted desk at night with a computer, a lamp, a wall calendar and a sleeping cat" width="1280" height="800" loading="lazy" data-zoom="assets/img/little-desk/v1-desk.png" data-alt="Version one: a flat painted desk at night with a computer, a lamp, a wall calendar and a sleeping cat"></figure>
+                <figure><img src="assets/img/little-desk/v1-calendar.png" alt="Version one's calendar: a full-screen planner with tabs, a day, week and month switch and a back-to-desk link" width="1280" height="800" loading="lazy" data-zoom="assets/img/little-desk/v1-calendar.png" data-alt="Version one's calendar: a full-screen planner with tabs, a day, week and month switch and a back-to-desk link"></figure>
               </div>
               
               <div class="dk-ver__note">
-                <p class="dk-ver__name script">a picture of a desk</p>
                 <div class="dk-ver__cols">
                   <div><p class="dk-ver__k mono">design</p><p>a flat, painted 2d desk with no motion. you clicked each object with your normal cursor, and its pop-up covered the entire screen, with tabs across the top like any other app.</p></div>
                   <div><p class="dk-ver__k mono">logic</p><p>it was doing too much. you blocked out your committed times first, then scheduled around them and added your tasks on top. asking for that much forced the ui to be cluttered, and it went against the whole idea of the app: don't ask too much of the person using it.</p></div>
@@ -228,18 +211,14 @@
             </div>
             <div class="dk-ver" role="tabpanel" id="dk-ver-1" aria-labelledby="dk-tab-1" hidden="">
               <div class="dk-ver__shots">
-                <figure><img src="assets/img/little-desk/mid-desk.png" alt="The in-between version: a 3D lamp-lit desk seen from the side, with a banker's lamp, a flip calendar and a cat" width="1280" height="800" loading="lazy" data-zoom="assets/img/little-desk/mid-desk.png" data-alt="The in-between version: a 3D lamp-lit desk seen from the side, with a banker's lamp, a flip calendar and a cat"><figcaption class="mono">the desk</figcaption></figure>
-                <figure><img src="assets/img/little-desk/mid-calendar.png" alt="The in-between version's calendar: a floating paper window over a blurred room, with a week grid, a today list and a sticky note" width="1280" height="800" loading="lazy" data-zoom="assets/img/little-desk/mid-calendar.png" data-alt="The in-between version's calendar: a floating paper window over a blurred room, with a week grid, a today list and a sticky note"><figcaption class="mono">the calendar, opened</figcaption></figure>
+                <figure><img src="assets/img/little-desk/mid-desk.png" alt="The in-between version: a 3D lamp-lit desk seen from the side, with a banker's lamp, a flip calendar and a cat" width="1280" height="800" loading="lazy" data-zoom="assets/img/little-desk/mid-desk.png" data-alt="The in-between version: a 3D lamp-lit desk seen from the side, with a banker's lamp, a flip calendar and a cat"></figure>
+                <figure><img src="assets/img/little-desk/mid-calendar.png" alt="The in-between version's calendar: a floating paper window over a blurred room, with a week grid, a today list and a sticky note" width="1280" height="800" loading="lazy" data-zoom="assets/img/little-desk/mid-calendar.png" data-alt="The in-between version's calendar: a floating paper window over a blurred room, with a week grid, a today list and a sticky note"></figure>
               </div>
               
-              <div class="dk-ver__more">
-                <p class="dk-ver__k mono">the simpler pop-ups</p>
-                <div class="dk-ver__row">
-                  <figure><img src="assets/img/little-desk/mid-computer.png" alt="The in-between version's computer window: what's now, today's plan and what's due soon" width="1280" height="800" loading="lazy" data-zoom="assets/img/little-desk/mid-computer.png" data-alt="The in-between version's computer window: what's now, today's plan and what's due soon"><figcaption class="mono">the computer</figcaption></figure><figure><img src="assets/img/little-desk/mid-clock.png" alt="The in-between version's clock: a large pixel clock with a focus for 30 min button" width="1280" height="800" loading="lazy" data-zoom="assets/img/little-desk/mid-clock.png" data-alt="The in-between version's clock: a large pixel clock with a focus for 30 min button"><figcaption class="mono">the clock</figcaption></figure><figure><img src="assets/img/little-desk/mid-task.png" alt="The in-between version's new task sheet: assignment or exam, a due day, and a rough guess of how long" width="1280" height="800" loading="lazy" data-zoom="assets/img/little-desk/mid-task.png" data-alt="The in-between version's new task sheet: assignment or exam, a due day, and a rough guess of how long"><figcaption class="mono">a new task</figcaption></figure><figure><img src="assets/img/little-desk/mid-free.png" alt="The in-between version's free time sheet: weekdays 6:30 to 10p and weekend afternoons" width="1280" height="800" loading="lazy" data-zoom="assets/img/little-desk/mid-free.png" data-alt="The in-between version's free time sheet: weekdays 6:30 to 10p and weekend afternoons"><figcaption class="mono">when you're free</figcaption></figure>
-                </div>
+              <div class="dk-ver__more dk-ver__row">
+                <figure><img src="assets/img/little-desk/mid-computer.png" alt="The in-between version's computer window: what's now, today's plan and what's due soon" width="1280" height="800" loading="lazy" data-zoom="assets/img/little-desk/mid-computer.png" data-alt="The in-between version's computer window: what's now, today's plan and what's due soon"></figure><figure><img src="assets/img/little-desk/mid-clock.png" alt="The in-between version's clock: a large pixel clock with a focus for 30 min button" width="1280" height="800" loading="lazy" data-zoom="assets/img/little-desk/mid-clock.png" data-alt="The in-between version's clock: a large pixel clock with a focus for 30 min button"></figure><figure><img src="assets/img/little-desk/mid-task.png" alt="The in-between version's new task sheet: assignment or exam, a due day, and a rough guess of how long" width="1280" height="800" loading="lazy" data-zoom="assets/img/little-desk/mid-task.png" data-alt="The in-between version's new task sheet: assignment or exam, a due day, and a rough guess of how long"></figure><figure><img src="assets/img/little-desk/mid-free.png" alt="The in-between version's free time sheet: weekdays 6:30 to 10p and weekend afternoons" width="1280" height="800" loading="lazy" data-zoom="assets/img/little-desk/mid-free.png" data-alt="The in-between version's free time sheet: weekdays 6:30 to 10p and weekend afternoons"></figure>
               </div>
               <div class="dk-ver__note">
-                <p class="dk-ver__name script">a room with windows</p>
                 <div class="dk-ver__cols">
                   <div><p class="dk-ver__k mono">design</p><p>i wanted a real 3d atmosphere, so the room went 3d, and the pop-ups got much simpler, which i liked. but the room looked off: it wasn't angled nicely, and the cat was too complicated to make and looked weird. the ui also didn't fit the room yet, so its design had to change.</p></div>
                   <div><p class="dk-ver__k mono">logic</p><p>scaled way down, and focused on students. it only asks for assignment deadlines and exam dates, and instead of your entire schedule, just when you're free.</p></div>
@@ -248,12 +227,11 @@
             </div>
             <div class="dk-ver" role="tabpanel" id="dk-ver-2" aria-labelledby="dk-tab-2" hidden="">
               <div class="dk-ver__shots">
-                <figure><img src="assets/img/little-desk/desk-night.png" alt="The shipped version: sitting at the desk in first person at night" width="1280" height="800" loading="lazy" data-zoom="assets/img/little-desk/desk-night.png" data-alt="The shipped version: sitting at the desk in first person at night"><figcaption class="mono">the desk</figcaption></figure>
-                <figure><img src="assets/img/little-desk/planner.png" alt="The shipped version's calendar: the week drawn straight onto the calendar's paper" width="1280" height="800" loading="lazy" data-zoom="assets/img/little-desk/planner.png" data-alt="The shipped version's calendar: the week drawn straight onto the calendar's paper"><figcaption class="mono">the calendar, opened</figcaption></figure>
+                <figure><img src="assets/img/little-desk/desk-night.png" alt="The shipped version: sitting at the desk in first person at night" width="1280" height="800" loading="lazy" data-zoom="assets/img/little-desk/desk-night.png" data-alt="The shipped version: sitting at the desk in first person at night"></figure>
+                <figure><img src="assets/img/little-desk/planner.png" alt="The shipped version's calendar: the week drawn straight onto the calendar's paper" width="1280" height="800" loading="lazy" data-zoom="assets/img/little-desk/planner.png" data-alt="The shipped version's calendar: the week drawn straight onto the calendar's paper"></figure>
               </div>
               
               <div class="dk-ver__note">
-                <p class="dk-ver__name script">a desk you sit at</p>
                 <div class="dk-ver__cols">
                   <div><p class="dk-ver__k mono">design</p><p>i changed the system almost entirely. everything is 3d, from a new perspective: you sit at the desk, and the screen isn't static anymore, so you move your cursor to look around. leaning in to an object moves the camera and softens the room with a focus blur. every pop-up follows the game's style now, like the week drawn on the calendar's own paper.</p></div>
                   <div><p class="dk-ver__k mono">logic</p><p>the same small set of questions, with new ways to use them: click a free time on the calendar to add something right there, and the radio plays music now, not only rain.</p></div>
@@ -266,56 +244,46 @@
       
     <section class="dk-sec" id="s-under" aria-labelledby="s-under-h">
       <div class="wrap dk-sec__head" data-reveal="">
-        <p class="dk-n mono">05 / under the desk</p>
         <h2 class="cs__sh" id="s-under-h">real pixels, drawn in code</h2>
         <p class="dk-lead">no sprites and no image files in the room. every surface is painted at runtime, then rendered small and scaled up.</p>
       </div>
       
-        <figure class="dk-res wrap" data-reveal="">
+        <div class="dk-row wrap">
+        <figure class="dk-res" data-reveal="">
           <div class="dk-res__stage" data-size="screen">
-            <img src="assets/img/little-desk/desk-night.png" alt="The desk at night, shown at the size it is actually rendered" width="1280" height="800" loading="lazy">
+            <img src="assets/img/little-desk/desk-day.png" alt="The desk by day, shown at the size it is actually rendered" width="1280" height="800" loading="lazy">
             <span class="dk-res__w mono" aria-hidden="true">320 px</span>
             <span class="dk-res__h mono" aria-hidden="true">200 px</span>
           </div>
           <figcaption class="dk-res__bar">
-            <span class="mono">size</span>
             <button class="btn" type="button" data-size-btn="screen" aria-pressed="true">on your screen</button>
             <button class="btn" type="button" data-size-btn="real" aria-pressed="false">what it really draws</button>
           </figcaption>
         </figure>
-        <div class="cs__body wrap" data-reveal="">
+        <div class="cs__body" data-reveal="120" style="--d: 120ms;">
           <ul class="cs__list"><li>the room renders at a quarter of the window's size, then scales up with nearest-neighbour filtering, so the pixels are real, not a filter on top.</li><li>every face is painted in code on a small canvas: the computer's screen, the clock's digits, the calendar page and the radio's display. they redraw with your real plan.</li><li>an outline pass makes whatever you're looking at glow, the way the desk above lights up under your cursor.</li><li>static furniture is merged into a handful of meshes, and the frame rate halves while you sit still in front of something.</li><li>the scheduler is plain typescript with no interface code in it, so it's tested on its own with vitest.</li><li>electron holds the mouse while you look around, like a game. esc always gives it back.</li></ul>
         </div>
-        <figure class="snip wrap" data-reveal="">
-          <figcaption class="snip__bar mono"><i></i><i></i><i></i><span>src/engine/estimate.ts, the clock's maths</span></figcaption>
-          <pre class="mono"><code>// repeating work: its own history takes over from the guess as weeks pass
-const weights = history.map((_, i) =&gt; Math.pow(0.8, i))
-const hist = weightedMedian(history.map((h) =&gt; h.actualMin), weights)
-const blended = (n * hist + PRIOR_WEIGHT * item.guessMin) / (n + PRIOR_WEIGHT)
-// the margin fades as the history grows: data is more trustworthy than a guess
-planned = blended * (1 + (margin * PRIOR_WEIGHT) / (n + PRIOR_WEIGHT))</code></pre>
-        </figure>
+        </div>
     </section>
 
       
     <section class="dk-sec" id="s-out" aria-labelledby="s-out-h">
       <div class="wrap dk-sec__head" data-reveal="">
-        <p class="dk-n mono">06 / lights out</p>
         <h2 class="cs__sh" id="s-out-h">out now on itch.io</h2>
         <p class="dk-lead">it's free for windows on itch.io. pull up a chair.</p>
       </div>
       
+        
+        <figure class="dk-film wrap" data-reveal="">
+          <video src="assets/img/little-desk/demo.mp4" poster="assets/img/little-desk/desk-night.png" controls="" muted="" playsinline="" preload="metadata" width="1280" height="800" aria-label="A screen recording of the little desk: looking around the room and opening each object"></video>
+        </figure>
         <div class="wrap dk-out" data-reveal="">
           <p class="cs__links"><a class="btn btn--fill" href="https://mrlmegan.itch.io/the-little-desk" target="_blank" rel="noopener noreferrer">download for windows <span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
-          <button class="dk-off mono" type="button" aria-pressed="false">
-            <span class="dk-off__sw" aria-hidden="true"><i></i></span><span data-off-label="">turn the lamp off</span>
-          </button>
-          <p class="dk-night script" aria-live="polite"></p>
         </div>
     </section>
 
       <a class="cs__next wrap" href="portfolio.html" data-reveal="">
-        <span><small class="mono">next project</small><strong>this portfolio</strong></span>
+        <strong>this portfolio</strong>
         <span class="cs__arrow" aria-hidden="true">&gt;</span>
       </a>
     </article><!--/pre--></div>

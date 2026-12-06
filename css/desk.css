@@ -63,20 +63,27 @@
 .dk-hint__arrow { flex: none; width: 44px; height: 30px; fill: none; stroke: var(--pink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .dk.was-pulled .dk-hint { opacity: 0; }
 
-.dk .cs__meta { margin-top: 40px; }
+.dk .cs__facts { margin-top: 40px; }
 
 /* ---------- sections ---------- */
 .dk-sec { padding-block: clamp(96px, 12vw, 160px); scroll-margin-top: var(--nav-h); }
 .dk-sec > * + * { margin-top: var(--sp-7); }
 .dk-sec__head > * + * { margin-top: var(--sp-4); }
-.dk-n { font-size: var(--fs-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
 .dk-lead { font-size: clamp(17px, 1.5vw, 19px); line-height: 1.6; color: var(--txt-soft); max-width: 58ch; }
 
-.dk-shot { max-width: calc(1040px + 2 * var(--gutter)); }
+/* every two-part row on the page shares one split, on the page's own edges */
+.dk-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-7); align-items: stretch; }
+/* a picture in a row fills its half, so the two halves end level */
+.dk-row > .dk-shot { display: flex; flex-direction: column; }
+.dk-row > .dk-shot img { flex: 1 1 auto; min-height: 0; object-fit: cover; }
+.dk-row > .dk-crt { display: flex; }
+.dk-row > .dk-crt .dk-crt__glass { flex: 1; }
+.dk .dk-row .cs__list { display: grid; columns: auto; }
+.dk .dk-row .cs__list li { margin: 0; }
 .dk-shot img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); image-rendering: pixelated; }
 .dk-shot figcaption { margin-top: var(--sp-3); font-size: var(--fs-xs); color: var(--mut); }
 
-/* ---------- 00 · the desk ---------- */
+/* ---------- the desk ---------- */
 .dk-room__frame {
   position: relative; aspect-ratio: 1280 / 800; border-radius: 4px; overflow: hidden;
   box-shadow: 0 0 0 4px #000, 0 0 0 7px var(--lamp), 0 30px 120px rgba(255, 179, 92, 0.16);
@@ -97,16 +104,13 @@
   font-size: 12px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s;
 }
 .dk-spot:hover .dk-say, .dk-spot:focus-visible .dk-say { opacity: 1; transform: translate(-50%, 0); }
-.dk-cap { display: flex; align-items: center; gap: 10px; margin-top: 18px; font-size: var(--fs-xs); color: var(--mut); }
-.dk-cap__dot { width: 7px; height: 7px; background: var(--pink); }
 
-/* ---------- 01 · the computer ---------- */
-.dk-crt { max-width: calc(920px + 2 * var(--gutter)); }
+/* ---------- the computer ---------- */
 .dk-crt__glass {
-  position: relative; padding: clamp(28px, 5vw, 60px); border-radius: 26px;
+  position: relative; margin: 17px; padding: clamp(24px, 3vw, 40px); border-radius: 26px;
   background: radial-gradient(ellipse at 50% 40%, #261b12, #120c08 85%);
   box-shadow: 0 0 0 14px #dccdaf, 0 0 0 17px #b49f7b, inset 0 0 90px rgba(0, 0, 0, 0.75), 0 40px 110px rgba(255, 179, 92, 0.12);
-  color: var(--amber); font-family: var(--mono); font-size: clamp(15px, 1.4vw, 18px); line-height: 1.75;
+  color: var(--amber); font-family: var(--mono); font-size: clamp(14px, 1.15vw, 16px); line-height: 1.75;
   text-shadow: 0 0 10px rgba(255, 179, 92, 0.35);
 }
 .dk-crt__glass::after {
@@ -118,8 +122,10 @@
 .dk-crt mark { background: rgba(255, 179, 92, 0.2); color: var(--bulb); padding: 0 4px; }
 .dk-caret { display: inline-block; width: 0.6em; height: 1.1em; vertical-align: -3px; background: var(--amber); animation: blink 1.1s steps(1) infinite; }
 
-/* ---------- 02 · the calendar ---------- */
-.dk-week { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--sp-7); align-items: start; }
+/* ---------- the calendar ---------- */
+.dk-week .dk-paper, .dk-week__side { margin-top: 13px; } /* room for the paper's rings; the notes start level with it */
+.dk-week__side { display: flex; flex-direction: column; align-items: flex-start; }
+.dk-week__side .dk-skip { margin-top: auto; } /* the button sits level with the paper's bottom edge */
 .dk-paper {
   position: relative; padding: 0 18px 16px; border-radius: 8px; color: var(--ink);
   background: radial-gradient(rgba(122, 82, 52, 0.18) 1px, transparent 1.5px) 0 0 / 13px 11px, var(--paper);
@@ -158,46 +164,45 @@
 .dk-grid.is-skipped .dk-ghost { opacity: 1; }
 .dk-due { position: absolute; bottom: 0; left: calc(34px + var(--d) * var(--col)); width: var(--col); padding: 0 4px; font: 10px/1.35 var(--mono); color: #a0301c; text-align: center; }
 .dk-week__side .btn { min-height: 44px; }
-.dk-week__log { min-height: 4.8em; margin: var(--sp-4) 0 var(--sp-5); font-size: 13px; line-height: 1.6; color: var(--amber); }
+.dk-week__side .cs__list { margin-bottom: var(--sp-5); }
+.dk-week__log { margin-bottom: var(--sp-4); font-size: 13px; line-height: 1.6; color: var(--amber); }
+.dk-week__log:empty { display: none; }
 
-/* ---------- 03 · the clock ---------- */
-.dk-learn { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--sp-7); align-items: center; }
-.dk-shot--tight { max-width: none; padding: 0; }
+/* ---------- the clock ---------- */
 .dk-est {
-  padding: 28px; border-radius: 14px; background: #160f0a; border: 1px solid rgba(255, 179, 92, 0.25);
+  display: flex; flex-direction: column; padding: 28px; border-radius: 14px; background: #160f0a; border: 1px solid rgba(255, 179, 92, 0.25);
   box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.6);
 }
 .dk-est__task { font-size: 13px; color: var(--mut); }
 .dk-est__task b { color: var(--txt-hi); font-weight: 500; }
-.dk-est__label { margin-top: 22px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
 .dk-est__big {
+  margin-top: 18px;
   font-family: var(--pixel); font-size: clamp(64px, 8vw, 104px); line-height: 1; color: var(--lamp);
   text-shadow: 0 0 24px rgba(255, 179, 92, 0.5); font-variant-numeric: tabular-nums;
 }
 .dk-est__big small { margin-left: 0.3em; font-size: 0.28em; color: var(--amber); }
 .dk-est__why { min-height: 1.6em; margin-top: 8px; font-size: 13px; color: var(--amber); }
-.dk-est__weeks { display: grid; gap: 6px; margin: 18px 0 0; padding: 0; list-style: none; font-size: 12px; }
-.dk-est__weeks li { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 10px; color: var(--mut); }
+.dk-est__weeks { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin: 18px 0 0; padding: 0; list-style: none; font-size: 11px; }
+.dk-est__weeks li { display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; gap: 4px; height: 76px; color: var(--mut); text-align: center; }
 .dk-est__weeks b {
-  width: calc(var(--w) * 1%); padding: 2px 8px; white-space: nowrap; font-weight: 400; color: var(--txt-hi);
-  background: rgba(255, 179, 92, 0.18); border-left: 2px solid var(--lamp);
+  display: flex; align-items: flex-start; justify-content: center; height: calc((var(--w) - 60) * 2px); padding-top: 2px;
+  font-weight: 400; color: var(--txt-hi); background: rgba(255, 179, 92, 0.18); border-top: 2px solid var(--lamp);
 }
-.dk-est__btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.dk-est__weeks .is-empty b { height: 2px; padding: 0; background: rgba(255, 255, 255, 0.08); border: 0; }
+.dk-est__btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 22px; } /* the buttons sit on the panel's floor */
 .dk-est__btns .btn { min-height: 44px; }
 .dk-est .btn:disabled { opacity: 0.55; pointer-events: none; }
-.dk-est__src { margin-top: 18px; font-size: 11px; line-height: 1.6; color: var(--dim); }
+.dk-est .btn[hidden] { display: none; }
+/* what else it learns: the site's usual list, under a line */
+.dk-more { padding-top: var(--sp-6); border-top: 1px solid var(--accent); }
+.dk .dk-more .cs__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5); columns: auto; max-width: none; }
+.dk .dk-more .cs__list li { margin: 0; }
 
-.dk-tags { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-4); list-style: none; }
-.dk-tags li { padding-top: var(--sp-4); border-top: 1px solid var(--accent); font-size: 14px; line-height: 1.6; color: var(--txt-soft); }
-.dk-tags b { display: block; margin-bottom: 6px; font-weight: 600; color: var(--txt-hi); }
-
-/* ---------- 04 · the notebook ---------- */
+/* ---------- the notebook ---------- */
 
 .dk [data-zoom] { cursor: zoom-in; }
 
-/* the screen recording under the desk */
-.dk-film { margin-top: var(--sp-8); }
-.dk-film__k { margin-bottom: 10px; font-size: 12px; color: var(--amber); }
+/* the screen recording, last thing before the download */
 .dk-film video { display: block; width: 100%; height: auto; border-radius: 10px; background: #000; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); }
 
 /* the three versions, flipped like tabbed notebook pages */
@@ -211,19 +216,15 @@
 .dk-ver { padding: 24px; border-radius: 0 12px 12px 12px; background: #f6eedc; color: #2f2a26; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); }
 .dk-ver__shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .dk-ver__shots img { display: block; width: 100%; height: auto; border-radius: 6px; image-rendering: pixelated; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); }
-.dk-ver__shots figcaption { margin-top: 8px; font-size: 11px; color: #6f6358; }
-.dk-ver__more { margin-top: 22px; }
+.dk-ver__more { margin-top: 18px; }
 .dk-ver__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .dk-ver__row img { display: block; width: 100%; height: auto; border-radius: 5px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22); }
-.dk-ver__row figcaption { margin-top: 6px; font-size: 11px; color: #6f6358; }
 .dk-ver__note { margin-top: 22px; padding-top: 18px; border-top: 1px dashed rgba(59, 42, 30, 0.3); }
-.dk-ver__name { font-size: 32px; line-height: 1.1; color: #a8336a; }
-.dk-ver__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 12px; }
+.dk-ver__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
 .dk-ver__k { margin-bottom: 6px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #a0301c; }
 .dk-ver__cols p:not(.dk-ver__k) { font-size: 15px; line-height: 1.65; }
 
-/* ---------- 05 · under the desk ---------- */
-.dk-res { max-width: calc(1040px + 2 * var(--gutter)); }
+/* ---------- under the desk ---------- */
 .dk-res__stage {
   position: relative; display: grid; place-items: center; aspect-ratio: 1280 / 800; border-radius: 10px;
   border: 1px solid rgba(169, 210, 242, 0.25);
@@ -237,21 +238,12 @@
 .dk-res__w { left: 50%; top: calc(50% - 100px - 24px); transform: translateX(-50%); }
 .dk-res__h { left: calc(50% + 160px + 12px); top: 50%; transform: translateY(-50%); }
 .dk-res__stage[data-size="real"] :is(.dk-res__w, .dk-res__h) { opacity: 1; transition-delay: 0.5s; }
-.dk-res__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: var(--sp-4); }
-.dk-res__bar > span { font-size: var(--fs-xs); color: var(--mut); }
+.dk-res__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: var(--sp-4); }
 .dk-res__bar .btn[aria-pressed="true"] { background: var(--pink); color: #161616; }
-.dk .snip { max-width: calc(1040px + 2 * var(--gutter)); }
 
-/* ---------- 06 · lights out ---------- */
+/* ---------- the end ---------- */
 .dk-out { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-5); }
 .dk-out .cs__links { margin-top: 0; }
-.dk-off { display: inline-flex; align-items: center; gap: 12px; padding: 6px 0; border: 0; background: none; color: var(--txt); font-size: 13px; cursor: pointer; }
-.dk-off:focus-visible { outline: 2px solid var(--pink); outline-offset: 4px; border-radius: 4px; }
-.dk-off__sw { position: relative; width: 44px; height: 24px; border-radius: 12px; background: rgba(255, 255, 255, 0.16); transition: background 0.3s; }
-.dk-off__sw i { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform 0.3s var(--ease); }
-.dk.is-lit .dk-off__sw { background: var(--lamp); }
-.dk.is-lit .dk-off__sw i { transform: translateX(20px); }
-.dk-night { min-height: 1.2em; font-size: 48px; line-height: 1.2; }
 /* with the lamp off, the edges of the room go dark */
 .dk::after {
   content: ""; position: fixed; inset: 0; z-index: 5; pointer-events: none;
@@ -262,8 +254,8 @@
 
 /* ---------- smaller screens ---------- */
 @media (max-width: 1024px) {
-  .dk-week, .dk-learn { grid-template-columns: minmax(0, 1fr); }
-  .dk-tags { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dk-row { grid-template-columns: minmax(0, 1fr); }
+  .dk .dk-more .cs__list { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
   .dk { --ppm: 1px; }
@@ -279,7 +271,6 @@
   .dk-grid__day, .dk-due { left: calc(28px + var(--d) * var(--col)); }
   .dk-grid__day { font-size: 11px; }
   .dk-due { font-size: 9px; }
-  .dk-tags { grid-template-columns: minmax(0, 1fr); }
   .dk-ver { padding: 14px; }
   .dk-ver__shots, .dk-ver__cols { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .dk-ver__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }

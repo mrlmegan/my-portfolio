@@ -1,8 +1,8 @@
-// architectural grid background + snapping coordinate cursor.
+// architectural grid background + snapping cursor.
 // - faint charcoal drafting grid pinned to the window
 // - lines near the pointer glow
 // - on mouse/trackpad, the system cursor is hidden and replaced by a marker
-//   that snaps to the nearest grid point, with guide lines and an X/Y readout
+//   that snaps to the nearest grid point, with guide lines
 
 const CFG = {
   cell: 28,
@@ -125,11 +125,6 @@ export function initGrid() {
     // exact pointer, so clicks stay precise
     octx.fillStyle = col(0.95 * m.a);
     octx.fillRect(Math.round(m.x) - 1, Math.round(m.y) - 1, 2, 2);
-
-    const pad = (n) => String(Math.round(n / CFG.cell)).padStart(3, "0");
-    octx.font = "10px 'JetBrains Mono', ui-monospace, monospace";
-    octx.fillStyle = col(0.6 * m.a);
-    octx.fillText(`X${pad(m.sx)}  Y${pad(m.sy)}`, sx + 12, sy - 10);
   }
 
   function loop() {
