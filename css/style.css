@@ -540,6 +540,8 @@ body::after {
 /* sections: a big statement first, then the detail. one idea per screen. */
 .cs__sec { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: clamp(72px, 10vw, 120px); scroll-margin-top: 0; }
 .cs__sec > * + * { margin-top: var(--sp-7); }
+/* words and small figures take their own height; below desktop the device pair does too */
+.cs__sec--fit { min-height: 0; padding-block: clamp(64px, 8vw, 104px); }
 /* flex sections shrink-wrap centred children; keep every block on the page grid */
 .cs__sec > *, .screen > * { width: 100%; }
 .cs__sec-head { max-width: var(--wrap); }
@@ -1014,6 +1016,7 @@ body::after {
 }
 @media (max-width: 1024px) {
   .pola, .scrap { padding-inline: 10px; }
+  .cs__sec--fit-sm { min-height: 0; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {

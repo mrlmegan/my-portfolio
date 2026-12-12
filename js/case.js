@@ -138,6 +138,10 @@ function section(w, s) {
       </div>`,
   };
   const keys = [...new Set(Object.keys(s).map((k) => (k === "points" || k === "lists" ? "body" : k)))].filter((k) => BLOCKS[k]);
+  // words and small figures take their own height; big pieces keep a screen each
+  const FIT = ["body", "stats", "steps", "wip", "weights", "pages"];
+  const fit = keys.every((k) => FIT.includes(k)) ? " cs__sec--fit"
+    : keys.every((k) => FIT.includes(k) || k === "devices") ? " cs__sec--fit-sm" : "";
   const head = `
       <header class="cs__sec-head wrap" data-reveal>
         ${s.label ? `<p class="cs__n mono">${s.label}</p>` : ""}
@@ -151,7 +155,7 @@ function section(w, s) {
     const piece = keys.filter((k) => k !== "body" && k !== "stats" && !full.includes(k)).map((k) => BLOCKS[k]()).join("");
     if (s.split === "below") {
       return `
-    <section class="cs__sec" id="${id}" aria-labelledby="${id}-h">${head}
+    <section class="cs__sec${fit}" id="${id}" aria-labelledby="${id}-h">${head}
       ${full.map((k) => BLOCKS[k]()).join("")}
       <div class="split split--below wrap">
         <div class="split__words">${unwrap(words)}</div>
@@ -160,7 +164,7 @@ function section(w, s) {
     </section>`;
     }
     return `
-    <section class="cs__sec" id="${id}" aria-labelledby="${id}-h">
+    <section class="cs__sec${fit}" id="${id}" aria-labelledby="${id}-h">
       <div class="split wrap">
         <div class="split__words">${unwrap(head + words)}</div>
         <div class="split__piece">${unwrap(piece)}</div>
@@ -168,7 +172,7 @@ function section(w, s) {
     </section>`;
   }
   return `
-    <section class="cs__sec" id="${id}" aria-labelledby="${id}-h">${head}
+    <section class="cs__sec${fit}" id="${id}" aria-labelledby="${id}-h">${head}
       ${keys.map((k) => BLOCKS[k]()).join("")}
     </section>`;
 }
