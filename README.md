@@ -20,7 +20,7 @@ js/grid.js        canvas grid background + snapping coordinate cursor
 js/nav.js         nav that hides on scroll down, returns on scroll up
 js/footer.js      contact footer
 js/data.js        every project: copy, images, stats, case study sections
-js/home.js        featured cards, the about collage, sprite and tool logos
+js/home.js        featured cards, the about collage and the sprite
 js/sprite.js      the 1P pixel character
 js/icons.js       tool logos as outlines (simple icons)
 js/works.js       dev and design listing pages

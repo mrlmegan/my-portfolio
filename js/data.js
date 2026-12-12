@@ -4,6 +4,7 @@
 // card fields:
 //   slug, kind ("dev" | "design"), flagship (shown on the home page), title, line,
 //   role, year, client, tags, thumb (custom card image), cover
+//   card: a shorter line for the card, when `line` is too long to sit on the picture
 //   custom: the name of a module in js/ that renders the whole case page itself
 //
 // case study: `sections`, in order. each project tells its own story, so there's no fixed
@@ -309,6 +310,7 @@ th {
     title: "the little desk",
     short: "little desk",
     line: "a study planner disguised as a cozy pixel room. it plans your week around when you're free, then learns how long things really take you.",
+    card: "a study planner disguised as a cozy pixel room.",
     role: "design and development",
     year: "2026",
     tags: ["electron", "react", "three.js", "typescript"],
@@ -329,7 +331,8 @@ th {
     slug: "portfolio",
     kind: "dev",
     title: "this portfolio",
-    line: "designed in figma, hand-coded with no framework and no build step.",
+    line: "designed in figma, hand-coded with no framework, and a small script copies each page into its html.",
+    card: "this site, designed in figma and hand-coded with no framework.",
     role: "design and development",
     year: "2026",
     tags: ["html", "css", "javascript", "canvas"],
@@ -361,7 +364,7 @@ th {
       },
       {
         key: "architecture", title: "one data file",
-        lead: "no framework, no build step. github pages serves the repo exactly as it is.",
+        lead: "no framework. a small script copies what each page draws into its html, and github pages serves the repo as it is.",
         points: [
           "every card and case page is rendered from <code>data.js</code>. a case study is an ordered list of sections, and each section an ordered list of blocks",
           "plain es modules: the entry script loads only what the page needs",
@@ -396,6 +399,7 @@ th {
     title: "a+ gutter & window cleaning",
     short: "a+",
     line: "seasonal campaigns, reels and newsletters for a local service business.",
+    card: "seasonal campaigns and reels for a local business.",
     role: "marketing graphic designer · solo, remote",
     year: "2026",
     client: "a+ gutter & window cleaning, kamloops",
@@ -519,10 +523,6 @@ th {
         body: ["i led the yearbook two years running, as part of the digital media program i co-founded. in year two i co-taught 24 students and split them into four production teams: editing, news video, podcast and yearbook."],
         stats: [["139", "pages in 2024–25"], ["2", "editions"], ["24", "students on the team"]],
       },
-      {
-        key: "first", label: "2023–24", title: "the first edition",
-        wip: { title: "work in progress", body: "photos of the first edition are coming soon." },
-      },
     ],
     spreads: [
       [{ src: img("yearbook/cover.jpg"), alt: "Yearbook cover", cap: "cover" }],
@@ -551,6 +551,7 @@ th {
     title: "umass design",
     short: "umass design",
     line: "event graphics for a student design club: a new theme every time, one identity throughout.",
+    card: "event graphics for a student design club, a new theme every time.",
     role: "social media coordinator",
     year: "2026",
     tags: ["figma", "canva", "mailchimp"],

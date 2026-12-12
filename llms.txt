@@ -30,7 +30,7 @@ A study planner disguised as a cozy pixel room. it plans your week around when y
 
 ### this portfolio
 
-Designed in figma, hand-coded with no framework and no build step.
+Designed in figma, hand-coded with no framework, and a small script copies each page into its html.
 
 - case study: https://mrlmegan.github.io/my-portfolio/portfolio.html
 - role: design and development

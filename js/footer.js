@@ -10,15 +10,15 @@ export function renderFooter() {
 
   mount.outerHTML = `
     <footer class="foot wrap" id="contact">
-      <h2 class="foot__h" data-reveal>${home ? "let's build<br>something<span class=\"pink\">.</span>" : "say hi<span class=\"pink\">.</span>"}</h2>
-      ${home ? `<p class="foot__note mono" data-reveal="80">open to internships, freelance and collabs</p>` : ""}
-      <div class="foot__btns" data-reveal="140">
+      <h2 class="foot__h">${home ? "let's build<br>something<span class=\"pink\">.</span>" : "say hi<span class=\"pink\">.</span>"}</h2>
+      ${home ? `<p class="foot__note mono">open to internships, freelance and collabs</p>` : ""}
+      <div class="foot__btns">
         <a class="btn btn--fill" href="mailto:${SITE.email}" data-copy="${SITE.email}">${home ? "email me" : SITE.email}</a>
         <a class="btn" href="${SITE.linkedin}" ${ext}>linkedin <span class="arrow" aria-hidden="true">↗</span></a>
         <a class="btn" href="${SITE.github}" ${ext}>github <span class="arrow" aria-hidden="true">↗</span></a>
         <a class="btn" href="${SITE.resume}" ${ext}>resume <span class="arrow" aria-hidden="true">↗</span></a>
       </div>
-      <p class="foot__thanks script" lang="mn" data-reveal>баярлалаа!</p>
+      <p class="foot__thanks script" lang="mn">баярлалаа!</p>
     </footer>`;
 
   // click "email me": copy the address, still fall back to mailto

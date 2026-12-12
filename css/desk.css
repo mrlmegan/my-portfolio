@@ -80,19 +80,19 @@
 .dk-row > .dk-crt .dk-crt__glass { flex: 1; }
 .dk .dk-row .cs__list { display: grid; columns: auto; }
 .dk .dk-row .cs__list li { margin: 0; }
-.dk-shot img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); image-rendering: pixelated; }
+.dk-shot img { display: block; width: 100%; height: auto; border-radius: var(--r-md); border: 1px solid var(--line); image-rendering: pixelated; }
 .dk-shot figcaption { margin-top: var(--sp-3); font-size: var(--fs-xs); color: var(--mut); }
 
 /* ---------- the desk ---------- */
 .dk-room__frame {
-  position: relative; aspect-ratio: 1280 / 800; border-radius: 4px; overflow: hidden;
+  position: relative; aspect-ratio: 1280 / 800; border-radius: var(--r-sm); overflow: hidden;
   box-shadow: 0 0 0 4px #000, 0 0 0 7px var(--lamp), 0 30px 120px rgba(255, 179, 92, 0.16);
 }
 .dk-room__img { display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; transition: filter 0.9s; }
 .dk-room__day { position: absolute; inset: 0; opacity: 0; transition: opacity 0.9s, filter 0.9s; }
 .dk-room__frame.is-day .dk-room__day { opacity: 1; }
 .dk:not(.is-lit) .dk-room__img { filter: brightness(0.55) saturate(0.8); }
-.dk-spot { position: absolute; padding: 0; border: 0; border-radius: 8px; background: transparent; cursor: pointer; transition: box-shadow 0.25s, background 0.25s; }
+.dk-spot { position: absolute; padding: 0; border: 0; border-radius: var(--r-sm); background: transparent; cursor: pointer; transition: box-shadow 0.25s, background 0.25s; }
 .dk-spot:hover, .dk-spot:focus-visible {
   background: rgba(255, 207, 138, 0.07); outline: none;
   box-shadow: 0 0 0 2px var(--lamp), 0 0 26px 4px rgba(255, 179, 92, 0.5), inset 0 0 30px rgba(255, 207, 138, 0.22);
@@ -100,7 +100,7 @@
 .dk-spot:focus-visible { box-shadow: 0 0 0 2px var(--lamp), 0 0 0 5px var(--pink), 0 0 26px 4px rgba(255, 179, 92, 0.5); }
 .dk-say {
   position: absolute; left: 50%; bottom: 10px; transform: translate(-50%, 4px);
-  padding: 5px 9px; border-radius: 4px; background: rgba(22, 15, 10, 0.92); color: var(--bulb);
+  padding: 5px 9px; border-radius: var(--r-sm); background: rgba(22, 15, 10, 0.92); color: var(--bulb);
   font-size: 12px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s;
 }
 .dk-spot:hover .dk-say, .dk-spot:focus-visible .dk-say { opacity: 1; transform: translate(-50%, 0); }
@@ -121,20 +121,21 @@
 .dk-crt__file { font-size: 13px; color: rgba(255, 207, 138, 0.62); }
 .dk-crt mark { background: rgba(255, 179, 92, 0.2); color: var(--bulb); padding: 0 4px; }
 .dk-caret { display: inline-block; width: 0.6em; height: 1.1em; vertical-align: -3px; background: var(--amber); animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
 
 /* ---------- the calendar ---------- */
 .dk-week .dk-paper, .dk-week__side { margin-top: 13px; } /* room for the paper's rings; the notes start level with it */
 .dk-week__side { display: flex; flex-direction: column; align-items: flex-start; }
 .dk-week__side .dk-skip { margin-top: auto; } /* the button sits level with the paper's bottom edge */
 .dk-paper {
-  position: relative; padding: 0 18px 16px; border-radius: 8px; color: var(--ink);
+  position: relative; padding: 0 18px 16px; border-radius: var(--r-sm); color: var(--ink);
   background: radial-gradient(rgba(122, 82, 52, 0.18) 1px, transparent 1.5px) 0 0 / 13px 11px, var(--paper);
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
 }
 .dk-paper__rings { position: absolute; top: -13px; left: 7%; right: 7%; display: flex; justify-content: space-between; }
-.dk-paper__rings i { width: 6px; height: 24px; border-radius: 3px; background: linear-gradient(#d9d1c5, #6d655c); }
+.dk-paper__rings i { width: 6px; height: 24px; border-radius: var(--r-pill); background: linear-gradient(#d9d1c5, #6d655c); }
 .dk-paper__month {
-  margin: 0 -18px 14px; padding: 24px 18px 12px; border-radius: 8px 8px 0 0; background: var(--cal-red);
+  margin: 0 -18px 14px; padding: 24px 18px 12px; border-radius: var(--r-sm) var(--r-sm) 0 0; background: var(--cal-red);
   color: var(--paper); font: 20px var(--pixel); text-align: center; letter-spacing: 0.04em;
 }
 .dk-grid { --col: calc((100% - 34px) / 5); position: relative; height: calc(26px + 240 * var(--ppm) + 40px); }
@@ -170,7 +171,7 @@
 
 /* ---------- the clock ---------- */
 .dk-est {
-  display: flex; flex-direction: column; padding: 28px; border-radius: 14px; background: #160f0a; border: 1px solid rgba(255, 179, 92, 0.25);
+  display: flex; flex-direction: column; padding: 28px; border-radius: var(--r-md); background: #160f0a; border: 1px solid rgba(255, 179, 92, 0.25);
   box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.6);
 }
 .dk-est__task { font-size: 13px; color: var(--mut); }
@@ -203,22 +204,22 @@
 .dk [data-zoom] { cursor: zoom-in; }
 
 /* the screen recording, last thing before the download */
-.dk-film video { display: block; width: 100%; height: auto; border-radius: 10px; background: #000; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); }
+.dk-film video { display: block; width: 100%; height: auto; border-radius: var(--r-md); background: #000; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); }
 
 /* the three versions, flipped like tabbed notebook pages */
 .dk-vers__tabs { display: flex; flex-wrap: wrap; gap: 6px; }
 .dk-vers__tabs button {
-  min-height: 44px; padding: 10px 18px 12px; border: 0; border-radius: 8px 8px 0 0; cursor: pointer;
+  min-height: 44px; padding: 10px 18px 12px; border: 0; border-radius: var(--r-sm) var(--r-sm) 0 0; cursor: pointer;
   background: #3a2a20; color: var(--amber); font: 13px var(--mono); transition: background 0.2s, color 0.2s;
 }
 .dk-vers__tabs button[aria-selected="true"] { background: #f6eedc; color: #2f2a26; }
 .dk-vers__tabs button:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
-.dk-ver { padding: 24px; border-radius: 0 12px 12px 12px; background: #f6eedc; color: #2f2a26; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); }
+.dk-ver { padding: 24px; border-radius: 0 var(--r-md) var(--r-md) var(--r-md); background: #f6eedc; color: #2f2a26; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); }
 .dk-ver__shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-.dk-ver__shots img { display: block; width: 100%; height: auto; border-radius: 6px; image-rendering: pixelated; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); }
+.dk-ver__shots img { display: block; width: 100%; height: auto; border-radius: var(--r-sm); image-rendering: pixelated; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); }
 .dk-ver__more { margin-top: 18px; }
 .dk-ver__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.dk-ver__row img { display: block; width: 100%; height: auto; border-radius: 5px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22); }
+.dk-ver__row img { display: block; width: 100%; height: auto; border-radius: var(--r-sm); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22); }
 .dk-ver__note { margin-top: 22px; padding-top: 18px; border-top: 1px dashed rgba(59, 42, 30, 0.3); }
 .dk-ver__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
 .dk-ver__k { margin-bottom: 6px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #a0301c; }
@@ -226,13 +227,13 @@
 
 /* ---------- under the desk ---------- */
 .dk-res__stage {
-  position: relative; display: grid; place-items: center; aspect-ratio: 1280 / 800; border-radius: 10px;
+  position: relative; display: grid; place-items: center; aspect-ratio: 1280 / 800; border-radius: var(--r-md);
   border: 1px solid rgba(169, 210, 242, 0.25);
   background:
     linear-gradient(rgba(169, 210, 242, 0.07) 1px, transparent 1px) 0 0 / 20px 20px,
     linear-gradient(90deg, rgba(169, 210, 242, 0.07) 1px, transparent 1px) 0 0 / 20px 20px;
 }
-.dk-res__stage img { width: 100%; height: 100%; object-fit: contain; border-radius: 10px; image-rendering: pixelated; transition: width 0.7s var(--ease), height 0.7s var(--ease), border-radius 0.7s; }
+.dk-res__stage img { width: 100%; height: 100%; object-fit: contain; border-radius: var(--r-md); image-rendering: pixelated; transition: width 0.7s var(--ease), height 0.7s var(--ease), border-radius 0.7s; }
 .dk-res__stage[data-size="real"] img { width: 320px; height: 200px; border-radius: 0; }
 .dk-res__w, .dk-res__h { position: absolute; font-size: 11px; color: var(--blue); opacity: 0; transition: opacity 0.4s; }
 .dk-res__w { left: 50%; top: calc(50% - 100px - 24px); transform: translateX(-50%); }
