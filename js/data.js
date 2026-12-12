@@ -329,7 +329,7 @@ th {
     slug: "portfolio",
     kind: "dev",
     title: "this portfolio",
-    line: "designed in figma, hand-coded with no framework and no build step.",
+    line: "designed in figma, hand-coded with no framework, and a small script copies each page into its html.",
     role: "design and development",
     year: "2026",
     tags: ["html", "css", "javascript", "canvas"],
@@ -361,7 +361,7 @@ th {
       },
       {
         key: "architecture", title: "one data file",
-        lead: "no framework, no build step. github pages serves the repo exactly as it is.",
+        lead: "no framework. a small script copies what each page draws into its html, and github pages serves the repo as it is.",
         points: [
           "every card and case page is rendered from <code>data.js</code>. a case study is an ordered list of sections, and each section an ordered list of blocks",
           "plain es modules: the entry script loads only what the page needs",
@@ -518,10 +518,6 @@ th {
         key: "team", title: "editor-in-chief, twice",
         body: ["i led the yearbook two years running, as part of the digital media program i co-founded. in year two i co-taught 24 students and split them into four production teams: editing, news video, podcast and yearbook."],
         stats: [["139", "pages in 2024–25"], ["2", "editions"], ["24", "students on the team"]],
-      },
-      {
-        key: "first", label: "2023–24", title: "the first edition",
-        wip: { title: "work in progress", body: "photos of the first edition are coming soon." },
       },
     ],
     spreads: [
