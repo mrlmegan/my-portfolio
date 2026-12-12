@@ -2,6 +2,7 @@
 // treatment, and the blocks its sections ask for (see the schema in data.js)
 import { WORKS, bySlug } from "./data.js";
 import { icon } from "./icons.js";
+import { wh } from "./sizes.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -86,6 +87,8 @@ export const facts = (w) => `
           ${meta("status", w.status)}
         </dl>`;
 const list = (items) => `<ul class="cs__list">${items.map((p) => `<li>${p}</li>`).join("")}</ul>`;
+// each video has a still of the same name beside it, shown until it plays
+const poster = (src) => src.replace(/\.mp4$/, ".webp");
 const zoom = (g, inner, cls = "") =>
   `<button type="button" class="${cls}" data-zoom="${g.src}" data-alt="${g.alt}" aria-label="enlarge: ${g.alt}">${inner}</button>`;
 
@@ -231,7 +234,7 @@ function campaigns(list) {
       <ol class="camp__slides">
         ${c.slides.map((sl) => `
           <li class="cs__media">
-            ${zoom(sl, `<img src="${sl.src}" alt="${sl.alt}" loading="lazy">`)}
+            ${zoom(sl, `<img src="${sl.src}"${wh(sl.src)} alt="${sl.alt}" loading="lazy">`)}
           </li>`).join("")}
       </ol>
     </div>`).join("");
@@ -242,7 +245,7 @@ function figma(frames) {
     <div class="figma wrap">
       ${frames.map((f, k) => `
         <figure class="figma__frame cs__media" data-reveal="${k * 80}">
-          ${zoom(f, `<img src="${f.src}" alt="${f.alt}" loading="lazy">`)}
+          ${zoom(f, `<img src="${f.src}"${wh(f.src)} alt="${f.alt}" loading="lazy">`)}
         </figure>`).join("")}
     </div>`;
 }
@@ -278,7 +281,7 @@ function phones(s) {
           <div class="phn__pair" data-reveal>
             ${["before", "after"].map((side) => `
               <figure class="phn__fig phn__fig--${side} cs__media">
-                ${zoom(p[side], `<span class="phn__screen"><img src="${p[side].src}" alt="${p[side].alt}" loading="lazy"></span>`, "phn__phone")}
+                ${zoom(p[side], `<span class="phn__screen"><img src="${p[side].src}"${wh(p[side].src)} alt="${p[side].alt}" loading="lazy"></span>`, "phn__phone")}
                 <figcaption class="mono"><b>${side === "before" ? "2024" : "2026"}</b> ${p.name}</figcaption>
               </figure>`).join("")}
           </div>`).join("")}
@@ -293,7 +296,7 @@ function pages(list) {
     <ol class="pages wrap" style="--n:${list.length}">
       ${list.map((p, k) => `
         <li class="pages__p" style="--k:${k}" data-reveal="${k * 70}">
-          ${zoom(p, `<img src="${p.src}" alt="${p.alt}" loading="lazy">`)}
+          ${zoom(p, `<img src="${p.src}"${wh(p.src)} alt="${p.alt}" loading="lazy">`)}
         </li>`).join("")}
     </ol>`;
 }
@@ -326,7 +329,7 @@ function reels(list) {
       ${list.map((r, k) => `
         <li class="reels__i${r.big ? " reels__i--big" : ""}" data-reveal="${k * 70}">
           <button class="w-reel" type="button" aria-label="play reel ${k + 1}">
-            <video src="${r.src}#t=0.1" muted loop playsinline preload="metadata"></video>
+            <video src="${r.src}" poster="${poster(r.src)}"${wh(poster(r.src))} muted loop playsinline preload="none"></video>
             <span class="w-reel__play" aria-hidden="true">▶</span>
             ${r.big ? `<span class="w-reel__badge mono">featured</span>` : ""}
           </button>
@@ -351,7 +354,7 @@ function series(list, idx) {
               ${p.gallery ? `
               <ol class="ser__gallery">
                 ${p.gallery.map((g, j) => `
-                  <li class="cs__media" data-reveal="${j * 80}">${zoom(g, `<img src="${g.src}" alt="${g.alt}" loading="lazy">`)}</li>`).join("")}
+                  <li class="cs__media" data-reveal="${j * 80}">${zoom(g, `<img src="${g.src}"${wh(g.src)} alt="${g.alt}" loading="lazy">`)}</li>`).join("")}
               </ol>` : ""}
             </div>
           </div>
@@ -362,7 +365,7 @@ function series(list, idx) {
 function video(v) {
   return `
     <figure class="vid wrap" data-reveal>
-      <div class="vid__frame cs__media"><video src="${v.src}#t=0.1" controls playsinline preload="metadata"></video></div>
+      <div class="vid__frame cs__media"><video src="${v.src}" poster="${poster(v.src)}"${wh(poster(v.src))} controls playsinline preload="none"></video></div>
       <figcaption class="mono">${v.cap}</figcaption>
     </figure>`;
 }
@@ -374,7 +377,7 @@ function polaroids(list) {
     <ul class="pola wrap">
       ${list.map((p, k) => `
         <li class="pola__i" style="--r:${tilt[k % tilt.length]}deg" data-reveal="${(k % 5) * 70}">
-          ${zoom(p, `<span class="pola__photo"><img src="${p.src}" alt="${p.alt}" loading="lazy"></span>`, "pola__card")}
+          ${zoom(p, `<span class="pola__photo"><img src="${p.src}"${wh(p.src)} alt="${p.alt}" loading="lazy"></span>`, "pola__card")}
           <span class="pola__tape" aria-hidden="true"></span>
         </li>`).join("")}
     </ul>`;
@@ -385,7 +388,7 @@ function devices(list) {
     <div class="dev wrap">
       ${list.map((d, k) => `
         <figure class="dev__${d.kind} cs__media" data-reveal="${k * 100}">
-          <span class="dev__screen"><img src="${d.src}" alt="${d.alt}" loading="lazy"></span>
+          <span class="dev__screen"><img src="${d.src}"${wh(d.src)} alt="${d.alt}" loading="lazy"></span>
         </figure>`).join("")}
     </div>`;
 }
@@ -412,7 +415,7 @@ function scrapbook(items) {
     <div class="scrap wrap" aria-label="the printed yearbook, photographed">
       ${items.map((g, k) => `
         <figure class="scrap__i scrap__i--${k + 1}" style="--d:${k * 110}ms">
-          ${zoom(g, `<img src="${g.src}" alt="${g.alt}">`)}
+          ${zoom(g, `<img src="${g.src}"${wh(g.src)} alt="${g.alt}">`)}
           <span class="scrap__tape" aria-hidden="true"></span>
         </figure>`).join("")}
       <span class="scrap__doodle scrap__doodle--star" aria-hidden="true">✶</span>
@@ -489,7 +492,7 @@ function initAudit(root, w) {
       <p class="aud__label mono">${m.label}</p>
       <div class="aud__frame">
         ${m.kind === "img"
-          ? `<img src="${m.src}" alt="${m.alt}">`
+          ? `<img src="${m.src}"${wh(m.src)} alt="${m.alt}">`
           : `<div class="snip"><p class="snip__bar mono"><span>${m.file}</span></p><pre class="mono"><code>${escape(m.text)}</code></pre></div>`}
         ${(m.notes || []).map((n) => `
           <span class="aud__note aud__note--${side}" style="--y:${n.y}%">
@@ -665,7 +668,7 @@ const WIDGETS = {
           <img src="${roster[0].src}" alt="${roster[0].alt}">
         </figure>
         <figure class="w-select__poster">
-          ${zoom(d.poster, `<img src="${d.poster.src}" alt="${d.poster.alt}" loading="lazy">`)}
+          ${zoom(d.poster, `<img src="${d.poster.src}"${wh(d.poster.src)} alt="${d.poster.alt}" loading="lazy">`)}
         </figure>
       </div>`;
     const big = $(".w-select__big", stage);
@@ -827,7 +830,7 @@ const WIDGETS = {
   blueprint(stage, w) {
     stage.innerHTML = `
       <div class="w-blue">
-        <figure class="w-blue__shot cs__media"><img src="${w.gallery[0].src}" alt="${w.gallery[0].alt}"></figure>
+        <figure class="w-blue__shot cs__media"><img src="${w.gallery[0].src}"${wh(w.gallery[0].src)} alt="${w.gallery[0].alt}"></figure>
         <div class="w-blue__panel">
           <label class="w-switch">
             <input type="checkbox" id="blueprint">

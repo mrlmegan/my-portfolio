@@ -1,6 +1,7 @@
 // dev.html and design.html: page header + a grid of project cards.
 // both pages: a two-column grid of cards; an odd last card sits centred underneath.
 import { ofKind } from "./data.js";
+import { wh } from "./sizes.js";
 
 const PAGES = {
   dev: { sub: "websites and code. designed first, then built by hand." },
@@ -14,7 +15,7 @@ const caseUrl = (w) => `${w.slug}.html`;
 export function tile(w, h = "h2") {
   return `
       <a class="tile" href="${caseUrl(w)}" style="--accent:${w.theme.accent}">
-        <img class="tile__img" src="${w.thumb || w.cover.src}" alt="" loading="lazy" decoding="async">
+        <img class="tile__img" src="${w.thumb || w.cover.src}"${wh(w.thumb || w.cover.src)} alt="" loading="lazy" decoding="async">
         <span class="tile__chip mono">${w.year}</span>
         <div class="tile__txt">
           <${h} class="tile__t">${w.title}</${h}>

@@ -22,7 +22,7 @@
   --pink-hi: #f3b8d6;
   --blue: #a9d2f2;
 
-  --sans: "Poppins", system-ui, sans-serif;
+  --sans: "Poppins", "Poppins fallback", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
   --pixel: "Silkscreen", var(--mono);
   --script: "Marck Script", cursive;
@@ -58,6 +58,10 @@
 @media (max-width: 1024px) { :root { --gutter: 40px; --section: var(--sp-9); } }
 @media (max-width: 640px)  { :root { --gutter: 20px; --nav-h: 56px; --section: 80px; } }
 
+/* until poppins arrives, arial stretched to its width, so lines break in the same places and nothing jumps */
+@font-face { font-family: "Poppins fallback"; font-weight: 100 500; src: local("Arial"), local("ArialMT"); size-adjust: 107%; ascent-override: 98.13%; descent-override: 32.71%; line-gap-override: 9.35%; }
+@font-face { font-family: "Poppins fallback"; font-weight: 600 900; src: local("Arial Bold"), local("Arial-BoldMT"); size-adjust: 110%; ascent-override: 95.45%; descent-override: 31.82%; line-gap-override: 9.09%; }
+
 /* ---------- reset ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
@@ -72,6 +76,7 @@ body {
   overflow-x: hidden;
 }
 img, video, svg, canvas { display: block; max-width: 100%; }
+img, video { height: auto; }
 a { color: inherit; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 h1, h2, h3, h4, p, ul, ol, figure, dl, dd { margin: 0; }
@@ -728,7 +733,7 @@ body::after {
 .bento__i { flex: var(--ar) 1 calc(var(--ar) * 130px); min-width: 0; }
 .bento--solo { max-width: 520px; margin-inline: auto; }
 .bento__img { display: block; width: 100%; }
-.bento__img img { width: 100%; border-radius: 12px; transition: transform 0.4s var(--ease), box-shadow 0.4s; }
+.bento__img img { width: 100%; aspect-ratio: var(--ar); border-radius: 12px; transition: transform 0.4s var(--ease), box-shadow 0.4s; }
 .bento__img:hover img { transform: translateY(-6px); box-shadow: 0 20px 40px color-mix(in srgb, var(--accent) 22%, transparent); }
 .bento__cap { margin-top: var(--sp-2); font-size: 13px; line-height: 1.45; color: var(--txt-soft); }
 
@@ -736,7 +741,7 @@ body::after {
 .w-flip__in { position: relative; display: block; transform-style: preserve-3d; transition: transform 0.7s var(--ease); }
 .w-flip.is-flipped .w-flip__in { transform: rotateY(180deg); }
 .w-flip:hover .w-flip__in { rotate: 0 0 1 -1.5deg; }
-.w-flip img { width: 100%; border-radius: 8px; backface-visibility: hidden; }
+.w-flip img { width: 100%; aspect-ratio: var(--ar); border-radius: 8px; backface-visibility: hidden; }
 .w-flip__back { position: absolute; inset: 0; transform: rotateY(180deg); }
 
 /* block: reels, the best one tall in the middle, the others around it */

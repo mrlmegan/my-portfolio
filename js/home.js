@@ -4,6 +4,7 @@ import { FLAGSHIPS } from "./data.js";
 import { walker } from "./sprite.js";
 import { icon } from "./icons.js";
 import { tile } from "./works.js";
+import { wh } from "./sizes.js";
 
 // the same picture tile as the dev and design pages
 const card = (w, i) => `
@@ -30,10 +31,10 @@ const DIR = "assets/img/about/collage/";
 
 function collage() {
   const desk = PIECES.map(([f, l, t, w]) => `
-    <img class="collage__p" src="${DIR}${f}" alt="" style="left:${l}%;top:${t}%;width:${w}%" loading="lazy" decoding="async">`).join("");
+    <img class="collage__p" src="${DIR}${f}"${wh(DIR + f)} alt="" style="left:${l}%;top:${t}%;width:${w}%" loading="lazy" decoding="async">`).join("");
   const tilt = [-3, 2.5, -1.5, 3, -2.5, 1.5, -3.5, 2, -2, 3];
   const phone = PHONE.map((n, k) => `
-    <li style="--r:${tilt[k]}deg;--k:${k}"><img src="${DIR}m-${n}.jpg" alt="" loading="lazy" decoding="async"></li>`).join("");
+    <li style="--r:${tilt[k]}deg;--k:${k}"><img src="${DIR}m-${n}.jpg"${wh(`${DIR}m-${n}.jpg`)} alt="" loading="lazy" decoding="async"></li>`).join("");
   return `
     <div class="collage__board">${desk}</div>
     <ul class="collage__phone">${phone}</ul>`;
