@@ -4,6 +4,7 @@
 // card fields:
 //   slug, kind ("dev" | "design"), flagship (shown on the home page), title, line,
 //   role, year, client, tags, thumb (custom card image), cover
+//   card: a shorter line for the card, when `line` is too long to sit on the picture
 //   custom: the name of a module in js/ that renders the whole case page itself
 //
 // case study: `sections`, in order. each project tells its own story, so there's no fixed
@@ -309,6 +310,7 @@ th {
     title: "the little desk",
     short: "little desk",
     line: "a study planner disguised as a cozy pixel room. it plans your week around when you're free, then learns how long things really take you.",
+    card: "a study planner disguised as a cozy pixel room.",
     role: "design and development",
     year: "2026",
     tags: ["electron", "react", "three.js", "typescript"],
@@ -330,6 +332,7 @@ th {
     kind: "dev",
     title: "this portfolio",
     line: "designed in figma, hand-coded with no framework, and a small script copies each page into its html.",
+    card: "this site, designed in figma and hand-coded with no framework.",
     role: "design and development",
     year: "2026",
     tags: ["html", "css", "javascript", "canvas"],
@@ -396,6 +399,7 @@ th {
     title: "a+ gutter & window cleaning",
     short: "a+",
     line: "seasonal campaigns, reels and newsletters for a local service business.",
+    card: "seasonal campaigns and reels for a local business.",
     role: "marketing graphic designer · solo, remote",
     year: "2026",
     client: "a+ gutter & window cleaning, kamloops",
@@ -547,6 +551,7 @@ th {
     title: "umass design",
     short: "umass design",
     line: "event graphics for a student design club: a new theme every time, one identity throughout.",
+    card: "event graphics for a student design club, a new theme every time.",
     role: "social media coordinator",
     year: "2026",
     tags: ["figma", "canva", "mailchimp"],

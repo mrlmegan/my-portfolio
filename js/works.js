@@ -9,13 +9,17 @@ const PAGES = {
 
 const caseUrl = (w) => `${w.slug}.html`;
 
-// every project card on the site (home, dev, design): one picture with the name set on it
+// every project card on the site (home, dev, design): one picture with the name set on it,
+// and under the name what the project is (its short card line when the case-study line is long)
 export function tile(w, h = "h2") {
   return `
       <a class="tile" href="${caseUrl(w)}" style="--accent:${w.theme.accent}">
         <img class="tile__img" src="${w.thumb || w.cover.src}" alt="" loading="lazy" decoding="async">
         <span class="tile__chip mono">${w.year}</span>
-        <${h} class="tile__t">${w.title}</${h}>
+        <div class="tile__txt">
+          <${h} class="tile__t">${w.title}</${h}>
+          <span class="tile__line"><span class="tile__k mono">${w.kind}</span> ${w.card || w.line}</span>
+        </div>
       </a>`;
 }
 const card = (w, i) => `
