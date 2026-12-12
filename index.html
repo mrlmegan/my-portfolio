@@ -70,14 +70,14 @@
     </section>
 
     <section class="selected wrap" id="work" aria-labelledby="work-title">
-      <div class="section-head" data-reveal>
+      <div class="section-head">
         <div>
           <h2 class="pixel h-section" id="work-title">&gt; selected works</h2>
         </div>
         <p class="section-head__links mono"><a href="dev.html">all dev work →</a><a href="design.html">all design work →</a></p>
       </div>
       <ol class="fcards" id="selected-list"><!--pre-->
-    <li data-reveal="0" style="--d: 0ms;">
+    <li>
       <a class="tile" href="menkai.html" style="--accent:#e5342b">
         <img class="tile__img" src="assets/img/thumbs/menkai.jpg" width="1440" height="1080" alt="" loading="lazy" decoding="async">
         <span class="tile__chip mono">2024 · 2026</span>
@@ -87,7 +87,7 @@
         </div>
       </a>
     </li>
-    <li data-reveal="90" style="--d: 90ms;">
+    <li>
       <a class="tile" href="little-desk.html" style="--accent:#ffb35c">
         <img class="tile__img" src="assets/img/thumbs/little-desk.jpg" width="1440" height="1080" alt="" loading="lazy" decoding="async">
         <span class="tile__chip mono">2026</span>
@@ -97,7 +97,7 @@
         </div>
       </a>
     </li>
-    <li data-reveal="180" style="--d: 180ms;">
+    <li>
       <a class="tile" href="aplus.html" style="--accent:#f2c94c">
         <img class="tile__img" src="assets/img/thumbs/aplus.jpg" width="1440" height="1080" alt="" loading="lazy" decoding="async">
         <span class="tile__chip mono">2026</span>
@@ -111,16 +111,16 @@
 
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="wrap screen">
-        <h2 class="about__h" id="about-title" data-reveal>hi, i'm me<span class="g-hook">g</span>an<span class="pink">.</span></h2>
+        <h2 class="about__h" id="about-title">hi, i'm me<span class="g-hook">g</span>an<span class="pink">.</span></h2>
         <div class="walk" id="walk" aria-hidden="true"></div>
         <div class="about__row">
-          <dl class="char mono" data-reveal="80" aria-label="character file">
+          <dl class="char mono" aria-label="character file">
             <div><dt>1P</dt><dd>megan</dd></div>
             <div><dt>class</dt><dd>designer who codes</dd></div>
             <div><dt>guild</dt><dd>umass amherst · cs '29</dd></div>
             <div><dt>quest</dt><dd>internships · freelance</dd></div>
           </dl>
-          <div class="about__text" data-reveal="140">
+          <div class="about__text">
             <p class="about__p">
               the first time i built a website, i split my screen in two and watched every line i typed show up on the page.
               i've been chasing that feeling since: code that becomes something a person can look at, use, and feel something about.
@@ -133,7 +133,7 @@
             </p>
           </div>
           <!-- a little pile of folders; only the one in front opens -->
-          <div class="folder" data-reveal="200">
+          <div class="folder">
             <span class="folder__pile" aria-hidden="true">
               <svg class="folder__ghost folder__ghost--1" viewBox="0 0 64 52"><path class="folder__back" d="M2 8a4 4 0 0 1 4-4h16l6 6h30a4 4 0 0 1 4 4v32a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/><path class="folder__front" d="M2 20a4 4 0 0 1 4-4h52a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/></svg>
               <svg class="folder__ghost folder__ghost--2" viewBox="0 0 64 52"><path class="folder__back" d="M2 8a4 4 0 0 1 4-4h16l6 6h30a4 4 0 0 1 4 4v32a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/><path class="folder__front" d="M2 20a4 4 0 0 1 4-4h52a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/></svg>
@@ -156,12 +156,10 @@
       <div class="collage" id="collage" hidden role="img" aria-label="a collage of polaroids from my yearbook senior page: family, friends, a lantern-lit street at night"></div>
 
       <div class="skills wrap">
-        <ul class="skills__logos skills__logos--l" id="logos-l" aria-hidden="true"></ul>
-          <figure class="code" data-reveal>
-            <figcaption class="code__bar mono"><i></i><i></i><i></i><span>skills.ts</span></figcaption>
+        <figure class="code">
+          <figcaption class="code__bar mono"><i></i><i></i><i></i><span>skills.ts</span></figcaption>
 <pre class="mono" tabindex="0" aria-label="skills, grouped by type"><code><span class="code__l"><span class="k">const</span> skills = {</span><span class="code__l code__l--g">  <span class="g">languages: </span>[<span class="s">"javascript"</span>, <span class="s">"html/css"</span>, <span class="s">"python"</span>, <span class="s">"java"</span>, <span class="s">"c++"</span>],</span><span class="code__l code__l--g">  <span class="g">frontend:  </span>[<span class="s">"react"</span>, <span class="s">"vite"</span>, <span class="s">"react native"</span>, <span class="s">"responsive web design"</span>],</span><span class="code__l code__l--g">  <span class="g">design:    </span>[<span class="s">"figma"</span>, <span class="s">"canva"</span>, <span class="s">"editorial layout"</span>],</span><span class="code__l code__l--g">  <span class="g">media:     </span>[<span class="s">"capcut"</span>, <span class="s">"davinci resolve"</span>, <span class="s">"mailchimp"</span>, <span class="s">"meta business suite"</span>],</span><span class="code__l code__l--g">  <span class="g">tools:     </span>[<span class="s">"git"</span>, <span class="s">"github"</span>, <span class="s">"vs code"</span>, <span class="s">"intellij"</span>, <span class="s">"notion"</span>],</span><span class="code__l code__l--g">  <span class="g">exploring: </span>[<span class="s">"blender"</span>],</span><span class="code__l">};</span></code></pre>
-          </figure>
-        <ul class="skills__logos skills__logos--r" id="logos-r" aria-hidden="true"></ul>
+        </figure>
       </div>
 
     </section>
@@ -170,15 +168,15 @@
 
   <div id="site-footer" data-variant="home"><!--pre-->
 <footer class="foot wrap" id="contact">
-      <h2 class="foot__h" data-reveal="">let's build<br>something<span class="pink">.</span></h2>
-      <p class="foot__note mono" data-reveal="80" style="--d: 80ms;">open to internships, freelance and collabs</p>
-      <div class="foot__btns" data-reveal="140" style="--d: 140ms;">
+      <h2 class="foot__h">let's build<br>something<span class="pink">.</span></h2>
+      <p class="foot__note mono">open to internships, freelance and collabs</p>
+      <div class="foot__btns">
         <a class="btn btn--fill" href="mailto:meganulambayar@gmail.com" data-copy="meganulambayar@gmail.com">email me</a>
         <a class="btn" href="https://www.linkedin.com/in/megan-ulambayar/" target="_blank" rel="noopener noreferrer">linkedin <span class="arrow" aria-hidden="true">↗</span></a>
         <a class="btn" href="https://github.com/mrlmegan" target="_blank" rel="noopener noreferrer">github <span class="arrow" aria-hidden="true">↗</span></a>
         <a class="btn" href="assets/UlambayarMegan_Resume.pdf" target="_blank" rel="noopener noreferrer">resume <span class="arrow" aria-hidden="true">↗</span></a>
       </div>
-      <p class="foot__thanks script" lang="mn" data-reveal="">баярлалаа!</p>
+      <p class="foot__thanks script" lang="mn">баярлалаа!</p>
     </footer>
 <!--/pre--></div>
 </body>

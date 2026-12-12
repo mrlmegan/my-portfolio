@@ -1,7 +1,7 @@
 // the little desk: a case study you sit down at. the page is the desk at night.
 // pull the lamp's chain to switch it on, hover the desk to find each feature,
 // and every section after that is one of the objects on it.
-import { withCursor, facts } from "./case.js";
+import { facts } from "./case.js";
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const pic = (f) => `assets/img/little-desk/${f}`;
@@ -126,10 +126,10 @@ export async function render(w, mount, next) {
       <header class="dk-head" id="s-intro">
         <div class="wrap dk-head__in">
           <div class="dk-head__text">
-            <h1 class="cs__h dk-title" data-reveal>${withCursor(w.title)}</h1>
-            <p class="cs__tag" data-reveal="140">${w.line}</p>
+            <h1 class="cs__h dk-title">${w.title}</h1>
+            <p class="cs__tag">${w.line}</p>
           </div>
-          <div class="dk-lamp" data-reveal="200">
+          <div class="dk-lamp">
             ${lampSvg()}
             <button class="dk-chain" type="button" aria-pressed="false" aria-label="pull the lamp's chain">
               <i class="dk-chain__line"></i><i class="dk-chain__bob"></i>
@@ -142,13 +142,13 @@ export async function render(w, mount, next) {
         </div>
         <div class="wrap">
           ${facts(w)}
-          <p class="cs__links" data-reveal="300">${links(w)}</p>
+          <p class="cs__links">${links(w)}</p>
         </div>
       </header>
 
       ${section("s-desk", "everything on it does one thing",
         "hover around. each object is one feature, and it tells you what it does, not what it is. that's how the app works too.", `
-        <figure class="dk-room wrap" data-reveal>
+        <figure class="dk-room wrap">
           <div class="dk-room__frame">
             <img class="dk-room__img" src="${pic("desk-night.png")}" alt="The little desk at night: an old computer, a desk lamp, a radio, a clock, a notebook and a flip calendar in front of a window onto city lights" width="1280" height="800">
             <img class="dk-room__img dk-room__day" src="${pic("desk-day.png")}" alt="" aria-hidden="true" width="1280" height="800" loading="lazy">
@@ -161,7 +161,7 @@ export async function render(w, mount, next) {
 
       ${section("s-computer", "planners ask too much", null, `
         <div class="dk-row wrap">
-        <div class="dk-crt" data-reveal>
+        <div class="dk-crt">
           <div class="dk-crt__glass">
             <p class="dk-crt__file mono">&gt; why_another_planner.txt</p>
             <p>every planner i tried wanted something from me: categories, priorities, a rating after every session. i'd set one up on sunday and stop opening it by wednesday.</p>
@@ -169,7 +169,7 @@ export async function render(w, mount, next) {
             <p class="dk-crt__file mono" aria-hidden="true">&gt; <span class="dk-caret"></span></p>
           </div>
         </div>
-        <figure class="dk-shot" data-reveal="120">
+        <figure class="dk-shot">
           <img src="${pic("whats-next.png")}" alt="The computer's screen up close: reading, chapter 7 is next, with a start button and four more things coming up" width="1280" height="800" loading="lazy" data-zoom="${pic("whats-next.png")}" data-alt="The computer's screen up close: reading, chapter 7 is next, with a start button and four more things coming up">
           <figcaption class="mono">lean in to the computer: one thing to do next, and what's after it.</figcaption>
         </figure>
@@ -177,7 +177,7 @@ export async function render(w, mount, next) {
 
       ${section("s-calendar", "you say when you're free, it plans the rest",
         "the week is drawn on the calendar's own paper. miss a session, and everything after it shuffles to make room.", `
-        <div class="dk-row dk-week wrap" data-reveal>
+        <div class="dk-row dk-week wrap">
           <div class="dk-paper">
             <div class="dk-paper__rings" aria-hidden="true">${"<i></i>".repeat(9)}</div>
             <p class="dk-paper__month">dec 1 – 5 · evenings</p>
@@ -205,10 +205,10 @@ export async function render(w, mount, next) {
       ${section("s-clock", "it learns by watching, not asking",
         "the clock is the focus timer. every session it times is a little data, and the plan quietly bends to it.", `
         <div class="dk-row wrap">
-          <figure class="dk-shot" data-reveal>
+          <figure class="dk-shot">
             <img src="${pic("timer.png")}" alt="The desk clock up close, set to a 30 minute focus timer, with a paper tag to pick the task and length" width="1280" height="800" loading="lazy" data-zoom="${pic("timer.png")}" data-alt="The desk clock up close, set to a 30 minute focus timer, with a paper tag to pick the task and length">
           </figure>
-          <div class="dk-est" data-reveal="120">
+          <div class="dk-est">
             <p class="dk-est__task mono">you guessed <b>${GUESS} min</b></p>
             <p class="dk-est__big"><span data-est>72</span><small>min</small></p>
             <p class="dk-est__why mono" data-why aria-live="polite">your guess, plus a little extra</p>
@@ -219,7 +219,7 @@ export async function render(w, mount, next) {
             </div>
           </div>
         </div>
-        <div class="cs__body dk-more wrap" data-reveal>
+        <div class="cs__body dk-more wrap">
           ${list([
             "one-off tasks borrow your overall ratio of real time to guessed time.",
             "the hours you actually start at are preferred next time, and breaks match the ones you really take.",
@@ -229,7 +229,7 @@ export async function render(w, mount, next) {
 
       ${section("s-notebook", "it took three tries to sit down",
         "each version kept what worked and dropped what didn't. the look moved closer to a game, and the planning asked for less.", `
-        <div class="dk-vers wrap" data-reveal>
+        <div class="dk-vers wrap">
           <div class="dk-vers__tabs" role="tablist" aria-label="versions">
             ${VERSIONS.map((v, i) => `<button type="button" role="tab" id="dk-tab-${i}" aria-controls="dk-ver-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${v.tab}</button>`).join("")}
           </div>
@@ -255,7 +255,7 @@ export async function render(w, mount, next) {
       ${section("s-under", "real pixels, drawn in code",
         "no sprites and no image files in the room. every surface is painted at runtime, then rendered small and scaled up.", `
         <div class="dk-row wrap">
-        <figure class="dk-res" data-reveal>
+        <figure class="dk-res">
           <div class="dk-res__stage" data-size="screen">
             <img src="${pic("desk-day.png")}" alt="The desk by day, shown at the size it is actually rendered" width="1280" height="800" loading="lazy">
             <span class="dk-res__w mono" aria-hidden="true">320 px</span>
@@ -266,7 +266,7 @@ export async function render(w, mount, next) {
             <button class="btn" type="button" data-size-btn="real" aria-pressed="false">what it really draws</button>
           </figcaption>
         </figure>
-        <div class="cs__body" data-reveal="120">
+        <div class="cs__body">
           ${list([
             "the room renders at a quarter of the window's size, then scales up with nearest-neighbour filtering, so the pixels are real, not a filter on top.",
             "every face is painted in code on a small canvas: the computer's screen, the clock's digits, the calendar page and the radio's display. they redraw with your real plan.",
@@ -281,15 +281,15 @@ export async function render(w, mount, next) {
       ${section("s-out", "out now on itch.io",
         "it's free for windows on itch.io. pull up a chair.", `
         ${w.video ? `
-        <figure class="dk-film wrap" data-reveal>
+        <figure class="dk-film wrap">
           <video src="${pic(w.video)}" poster="${pic("desk-night.png")}" controls muted playsinline preload="metadata" width="1280" height="800"
             aria-label="A screen recording of the little desk: looking around the room and opening each object"></video>
         </figure>` : ""}
-        <div class="wrap dk-out" data-reveal>
+        <div class="wrap dk-out">
           <p class="cs__links">${links(w)}</p>
         </div>`)}
 
-      <a class="cs__next wrap" href="${next.slug}.html" data-reveal>
+      <a class="cs__next wrap" href="${next.slug}.html">
         <strong>${next.title}</strong>
         <span class="cs__arrow" aria-hidden="true">&gt;</span>
       </a>
@@ -307,7 +307,7 @@ export async function render(w, mount, next) {
 function section(id, title, lead, inner) {
   return `
     <section class="dk-sec" id="${id}" aria-labelledby="${id}-h">
-      <div class="wrap dk-sec__head" data-reveal>
+      <div class="wrap dk-sec__head">
         <h2 class="cs__sh" id="${id}-h">${title}</h2>
         ${lead ? `<p class="dk-lead">${lead}</p>` : ""}
       </div>

@@ -19,7 +19,7 @@ export async function renderCase() {
     mount.innerHTML = `
       <div class="wrap cs__missing">
         <p class="mono pink">404 / ${slug ? `${escape(slug)}.case` : "no project picked"}</p>
-        <h1 class="cs__h">nothing here<span class="cursor" aria-hidden="true"></span></h1>
+        <h1 class="cs__h">nothing here</h1>
         <p class="cs__tag">that project doesn't exist (yet). try <a class="pink" href="dev.html">dev</a> or <a class="pink" href="design.html">design</a>.</p>
       </div>`;
     return null;
@@ -41,16 +41,16 @@ export async function renderCase() {
   mount.innerHTML = `
     <article class="cs cs--${w.theme.variant}" style="--accent:${w.theme.accent}">
       <header class="cs__head wrap" id="s-intro">
-        <h1 class="cs__h" data-reveal>${withCursor(w.title)}</h1>
-        <p class="cs__tag" data-reveal="140">${w.line}</p>
+        <h1 class="cs__h">${w.title}</h1>
+        <p class="cs__tag">${w.line}</p>
         ${facts(w)}
-        ${w.links ? `<p class="cs__links" data-reveal="260">${w.links.map((l) => `<a class="btn" href="${l.href}" target="_blank" rel="noopener noreferrer">${l.label} <span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>`).join("")}</p>` : ""}
+        ${w.links ? `<p class="cs__links">${w.links.map((l) => `<a class="btn" href="${l.href}" target="_blank" rel="noopener noreferrer">${l.label} <span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>`).join("")}</p>` : ""}
       </header>
 
 
       ${w.sections.map((s) => section(w, s)).join("")}
 
-      <a class="cs__next wrap" href="${next.slug}.html" data-reveal>
+      <a class="cs__next wrap" href="${next.slug}.html">
         <strong>${next.title}</strong>
         <span class="cs__arrow" aria-hidden="true">&gt;</span>
       </a>
@@ -70,16 +70,10 @@ export async function renderCase() {
   return w;
 }
 
-// keep the blinking cursor glued to the last word so it never wraps onto its own line
-export function withCursor(title) {
-  const k = title.lastIndexOf(" ");
-  return `${title.slice(0, k + 1)}<span class="nowrap">${title.slice(k + 1)}<span class="cursor" aria-hidden="true"></span></span>`;
-}
-
 export const meta = (label, value) => (value ? `<div><dt>${label}</dt><dd>${value}</dd></div>` : "");
 // the project's facts, laid out like the character file on the home page
 export const facts = (w) => `
-        <dl class="char cs__facts mono" data-reveal="200">
+        <dl class="char cs__facts mono">
           ${meta("role", w.role)}
           ${meta("client", w.client)}
           ${w.timeline ? meta("timeline", w.timeline) : meta("year", w.year)}
@@ -98,7 +92,7 @@ function section(w, s) {
   // blocks render in the order the section lists them
   const BLOCKS = {
     body: () => `
-      <div class="cs__body wrap" data-reveal>
+      <div class="cs__body wrap">
         ${(s.body || []).map((p) => `<p>${p}</p>`).join("")}
         ${s.points ? list(s.points) : ""}
         ${(s.lists || []).map((l) => `${l.title ? `<h3 class="cs__lt mono">${l.title}</h3>` : ""}${list(l.items)}`).join("")}
@@ -106,14 +100,14 @@ function section(w, s) {
     ratios: () => ratios(s.ratios),
     scrapbook: () => scrapbook(s.scrapbook),
     code: () => `
-      <figure class="snip wrap" data-reveal>
+      <figure class="snip wrap">
         <figcaption class="snip__bar mono"><span>${s.code.file}</span></figcaption>
         <pre class="mono"><code>${escape(s.code.text)}</code></pre>
       </figure>`,
     steps: () => `
       <ol class="steps wrap">
         ${s.steps.map((st, k) => `
-          <li class="steps__i" data-reveal="${k * 90}">
+          <li class="steps__i">
             <h3 class="steps__t">${st.title}</h3>
             <p>${st.text}</p>
           </li>`).join("")}
@@ -122,7 +116,7 @@ function section(w, s) {
     campaigns: () => campaigns(s.campaigns),
     figma: () => figma(s.figma),
     specimen: () => specimen(),
-    widget: () => `<div class="cs__stage wrap" data-widget="${s.widget}" data-sec="${idx}" data-reveal></div>`,
+    widget: () => `<div class="cs__stage wrap" data-widget="${s.widget}" data-sec="${idx}"></div>`,
     phones: () => phones(s),
     pages: () => pages(s.pages),
     bento: () => bento(s.bento, s.flip, s.solo),
@@ -133,11 +127,11 @@ function section(w, s) {
     devices: () => devices(s.devices),
     weights: () => weights(s.weights),
     thenNow: () => thenNow(s.thenNow),
-    wip: () => `<div class="wrap" data-reveal><div class="wip"><span class="wip__tag mono">${s.wip.title}</span><p>${s.wip.body}</p></div></div>`,
+    wip: () => `<div class="wrap"><div class="wip"><span class="wip__tag mono">${s.wip.title}</span><p>${s.wip.body}</p></div></div>`,
     stats: () => `
       <div class="cs__stats wrap">
         ${s.stats.map(([num, l], k) => `
-          <div class="cs__stat" data-reveal="${k * 90}"><b data-count="${num}">${num}</b><span>${l}</span></div>`).join("")}
+          <div class="cs__stat"><b data-count="${num}">${num}</b><span>${l}</span></div>`).join("")}
       </div>`,
   };
   const keys = [...new Set(Object.keys(s).map((k) => (k === "points" || k === "lists" ? "body" : k)))].filter((k) => BLOCKS[k]);
@@ -146,7 +140,7 @@ function section(w, s) {
   const fit = keys.every((k) => FIT.includes(k)) ? " cs__sec--fit"
     : keys.every((k) => FIT.includes(k) || k === "devices") ? " cs__sec--fit-sm" : "";
   const head = `
-      <header class="cs__sec-head wrap" data-reveal>
+      <header class="cs__sec-head wrap">
         ${s.label ? `<p class="cs__n mono">${s.label}</p>` : ""}
         <h2 class="cs__sh" id="${id}-h">${s.title}</h2>
         ${s.lead ? `<p class="cs__lead">${s.lead}</p>` : ""}
@@ -185,7 +179,7 @@ function ratios(list) {
   return `
     <ul class="ratios wrap" aria-label="the formats every event needs">
       ${list.map((f, k) => `
-        <li class="ratios__i" data-reveal="${k * 70}" style="--w:${f.r[0]};--h:${f.r[1]}">
+        <li class="ratios__i" style="--w:${f.r[0]};--h:${f.r[1]}">
           <span class="ratios__box">${icon(f.icon, "logo ratios__logo")}<b class="mono">${f.r[0]}:${f.r[1]}</b></span>
           <span class="sr-only">${f.name}</span>
         </li>`).join("")}
@@ -196,7 +190,7 @@ function ratios(list) {
 function weights({ title, rows }) {
   const max = Math.max(...rows.map((r) => r[1]));
   return `
-    <figure class="wts wrap" data-reveal>
+    <figure class="wts wrap">
       ${title ? `<figcaption class="wts__t mono">${title}</figcaption>` : ""}
       ${rows.map(([label, mb], k) => `
         <div class="wts__row">
@@ -216,7 +210,7 @@ function compareCards(rows) {
   return `
     <ol class="cmp wrap">
       ${rows.map((r, k) => `
-        <li class="cmp__card${r.detail ? " cmp__card--open" : ""}" data-reveal="${(k % 2) * 80}"${r.detail ? ` data-audit="${k}" tabindex="0" role="button" aria-label="${r.topic}: open a closer look"` : ""}>
+        <li class="cmp__card${r.detail ? " cmp__card--open" : ""}"${r.detail ? ` data-audit="${k}" tabindex="0" role="button" aria-label="${r.topic}: open a closer look"` : ""}>
           <p class="cmp__row cmp__row--then"><span class="cmp__k mono">2024</span><span>${r.before}</span></p>
           <p class="cmp__row cmp__row--now"><span class="cmp__k mono">2026</span><span>${r.after}</span></p>
         </li>`).join("")}
@@ -226,7 +220,7 @@ function compareCards(rows) {
 // a carousel laid out flat: every slide visible, in order, captioned
 function campaigns(list) {
   return list.map((c) => `
-    <div class="camp wrap" data-reveal>
+    <div class="camp wrap">
       <div class="camp__head">
         <h3 class="camp__name">${c.name}</h3>
         ${c.note ? `<p class="camp__note">${c.note}</p>` : ""}
@@ -244,7 +238,7 @@ function figma(frames) {
   return `
     <div class="figma wrap">
       ${frames.map((f, k) => `
-        <figure class="figma__frame cs__media" data-reveal="${k * 80}">
+        <figure class="figma__frame cs__media">
           ${zoom(f, `<img src="${f.src}"${wh(f.src)} alt="${f.alt}" loading="lazy">`)}
         </figure>`).join("")}
     </div>`;
@@ -262,11 +256,11 @@ function specimen() {
     <div class="spec wrap">
       <ul class="spec__type">
         ${type.map(([n, css], k) => `
-          <li data-reveal="${k * 70}"><span class="spec__sample" style="${css}">${n}</span></li>`).join("")}
+          <li><span class="spec__sample" style="${css}">${n}</span></li>`).join("")}
       </ul>
       <ul class="spec__col">
         ${colours.map(([n, hex], k) => `
-          <li data-reveal="${k * 70}"><span class="spec__chip" style="background:${hex}"></span><span class="mono">${n}<br><small>${hex}</small></span></li>`).join("")}
+          <li><span class="spec__chip" style="background:${hex}"></span><span class="mono">${n}<br><small>${hex}</small></span></li>`).join("")}
       </ul>
     </div>`;
 }
@@ -275,10 +269,10 @@ function specimen() {
 function phones(s) {
   return `
     <div class="phn wrap">
-      ${s.phonesTitle ? `<h3 class="phn__title" data-reveal>${s.phonesTitle}</h3>` : ""}
+      ${s.phonesTitle ? `<h3 class="phn__title">${s.phonesTitle}</h3>` : ""}
       <div class="phn__grid">
         ${s.phones.map((p) => `
-          <div class="phn__pair" data-reveal>
+          <div class="phn__pair">
             ${["before", "after"].map((side) => `
               <figure class="phn__fig phn__fig--${side} cs__media">
                 ${zoom(p[side], `<span class="phn__screen"><img src="${p[side].src}"${wh(p[side].src)} alt="${p[side].alt}" loading="lazy"></span>`, "phn__phone")}
@@ -286,7 +280,7 @@ function phones(s) {
               </figure>`).join("")}
           </div>`).join("")}
       </div>
-      ${s.phonesNote ? `<p class="phn__note" data-reveal>${s.phonesNote}</p>` : ""}
+      ${s.phonesNote ? `<p class="phn__note">${s.phonesNote}</p>` : ""}
     </div>`;
 }
 
@@ -295,7 +289,7 @@ function pages(list) {
   return `
     <ol class="pages wrap" style="--n:${list.length}">
       ${list.map((p, k) => `
-        <li class="pages__p" style="--k:${k}" data-reveal="${k * 70}">
+        <li class="pages__p" style="--k:${k}">
           ${zoom(p, `<img src="${p.src}"${wh(p.src)} alt="${p.alt}" loading="lazy">`)}
         </li>`).join("")}
     </ol>`;
@@ -304,7 +298,7 @@ function pages(list) {
 // justified rows: pieces in a row share a height and keep their own shape
 function bento(rows, flip, solo) {
   const item = (g, k) => g.flip ? `
-        <li class="bento__i" style="--ar:${g.ar}" data-reveal="${k * 70}">
+        <li class="bento__i" style="--ar:${g.ar}">
           <button class="w-flip" type="button" aria-label="flip the door hanger">
             <span class="w-flip__in">
               <img class="w-flip__front" src="${flip.front.src}" alt="${flip.front.alt}" loading="lazy">
@@ -313,7 +307,7 @@ function bento(rows, flip, solo) {
           </button>
           <p class="bento__cap">${flip.cap}</p>
         </li>` : `
-        <li class="bento__i cs__media" style="--ar:${g.ar}" data-reveal="${k * 70}">
+        <li class="bento__i cs__media" style="--ar:${g.ar}">
           ${zoom(g, `<img src="${g.src}" alt="${g.alt}" loading="lazy">`, "bento__img")}
           <p class="bento__cap">${g.cap}</p>
         </li>`;
@@ -327,7 +321,7 @@ function reels(list) {
   return `
     <ul class="reels wrap">
       ${list.map((r, k) => `
-        <li class="reels__i${r.big ? " reels__i--big" : ""}" data-reveal="${k * 70}">
+        <li class="reels__i${r.big ? " reels__i--big" : ""}">
           <button class="w-reel" type="button" aria-label="play reel ${k + 1}">
             <video src="${r.src}" poster="${poster(r.src)}"${wh(poster(r.src))} muted loop playsinline preload="none"></video>
             <span class="w-reel__play" aria-hidden="true">▶</span>
@@ -345,16 +339,16 @@ function series(list, idx) {
       ${list.map((p, k) => `
         <article class="ser__item${p.widget === "select" ? " ser__item--wide" : ""}" style="--accent:${p.accent || "var(--accent)"}">
           <div class="ser__grid wrap">
-            <header class="ser__head" data-reveal>
+            <header class="ser__head">
               <h3 class="ser__name">${p.name}</h3>
               <p class="ser__line">${p.line}</p>
             </header>
             <div class="ser__piece">
-              ${p.widget ? `<div class="cs__stage" data-widget="${p.widget}" data-sec="${idx}" data-ser="${k}" data-reveal></div>` : ""}
+              ${p.widget ? `<div class="cs__stage" data-widget="${p.widget}" data-sec="${idx}" data-ser="${k}"></div>` : ""}
               ${p.gallery ? `
               <ol class="ser__gallery">
                 ${p.gallery.map((g, j) => `
-                  <li class="cs__media" data-reveal="${j * 80}">${zoom(g, `<img src="${g.src}"${wh(g.src)} alt="${g.alt}" loading="lazy">`)}</li>`).join("")}
+                  <li class="cs__media">${zoom(g, `<img src="${g.src}"${wh(g.src)} alt="${g.alt}" loading="lazy">`)}</li>`).join("")}
               </ol>` : ""}
             </div>
           </div>
@@ -364,7 +358,7 @@ function series(list, idx) {
 
 function video(v) {
   return `
-    <figure class="vid wrap" data-reveal>
+    <figure class="vid wrap">
       <div class="vid__frame cs__media"><video src="${v.src}" poster="${poster(v.src)}"${wh(poster(v.src))} controls playsinline preload="none"></video></div>
       <figcaption class="mono">${v.cap}</figcaption>
     </figure>`;
@@ -387,7 +381,7 @@ function devices(list) {
   return `
     <div class="dev wrap">
       ${list.map((d, k) => `
-        <figure class="dev__${d.kind} cs__media" data-reveal="${k * 100}">
+        <figure class="dev__${d.kind} cs__media">
           <span class="dev__screen"><img src="${d.src}"${wh(d.src)} alt="${d.alt}" loading="lazy"></span>
         </figure>`).join("")}
     </div>`;
@@ -395,7 +389,7 @@ function devices(list) {
 
 function thenNow({ then, now }) {
   const col = (c, side) => `
-    <div class="tn__col tn__col--${side}" data-reveal="${side === "now" ? 120 : 0}">
+    <div class="tn__col tn__col--${side}">
       <p class="tn__year">${c.year}</p>
       <h3 class="tn__name">${c.name}</h3>
       ${c.stack ? `<p class="tn__stack mono">${c.stack}</p>` : ""}

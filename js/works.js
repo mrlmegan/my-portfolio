@@ -23,8 +23,8 @@ export function tile(w, h = "h2") {
         </div>
       </a>`;
 }
-const card = (w, i) => `
-    <li data-reveal="${(i % 2) * 90}">${tile(w)}
+const card = (w) => `
+    <li>${tile(w)}
     </li>`;
 
 export function renderWorks(kind) {
@@ -34,8 +34,8 @@ export function renderWorks(kind) {
 
   mount.innerHTML = `
     <header class="wp">
-      <h1 class="wp__h" data-reveal>${kind}<span class="cursor" aria-hidden="true"></span></h1>
-      <div class="wp__row" data-reveal="140">
+      <h1 class="wp__h">${kind}</h1>
+      <div class="wp__row">
         <p class="wp__sub">${P.sub}</p>
       </div>
     </header>

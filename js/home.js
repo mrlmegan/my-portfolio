@@ -1,14 +1,12 @@
 // home page: the three featured case studies, the about collage, the 1P sprite
-// and the tool logos around skills.ts
 import { FLAGSHIPS } from "./data.js";
 import { walker } from "./sprite.js";
-import { icon } from "./icons.js";
 import { tile } from "./works.js";
 import { wh } from "./sizes.js";
 
 // the same picture tile as the dev and design pages
-const card = (w, i) => `
-    <li data-reveal="${i * 90}">${tile(w, "h3")}
+const card = (w) => `
+    <li>${tile(w, "h3")}
     </li>`;
 
 // the senior-page collage from the yearbook, cut into its polaroids.
@@ -40,11 +38,6 @@ function collage() {
     <ul class="collage__phone">${phone}</ul>`;
 }
 
-// tool logos either side of skills.ts
-const LEFT = ["javascript", "html", "css", "python", "java", "c++", "react", "vite", "git", "github"];
-const RIGHT = ["vs code", "intellij", "figma", "canva", "davinci resolve", "mailchimp", "meta business suite", "notion", "blender"];
-const logos = (names) => names.map((n, k) => `<li style="--k:${k}" data-skill="${n}" title="${n}">${icon(n)}</li>`).join("");
-
 export function renderHome() {
   const works = document.getElementById("selected-list");
   if (works) works.innerHTML = FLAGSHIPS().map(card).join("");
@@ -75,11 +68,4 @@ export function renderHome() {
   // 1P walks across under the heading, over and over
   const walk = document.getElementById("walk");
   if (walk) walker(walk, document.getElementById("about-title"));
-
-  const l = document.getElementById("logos-l");
-  const r = document.getElementById("logos-r");
-  if (l && r) {
-    l.innerHTML = logos(LEFT);
-    r.innerHTML = logos(RIGHT);
-  }
 }
