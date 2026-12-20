@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Marck+Script&family=Poppins:wght@400;500;600;800&family=Silkscreen&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Newsreader:ital,opsz,wght@1,6..72,300..500&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script>
     document.documentElement.classList.remove("no-js");
@@ -28,23 +28,15 @@
   <script type="module" src="js/main.js"></script>
 </head>
 <body data-page="404">
-  <a class="skip" href="#main">skip to content</a>
-  <div id="site-nav"></div>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <main id="main">
-    <div class="wrap cs__missing">
-      <p class="cs__crumb mono"><span class="pink">404</span> / page not found</p>
-      <h1 class="cs__h">lost the <span class="nowrap">trail<span class="cursor" aria-hidden="true"></span></span></h1>
-      <p class="cs__tag">this page doesn't exist, or it moved. try one of these instead:</p>
-      <p class="cs__links">
-        <a class="btn btn--fill" href="index.html">home</a>
-        <a class="btn" href="index.html#work">selected work</a>
-        <a class="btn" href="dev.html">dev</a>
-        <a class="btn" href="design.html">design</a>
-      </p>
-    </div>
+  <main id="main" class="lost">
+    <p class="lbl">404</p>
+    <h1 class="side__name">Page not found</h1>
+    <p class="sub">This page doesn't exist, or it moved.</p>
+    <p class="lost__home"><a href="index.html">Back to the work</a></p>
+    <nav class="doodles" id="site-out" aria-label="contact"></nav>
   </main>
 
-  <div id="site-footer" data-variant="page"></div>
 </body>
 </html>

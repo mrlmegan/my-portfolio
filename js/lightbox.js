@@ -17,7 +17,7 @@ function open(src, alt) {
     dialog = document.createElement("dialog");
     dialog.className = "lightbox";
     dialog.setAttribute("aria-label", "enlarged image");
-    dialog.innerHTML = `<img alt=""><button class="lightbox__x mono" type="button">close <span aria-hidden="true">✕</span></button>`;
+    dialog.innerHTML = `<img alt=""><button class="lightbox__x" type="button">Close <span aria-hidden="true">✕</span></button>`;
     dialog.addEventListener("click", () => dialog.close());
     // put focus back where it was, so keyboard users don't lose their place
     dialog.addEventListener("close", () => opener?.focus({ preventScroll: true }));

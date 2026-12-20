@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#000000">
   <link rel="canonical" href="https://mrlmegan.github.io/my-portfolio/work.html">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="megan ulambayar">
+  <meta property="og:site_name" content="Megan Ulambayar">
   <meta property="og:title" content="case study · megan ulambayar">
   <meta property="og:description" content="A case study by Megan Ulambayar: the context, the design decisions, how it was built and how it turned out.">
   <meta property="og:url" content="https://mrlmegan.github.io/my-portfolio/work.html">
@@ -18,10 +18,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Marck+Script&family=Poppins:wght@400;500;600;800&family=Silkscreen&display=swap">
-  <link rel="stylesheet" href="css/style.css">
+  <style>body { margin: 0; background: #000000; color: #e8c3cd; font: 14px/1.5 system-ui, sans-serif; text-transform: lowercase; } a { color: inherit; } p { padding: 24px; }</style>
   <script>
     // old links: work.html?p=little-desk now lives at little-desk.html
     (function () {
@@ -29,21 +26,11 @@
       if (p && /^[a-z0-9-]+$/.test(p)) location.replace(p + ".html" + location.hash);
     })();
   </script>
-  <script>
-    document.documentElement.classList.remove("no-js");
-    // if the scripts never start, don't leave anything hidden
-    setTimeout(function () { if (!document.documentElement.classList.contains("reveal-ready")) document.documentElement.classList.add("reveal-off"); }, 2500);
-  </script>
-  <script type="module" src="js/main.js"></script>
 </head>
 <body data-page="work">
-  <a class="skip" href="#main">skip to content</a>
-  <div id="site-nav"></div>
-
-  <main id="main">
-    <div id="case"></div>
-  </main>
-
-  <div id="site-footer" data-variant="page"></div>
+  <!-- every project lives on the home page now; this page keeps its own address and link
+       preview, then sends you to the project there -->
+  <script>location.replace("index.html" + (document.body.dataset.slug ? "#" + document.body.dataset.slug : ""));</script>
+  <p><a href="index.html">this project now lives on the home page</a></p>
 </body>
 </html>

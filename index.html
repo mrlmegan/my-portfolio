@@ -3,25 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>megan ulambayar · i design interfaces, then i build them</title>
+  <title>Megan Ulambayar</title>
   <meta name="description" content="Megan Ulambayar, computer science student at UMass Amherst working across software engineering and interface design. Case studies: the little desk (a study planner disguised as a cozy pixel room, out now for Windows), the Menkai website redesign, A+ marketing campaigns and UMass Design event graphics.">
   <meta name="theme-color" content="#000000">
   <link rel="canonical" href="https://mrlmegan.github.io/my-portfolio/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="megan ulambayar">
-  <meta property="og:title" content="megan ulambayar · i design interfaces, then i build them">
+  <meta property="og:site_name" content="Megan Ulambayar">
+  <meta property="og:title" content="Megan Ulambayar">
   <meta property="og:description" content="Computer science student at UMass Amherst. I design interfaces, then I build them. My study planner, the little desk, is out now on itch.io.">
   <meta property="og:url" content="https://mrlmegan.github.io/my-portfolio/">
   <meta property="og:image" content="https://mrlmegan.github.io/my-portfolio/assets/img/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Megan Ulambayar's portfolio on a black drafting grid">
+  <meta property="og:image:alt" content="Megan Ulambayar's portfolio: a large opening sentence with small project pictures set into it, beside a slim bar with her name in Mongolian script, pink on black">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Marck+Script&family=Poppins:wght@400;500;600;800&family=Silkscreen&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Newsreader:ital,opsz,wght@1,6..72,300..500&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script>
     document.documentElement.classList.remove("no-js");
@@ -31,145 +31,225 @@
   <script type="module" src="js/main.js"></script>
 </head>
 <body data-page="home">
-  <a class="skip" href="#main">skip to content</a>
-  <div id="site-nav"><!--pre-->
-<nav class="nav" aria-label="main">
-      <div class="nav__in">
-        <a class="nav__logo" href="index.html" aria-label="home">
-          <span class="nav__long">megan.ulambayar</span><span class="nav__short" aria-hidden="true">m.u</span>
-        </a>
-        <ul class="nav__links"><li><a class="nav__a" href="dev.html">
-      dev
-    </a></li><li><a class="nav__a" href="design.html">
-      design
-    </a></li><li><a class="nav__a" href="https://www.linkedin.com/in/megan-ulambayar/" target="_blank" rel="noopener noreferrer">
-      linkedin<span class="nav__arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>
-    </a></li><li><a class="nav__a" href="assets/UlambayarMegan_Resume.pdf" target="_blank" rel="noopener noreferrer">
-      resume<span class="nav__arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>
-    </a></li></ul>
-      </div>
+  <!-- the index opens folded, unless you left it open last time -->
+  <script>try { if (localStorage.getItem("index") === "open") document.documentElement.classList.add("side-open"); } catch (e) {}</script>
+  <a class="skip" href="#stage">Skip to content</a>
+  <div class="frame">
+    <!-- the bar: the index folded down to my middle name in mongolian script and five small
+         icons. click it (anywhere but an icon) and the full index comes back; it stays open
+         until you fold it again -->
+    <nav class="rail" aria-label="pages">
+      <button class="rail__open" id="rail-open" type="button" aria-expanded="false" aria-controls="side" aria-label="Open the index">
+        <img class="rail__script" src="assets/img/brand/script.webp" alt="" width="98" height="360">
+        <svg class="i rail__cue" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3 H13.5 V13 H2.5 Z M6 3 V13 M8.6 6.4 L10.2 8 L8.6 9.6"/></svg>
+      </button>
+      <div class="rail__icons" id="rail-icons"><!--pre-->
+    <a class="rail__i" href="#about" data-page="about" aria-label="about me" data-tip="about me"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5 H12.5 V13.5 H4 C3.2 13.5 2.8 13 2.8 12.3 V3.7 C2.8 3 3.2 2.5 4 2.5 Z M5.5 2.5 V13.5 M7.5 5.5 H10.5"></path></svg></a>
+    <a class="rail__i" href="#email" data-page="email" aria-label="email" data-tip="email"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4 H14 V12 H2 Z M2 4.5 L8 9 L14 4.5"></path></svg></a>
+    <a class="rail__i" href="#linkedin" data-page="linkedin" aria-label="linkedin" data-tip="linkedin"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5 H13 V13.5 H3 Z M6.5 4.5 V2.5 H9.5 V4.5 M5.5 11.5 C5.8 10.2 6.8 9.6 8 9.6 C9.2 9.6 10.2 10.2 10.5 11.5 M8 8.4 A1.3 1.3 0 1 0 8 5.8 A1.3 1.3 0 1 0 8 8.4 Z"></path></svg></a>
+    <a class="rail__i" href="#github" data-page="github" aria-label="github" data-tip="github"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 4 H12.5 V10.5 H3.5 Z M1.8 12.5 H14.2 M6.5 6.2 L5.2 7.3 L6.5 8.4 M9.5 6.2 L10.8 7.3 L9.5 8.4"></path></svg></a>
+    <a class="rail__i" href="#resume" data-page="resume" aria-label="résumé" data-tip="résumé"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2 H10 L13 5 V14 H4 Z M10 2 V5 H13 M6 8 H11 M6 10.5 H10"></path></svg></a><!--/pre--></div>
     </nav>
-<!--/pre--></div>
+    <!-- the index: who, the work, and the doodles that open each way to get in touch -->
+    <aside class="side" id="side">
+      <button class="side__fold" id="side-fold" type="button" aria-expanded="true" aria-controls="side" aria-label="Fold the index">
+        <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3 H13.5 V13 H2.5 Z M6 3 V13 M10.2 6.4 L8.6 8 L10.2 9.6"/></svg>
+      </button>
+      <!-- on a phone, with a project or page open, this brings the work list and the doodles back -->
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false">menu</button>
+      <a class="who" href="#" aria-label="Megan Ulambayar, about me">
+        <!-- my middle name, in traditional mongolian script, written top to bottom: as tall as the two rows of my name -->
+        <img class="who__script" src="assets/img/brand/script.webp" alt="" width="98" height="360">
+        <h1 class="who__name" aria-label="Megan Ulambayar"><span data-roll>Megan</span><span data-roll>Ulambayar</span></h1>
+      </a>
+      <nav class="side__nav" aria-label="work">
+        <ol class="side__list" id="index-list"><!--pre-->
+    <li><a class="row" href="#little-desk" data-slug="little-desk"><span data-roll="">The Little Desk</span><span class="row__year">2026</span></a></li>
+    <li><a class="row" href="#menkai" data-slug="menkai"><span data-roll="">Menkai</span><span class="row__year">2024–26</span></a></li><!--/pre--></ol>
+        <ol class="side__list side__list--design" id="design-list"><!--pre-->
+    <li><a class="row" href="#aplus" data-slug="aplus"><span data-roll="">A+ Gutter &amp; Window</span><span class="row__year">2026</span></a></li>
+    <li><a class="row" href="#yearbook" data-slug="yearbook"><span data-roll="">ASU Yearbook</span><span class="row__year">2023–25</span></a></li>
+    <li><a class="row" href="#umass-design" data-slug="umass-design"><span data-roll="">UMass Design</span><span class="row__year">2026</span></a></li><!--/pre--></ol>
+      </nav>
+      <nav class="doodles" id="site-out" aria-label="contact"><!--pre-->
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="boil" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="1" result="n"></feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8"></feDisplacementMap>
+    </filter>
+  </svg>
+    <a class="doodle doodle--about" href="#about" data-page="about" aria-label="about me" data-tip="about me"><svg viewBox="0 0 160 140" aria-hidden="true"><g class="doodle__lines">
+    <g class="nb__photo"><path class="f" d="M112 50 L146 56 L140 98 L106 92 Z"></path><path d="M114 55 L141 60 L137 86 L110 81 Z"></path></g>
+    <path class="f" d="M34 26 H128 Q132 26 132 30 V128 Q132 132 128 132 H34"></path>
+    <path d="M30 23 H125 Q129 23 129 27 V127"></path>
+    <g class="nb__cover">
+      <rect class="f" x="26" y="18" width="100" height="108" rx="4"></rect>
+      <rect x="50" y="40" width="56" height="24" rx="2"></rect>
+      <path d="M57 49 C64 47 72 51 80 48 C88 46 94 50 99 48"></path><path d="M57 56 C63 55 69 57 76 55"></path>
+      <path d="M112 18 V126"></path>
+      <path class="f" d="M96 12 L120 20 L116 31 L92 23 Z"></path>
+      <path d="M95 104 C95 99 101 98 103 102 C105 98 111 99 111 104 C111 109 103 114 103 114 C103 114 95 109 95 104 Z"></path>
+      <path d="M46 92 L48 98 L54 98 L49 102 L51 108 L46 104 L41 108 L43 102 L38 98 L44 98 Z"></path>
+    </g>
+    <path d="M22 32 C17 32 17 38 22 38 H31 M22 48 C17 48 17 54 22 54 H31 M22 64 C17 64 17 70 22 70 H31 M22 80 C17 80 17 86 22 86 H31 M22 96 C17 96 17 102 22 102 H31 M22 112 C17 112 17 118 22 118 H31"></path></g></svg></a>
+    <a class="doodle doodle--email" href="#email" data-page="email" aria-label="email" data-tip="email"><svg viewBox="0 0 160 140" aria-hidden="true"><g class="doodle__lines">
+    <rect class="f" x="18" y="44" width="124" height="82" rx="5"></rect>
+    <g class="em__letter">
+      <rect class="f" x="32" y="30" width="96" height="74" rx="3"></rect>
+      <path d="M44 46 H96 M44 56 H116 M44 66 H108 M44 76 H88"></path>
+      <path d="M106 84 C106 80 111 79 112.5 82.5 C114 79 119 80 119 84 C119 88 112.5 92 112.5 92 C112.5 92 106 88 106 84 Z"></path>
+    </g>
+    <path class="f" d="M18 60 L80 96 L142 60 V121 Q142 126 137 126 H23 Q18 126 18 121 Z"></path>
+    <path d="M18 126 L66 88 M142 126 L94 88"></path>
+    <g class="em__flap">
+      <path class="f" d="M18 49 Q18 44 23 44 H137 Q142 44 142 49 L80 88 Z"></path>
+      <circle class="f" cx="80" cy="82" r="9"></circle>
+      <path d="M76 82 C76 79.5 79 79 80 81 C81 79 84 79.5 84 82 C84 84.5 80 87 80 87 C80 87 76 84.5 76 82 Z"></path>
+    </g>
+    <rect x="114" y="98" width="18" height="20" rx="1.5" stroke-dasharray="2.5 2.5"></rect>
+    <path d="M117 114 L121 107 L124 111 L126 108 L129 114"></path></g></svg></a>
+    <a class="doodle doodle--linkedin" href="#linkedin" data-page="linkedin" aria-label="linkedin" data-tip="linkedin"><svg viewBox="0 0 160 140" aria-hidden="true"><g class="doodle__lines">
+    <path d="M60 0 L74 30 M100 0 L86 30"></path>
+    <g class="li__card">
+      <rect class="f" x="70" y="24" width="20" height="12" rx="3"></rect>
+      <rect class="f" x="42" y="34" width="76" height="100" rx="9"></rect>
+      <rect x="68" y="41" width="24" height="5" rx="2.5"></rect>
+      <circle class="f" cx="80" cy="66" r="12"></circle>
+      <path d="M74 70 C76 73 84 73 86 70 M75.5 63 V64.5 M84.5 63 V64.5"></path>
+      <path d="M58 89 H102 M64 97 H96"></path>
+      <rect x="62" y="104" width="36" height="22" rx="4"></rect>
+      <path d="M70 113 V121 M70 108.5 V109 M76 121 V113 M76 116 C77 112 84 112 84 116 V121"></path>
+      <path d="M88 108 V109.5"></path>
+    </g></g></svg></a>
+    <a class="doodle doodle--github" href="#github" data-page="github" aria-label="github" data-tip="github"><svg viewBox="0 0 160 140" aria-hidden="true"><g class="doodle__lines">
+    <rect class="f" x="28" y="18" width="104" height="74" rx="7"></rect>
+    <rect x="37" y="27" width="86" height="56" rx="2"></rect>
+    <path d="M44 34 H48 M52 34 H56 M60 34 H64"></path>
+    <path class="lt__code" pathLength="1" d="M47 45 L55 51 L47 57 M61 57 H75 M47 67 H95 M47 75 H83"></path>
+    <path class="lt__cursor" d="M100 67 V73"></path>
+    <path class="f" d="M14 102 H146 L137 116 Q136 118 133 118 H27 Q24 118 23 116 Z"></path>
+    <path d="M28 92 L14 102 M132 92 L146 102 M68 110 H92"></path></g></svg></a>
+    <a class="doodle doodle--resume" href="#resume" data-page="resume" aria-label="résumé" data-tip="résumé"><svg viewBox="0 0 160 140" aria-hidden="true"><g class="doodle__lines">
+    <rect class="f" x="34" y="18" width="92" height="116" rx="7"></rect>
+    <g class="rs__page">
+      <rect class="f" x="45" y="32" width="70" height="92" rx="2"></rect>
+      <rect x="53" y="42" width="18" height="18" rx="2"></rect>
+      <circle cx="62" cy="48.5" r="3.2"></circle><path d="M56 59 C57 54 67 54 68 59"></path>
+      <path d="M77 46 H106 M77 54 H98"></path>
+      <path class="rs__lines" pathLength="1" d="M53 72 H107 M53 81 H101 M53 90 H107 M53 99 H93"></path>
+      <path d="M100 108 L101.5 112 L106 112 L102.5 114.5 L104 119 L100 116.2 L96 119 L97.5 114.5 L94 112 L98.5 112 Z"></path>
+    </g>
+    <rect class="f" x="62" y="10" width="36" height="16" rx="4"></rect>
+    <circle cx="80" cy="15" r="2.5"></circle></g></svg></a><!--/pre--></nav>
+    </aside>
 
-  <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__stage">
-        <p class="hero__hello script" lang="mn">сайн байна уу,</p>
-        <h1 class="hero__title" id="hero-title">
-          <span class="hero__line">i design interfaces,</span>
-          <span class="hero__line hero__line--big">then i build them</span>
-        </h1>
-      </div>
-      <div class="hero__foot">
-        <p class="hero__sub">i'm megan, a computer science student at umass amherst. my study planner, <a href="little-desk.html">the little desk</a>, is out now on itch.io.</p>
-        <div class="hero__cta">
-          <a class="btn btn--fill btn--lg" href="#work">view selected work <span class="arrow arrow--down" aria-hidden="true">↘</span></a>
-          <a class="btn btn--lg" href="#contact">get in touch <span class="arrow" aria-hidden="true">↗</span></a>
+    <!-- the stage: the only thing that changes. the about first, then a project or a contact page -->
+    <main class="stage" id="stage" tabindex="-1">
+      <section class="view view--about" id="view-about" aria-label="about Megan"><!--pre-->
+    <div class="ab">
+      <header class="hero">
+        <div class="hero__text">
+          <h2 class="ab__hello"><span class="w" style="--i: 0;">Hello,</span> <span class="w" style="--i: 1;">I'm</span> <em><span class="w" style="--i: 2;">Megan</span></em><span class="w" style="--i: 3;">.</span> <span class="ab__soft"><span class="w" style="--i: 4;">I</span> <span class="w" style="--i: 5;">design</span> <span class="w" style="--i: 6;">in</span> <span class="w" style="--i: 7;">Figma,</span> <span class="w" style="--i: 8;">then</span> <span class="w" style="--i: 9;">build</span> <span class="w" style="--i: 10;">it</span> <span class="w" style="--i: 11;">myself:</span></span> <a class="hl" href="#little-desk" data-hint="little-desk"><span class="w" style="--i: 12;">a</span> <span class="w" style="--i: 13;">planner</span> <span class="w" style="--i: 14;">that</span> <span class="w" style="--i: 15;">lives</span> <span class="w" style="--i: 16;">in</span> <span class="w" style="--i: 17;">a</span> <span class="w" style="--i: 18;">pixel</span> <span class="nw"><span class="w" style="--i: 19;">room</span><img class="chip w-pop" src="assets/img/thumbs/little-desk.jpg" alt="" width="1440" height="1080" decoding="async" style="--i: 20;"></span></a><span class="ab__soft"><span class="w" style="--i: 21;">,</span></span> <a class="hl" href="#menkai" data-hint="menkai"><span class="w" style="--i: 22;">a</span> <span class="w" style="--i: 23;">truck</span> <span class="w" style="--i: 24;">dealer's</span> <span class="nw"><span class="w" style="--i: 25;">website</span><img class="chip w-pop" src="assets/img/thumbs/menkai.jpg" alt="" width="1440" height="1080" decoding="async" style="--i: 26;"></span></a><span class="ab__soft"><span class="w" style="--i: 27;">,</span> <span class="w" style="--i: 28;">and</span></span> <span class="hl"><span class="w" style="--i: 29;">design</span> <span class="nw"><span class="w" style="--i: 30;">work</span><span class="chips w-pop" style="--i: 31;"><a href="#aplus" data-hint="aplus" aria-label="A+ Gutter &amp; Window"><img class="chip" src="assets/img/thumbs/aplus.jpg" alt="" width="1440" height="1080" decoding="async"></a><a href="#yearbook" data-hint="yearbook" aria-label="ASU Yearbook"><img class="chip" src="assets/img/thumbs/yearbook.jpg" alt="" width="1440" height="1080" decoding="async"></a><a href="#umass-design" data-hint="umass-design" aria-label="UMass Design"><img class="chip" src="assets/img/thumbs/umass-design.jpg" alt="" width="1440" height="1080" decoding="async"></a></span></span></span> <span class="ab__soft"><span class="w" style="--i: 32;">along</span> <span class="w" style="--i: 33;">the</span> <span class="w" style="--i: 34;">way.</span></span></h2>
+          <p class="ab__sub">Computer science at UMass Amherst, working where engineering meets design.</p>
         </div>
-      </div>
-    </section>
+        <nav class="dock" aria-label="Open">
+          <button class="fold" type="button" id="fold-projects" aria-expanded="false" aria-controls="projects"><svg class="fold__svg" viewBox="0 0 72 60" aria-hidden="true">
+  <path class="fold__back" d="M6 12 A5 5 0 0 1 11 7 H26.5 A4 4 0 0 1 29.4 8.2 L33 12 H61 A5 5 0 0 1 66 17 V50 A5 5 0 0 1 61 55 H11 A5 5 0 0 1 6 50 Z"></path>
+  <rect class="fold__paper" x="12" y="14" width="48" height="30" rx="2.5"></rect>
+  <g class="fold__front"><path d="M6 24 A5 5 0 0 1 11 19 H61 A5 5 0 0 1 66 24 V50 A5 5 0 0 1 61 55 H11 A5 5 0 0 1 6 50 Z"></path><path class="fold__shine" d="M11 20.2 H61"></path><g class="fold__glyph" transform="translate(28 29)"><path d="M3 3 H7 V7 H3 Z M9 3 H13 V7 H9 Z M3 9 H7 V13 H3 Z M9 9 H13 V13 H9 Z"></path></g></g>
+</svg><span class="fold__name">Projects</span></button>
+          <a class="fold" href="#resume" data-pop="resume" aria-haspopup="dialog"><svg class="fold__svg" viewBox="0 0 72 60" aria-hidden="true">
+  <path class="fold__back" d="M6 12 A5 5 0 0 1 11 7 H26.5 A4 4 0 0 1 29.4 8.2 L33 12 H61 A5 5 0 0 1 66 17 V50 A5 5 0 0 1 61 55 H11 A5 5 0 0 1 6 50 Z"></path>
+  <rect class="fold__paper" x="12" y="14" width="48" height="30" rx="2.5"></rect>
+  <g class="fold__front"><path d="M6 24 A5 5 0 0 1 11 19 H61 A5 5 0 0 1 66 24 V50 A5 5 0 0 1 61 55 H11 A5 5 0 0 1 6 50 Z"></path><path class="fold__shine" d="M11 20.2 H61"></path><g class="fold__glyph" transform="translate(28 29)"><path d="M4 2 H10 L13 5 V14 H4 Z M10 2 V5 H13 M6 8 H11 M6 10.5 H10"></path></g></g>
+</svg><span class="fold__name">Résumé</span></a>
+          <a class="fold" href="#email" data-pop="email" aria-haspopup="dialog"><svg class="fold__svg" viewBox="0 0 72 60" aria-hidden="true">
+  <path class="fold__back" d="M6 12 A5 5 0 0 1 11 7 H26.5 A4 4 0 0 1 29.4 8.2 L33 12 H61 A5 5 0 0 1 66 17 V50 A5 5 0 0 1 61 55 H11 A5 5 0 0 1 6 50 Z"></path>
+  <rect class="fold__paper" x="12" y="14" width="48" height="30" rx="2.5"></rect>
+  <g class="fold__front"><path d="M6 24 A5 5 0 0 1 11 19 H61 A5 5 0 0 1 66 24 V50 A5 5 0 0 1 61 55 H11 A5 5 0 0 1 6 50 Z"></path><path class="fold__shine" d="M11 20.2 H61"></path><g class="fold__glyph" transform="translate(28 29)"><path d="M2 4 H14 V12 H2 Z M2 4.5 L8 9 L14 4.5"></path></g></g>
+</svg><span class="fold__name">Say hi</span></a>
+        </nav>
+      </header>
 
-    <section class="selected wrap" id="work" aria-labelledby="work-title">
-      <div class="section-head" data-reveal>
-        <div>
-          <h2 class="pixel h-section" id="work-title"><a href="dev.html">&gt; selected works</a></h2>
+      <!-- the projects folder opens this, right here; until then the hero is the whole screen -->
+      <section class="ab__projects" id="projects" aria-label="Projects">
+        <div class="ab__projects-in" inert="">
+          <div class="pcards" style="--n:2">
+            <a class="pcard" href="#little-desk" data-card="little-desk">
+              <span class="pcard__pic"><img src="assets/img/thumbs/little-desk.jpg" alt="" width="1440" height="1080" loading="lazy" decoding="async"></span>
+              <span class="pcard__body">
+                <span class="pcard__name"><span class="pcard__title" data-roll="">The Little Desk</span><span class="row__year">2026</span></span>
+                <span class="pcard__line">A study planner disguised as a cozy pixel room. It plans your week around when you're free, then learns how long things really take you.</span>
+              </span>
+            </a>
+            <a class="pcard" href="#menkai" data-card="menkai">
+              <span class="pcard__pic"><img src="assets/img/thumbs/menkai.jpg" alt="" width="1440" height="1080" loading="lazy" decoding="async"></span>
+              <span class="pcard__body">
+                <span class="pcard__name"><span class="pcard__title" data-roll="">Menkai</span><span class="row__year">2024–26</span></span>
+                <span class="pcard__line">A truck dealer's first website, then my own concept redesign of it in React.</span>
+              </span>
+            </a>
+          </div>
+          <a class="ab__reel" href="#little-desk">
+            <span class="ab__reel-pic"><video src="assets/img/little-desk/demo.mp4" poster="assets/img/little-desk/demo.jpg" width="1152" height="720" muted="" loop="" playsinline="" preload="none"></video></span>
+            <span class="ab__reel-cap"><span><b>The Little Desk</b>, running</span><span>Open the project <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 L11 5 M6 5 H11 V10"></path></svg></span></span>
+          </a>
+          <div class="pcards pcards--small" style="--n:3">
+            <a class="pcard" href="#aplus" data-card="aplus">
+              <span class="pcard__pic"><img src="assets/img/thumbs/aplus.jpg" alt="" width="1440" height="1080" loading="lazy" decoding="async"></span>
+              <span class="pcard__body">
+                <span class="pcard__name"><span class="pcard__title" data-roll="">A+ Gutter &amp; Window</span><span class="row__year">2026</span></span>
+                <span class="pcard__line">Seasonal campaigns, reels and newsletters for a local service business.</span>
+              </span>
+            </a>
+            <a class="pcard" href="#yearbook" data-card="yearbook">
+              <span class="pcard__pic"><img src="assets/img/thumbs/yearbook.jpg" alt="" width="1440" height="1080" loading="lazy" decoding="async"></span>
+              <span class="pcard__body">
+                <span class="pcard__name"><span class="pcard__title" data-roll="">ASU Yearbook</span><span class="row__year">2023–25</span></span>
+                <span class="pcard__line">Two editions as editor-in-chief, designed like a scrapbook.</span>
+              </span>
+            </a>
+            <a class="pcard" href="#umass-design" data-card="umass-design">
+              <span class="pcard__pic"><img src="assets/img/thumbs/umass-design.jpg" alt="" width="1440" height="1080" loading="lazy" decoding="async"></span>
+              <span class="pcard__body">
+                <span class="pcard__name"><span class="pcard__title" data-roll="">UMass Design</span><span class="row__year">2026</span></span>
+                <span class="pcard__line">Event graphics for a student design club: a new theme every time, one identity throughout.</span>
+              </span>
+            </a>
+          </div>
         </div>
-      </div>
-      <ol class="fcards" id="selected-list"><!--pre-->
-    <li data-reveal="0" style="--d: 0ms;">
-      <a class="tile" href="menkai.html" style="--accent:#e5342b">
-        <img class="tile__img" src="assets/img/thumbs/menkai.jpg" alt="" loading="lazy" decoding="async">
-        <span class="tile__chip mono">2024 · 2026</span>
-        <h3 class="tile__t">menkai website redesign</h3>
-      </a>
-    </li>
-    <li data-reveal="90" style="--d: 90ms;">
-      <a class="tile" href="little-desk.html" style="--accent:#ffb35c">
-        <img class="tile__img" src="assets/img/thumbs/little-desk.jpg" alt="" loading="lazy" decoding="async">
-        <span class="tile__chip mono">2026</span>
-        <h3 class="tile__t">the little desk</h3>
-      </a>
-    </li>
-    <li data-reveal="180" style="--d: 180ms;">
-      <a class="tile" href="aplus.html" style="--accent:#f2c94c">
-        <img class="tile__img" src="assets/img/thumbs/aplus.jpg" alt="" loading="lazy" decoding="async">
-        <span class="tile__chip mono">2026</span>
-        <h3 class="tile__t">a+ gutter &amp; window cleaning</h3>
-      </a>
-    </li><!--/pre--></ol>
-    </section>
+      </section>
 
-    <section class="about" id="about" aria-labelledby="about-title">
-      <div class="wrap screen">
-        <h2 class="about__h" id="about-title" data-reveal>hi, i'm me<span class="g-hook">g</span>an<span class="pink">.</span></h2>
-        <div class="walk" id="walk" aria-hidden="true"></div>
-        <div class="about__row">
-          <dl class="char mono" data-reveal="80" aria-label="character file">
-            <div><dt>1P</dt><dd>megan</dd></div>
-            <div><dt>class</dt><dd>designer who codes</dd></div>
-            <div><dt>guild</dt><dd>umass amherst · cs '29</dd></div>
-            <div><dt>quest</dt><dd>internships · freelance</dd></div>
+      <!-- only on the about (#about): the rest of me, below the hero -->
+      <div class="ab__more">
+        <section class="ab__sec ab__sec--pair">
+          <h3 class="ab__h">A bit more</h3>
+          <div><p class="ab__p">I have a habit of getting interested in something and taking it a little too far. A passing curiosity turns into a project, a new skill, or a whole evening spent working out how a thing works. That habit took me from making yearbooks and running a student media program to building websites, studying computer science, and caring far too much about the spacing on a page.</p><p class="ab__p sub">These days I sit somewhere between code and design, plus whatever has caught my attention that week. I like things with character, ideas with a bit of weirdness in them, and work you can tell someone cared about.</p></div>
+        </section>
+
+        <section class="ab__sec ab__sec--pair">
+          <h3 class="ab__h">Education</h3>
+          <ul class="edu">
+          <li class="edu__item"><div><p class="edu__what">B.S. Computer Science</p><p class="edu__where">University of Massachusetts Amherst</p></div><span class="row__year">2025–2029</span></li>
+          <li class="edu__item"><div><p class="edu__what">High School Diploma</p><p class="edu__where">American School of Ulaanbaatar</p></div><span class="row__year">2021–2025</span></li>
+          </ul>
+        </section>
+
+        <section class="ab__sec ab__sec--pair">
+          <h3 class="ab__h">Skills</h3>
+          <dl class="props">
+            <div class="prop"><dt><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5 L2 8 L5.5 11.5 M10.5 4.5 L14 8 L10.5 11.5"></path></svg>Languages</dt><dd><span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">Java</span><span class="tag">C++</span><span class="tag">HTML/CSS</span></dd></div>
+            <div class="prop"><dt><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 L14 5 L8 8 L2 5 Z M2 8 L8 11 L14 8 M2 11 L8 14 L14 11"></path></svg>Frameworks</dt><dd><span class="tag">React</span><span class="tag">Vite</span><span class="tag">React Native</span><span class="tag">Electron</span><span class="tag">Three.js</span></dd></div>
+            <div class="prop"><dt><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 L4 9.5 L11 2.5 L13.5 5 L6.5 12 Z M9.5 4 L12 6.5"></path></svg>Design</dt><dd><span class="tag">Figma</span><span class="tag">Canva</span><span class="tag">Responsive web design</span></dd></div>
+            <div class="prop"><dt><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4 L14 4 L14 12 L2 12 Z M6.5 6.2 L10.2 8 L6.5 9.8 Z"></path></svg>Media</dt><dd><span class="tag">CapCut</span><span class="tag">DaVinci Resolve</span><span class="tag">Mailchimp</span><span class="tag">Meta Business Suite</span></dd></div>
+            <div class="prop"><dt><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2.5 C12 2 14 4 13.5 6 C13 7.6 11.2 8.2 9.8 7.6 L4.5 13 C3.8 13.7 2.8 13.2 3 12.3 L8.4 6.2 C7.8 4.8 8.4 3 10 2.5 Z"></path></svg>Tools</dt><dd><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">IntelliJ</span><span class="tag">VS Code</span><span class="tag">Notion</span></dd></div>
           </dl>
-          <div class="about__text" data-reveal="140">
-            <p class="about__p">
-              the first time i built a website, i split my screen in two and watched every line i typed show up on the page.
-              i've been chasing that feeling since: code that becomes something a person can look at, use, and feel something about.
-            </p>
-            <p class="about__p">
-              i'm a computer science student at umass amherst (class of 2029), working where engineering meets design.
-              before cs, i spent years making things for real audiences: i co-founded my high school's digital media program,
-              grew its channels by 2,000+ followers and edited two yearbooks. now i run design and social for umass design
-              and a small business in british columbia.
-            </p>
-          </div>
-          <!-- a little pile of folders; only the one in front opens -->
-          <div class="folder" data-reveal="200">
-            <span class="folder__pile" aria-hidden="true">
-              <svg class="folder__ghost folder__ghost--1" viewBox="0 0 64 52"><path class="folder__back" d="M2 8a4 4 0 0 1 4-4h16l6 6h30a4 4 0 0 1 4 4v32a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/><path class="folder__front" d="M2 20a4 4 0 0 1 4-4h52a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/></svg>
-              <svg class="folder__ghost folder__ghost--2" viewBox="0 0 64 52"><path class="folder__back" d="M2 8a4 4 0 0 1 4-4h16l6 6h30a4 4 0 0 1 4 4v32a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/><path class="folder__front" d="M2 20a4 4 0 0 1 4-4h52a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/></svg>
-              <svg class="folder__ghost folder__ghost--3" viewBox="0 0 64 52"><path class="folder__back" d="M2 8a4 4 0 0 1 4-4h16l6 6h30a4 4 0 0 1 4 4v32a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/><path class="folder__front" d="M2 20a4 4 0 0 1 4-4h52a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/></svg>
-              <svg class="folder__ghost folder__ghost--4" viewBox="0 0 64 52"><path class="folder__back" d="M2 8a4 4 0 0 1 4-4h16l6 6h30a4 4 0 0 1 4 4v32a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/><path class="folder__front" d="M2 20a4 4 0 0 1 4-4h52a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/></svg>
-            </span>
-            <button class="folder__btn" type="button" aria-expanded="false" aria-controls="collage">
-              <svg class="folder__icon" viewBox="0 0 64 52" aria-hidden="true">
-                <path class="folder__back" d="M2 8a4 4 0 0 1 4-4h16l6 6h30a4 4 0 0 1 4 4v32a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/>
-                <path class="folder__paper" d="M9 14h46v26H9z"/>
-                <path class="folder__front" d="M2 20a4 4 0 0 1 4-4h52a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/>
-              </svg>
-              <span class="folder__name mono">things_that_matter</span>
-            </button>
-            <span class="folder__note" aria-hidden="true"><span class="script">click me</span><svg viewBox="0 0 70 40"><path d="M66 8c-12-6-30-4-40 6-6 6-8 14-6 20M20 34l-6-9M20 34l8-6"/></svg></span>
-          </div>
-        </div>
+        </section>
       </div>
-
-      <div class="collage" id="collage" hidden role="img" aria-label="a collage of polaroids from my yearbook senior page: family, friends, a lantern-lit street at night"></div>
-
-      <div class="skills wrap">
-        <ul class="skills__logos skills__logos--l" id="logos-l" aria-hidden="true"></ul>
-          <figure class="code" data-reveal>
-            <figcaption class="code__bar mono"><i></i><i></i><i></i><span>skills.ts</span></figcaption>
-<pre class="mono" tabindex="0" aria-label="skills, grouped by type"><code><span class="code__l"><span class="k">const</span> skills = {</span><span class="code__l code__l--g">  <span class="g">languages: </span>[<span class="s">"javascript"</span>, <span class="s">"html/css"</span>, <span class="s">"python"</span>, <span class="s">"java"</span>, <span class="s">"c++"</span>],</span><span class="code__l code__l--g">  <span class="g">frontend:  </span>[<span class="s">"react"</span>, <span class="s">"vite"</span>, <span class="s">"react native"</span>, <span class="s">"responsive web design"</span>],</span><span class="code__l code__l--g">  <span class="g">design:    </span>[<span class="s">"figma"</span>, <span class="s">"canva"</span>, <span class="s">"editorial layout"</span>],</span><span class="code__l code__l--g">  <span class="g">media:     </span>[<span class="s">"capcut"</span>, <span class="s">"davinci resolve"</span>, <span class="s">"mailchimp"</span>, <span class="s">"meta business suite"</span>],</span><span class="code__l code__l--g">  <span class="g">tools:     </span>[<span class="s">"git"</span>, <span class="s">"github"</span>, <span class="s">"vs code"</span>, <span class="s">"intellij"</span>, <span class="s">"notion"</span>],</span><span class="code__l code__l--g">  <span class="g">exploring: </span>[<span class="s">"blender"</span>],</span><span class="code__l">};</span></code></pre>
-          </figure>
-        <ul class="skills__logos skills__logos--r" id="logos-r" aria-hidden="true"></ul>
-      </div>
-
-    </section>
-
-  </main>
-
-  <div id="site-footer" data-variant="home"><!--pre-->
-<footer class="foot wrap" id="contact">
-      <h2 class="foot__h" data-reveal="">let's build<br>something<span class="pink">.</span></h2>
-      <p class="foot__note mono" data-reveal="80" style="--d: 80ms;">open to internships, freelance and collabs</p>
-      <div class="foot__btns" data-reveal="140" style="--d: 140ms;">
-        <a class="btn btn--fill" href="mailto:meganulambayar@gmail.com" data-copy="meganulambayar@gmail.com">email me</a>
-        <a class="btn" href="https://www.linkedin.com/in/megan-ulambayar/" target="_blank" rel="noopener noreferrer">linkedin <span class="arrow" aria-hidden="true">↗</span></a>
-        <a class="btn" href="https://github.com/mrlmegan" target="_blank" rel="noopener noreferrer">github <span class="arrow" aria-hidden="true">↗</span></a>
-        <a class="btn" href="assets/UlambayarMegan_Resume.pdf" target="_blank" rel="noopener noreferrer">resume <span class="arrow" aria-hidden="true">↗</span></a>
-      </div>
-      <p class="foot__thanks script" lang="mn" data-reveal="">баярлалаа!</p>
-    </footer>
-<!--/pre--></div>
+    </div><!--/pre--></section>
+      <article class="view view--case" id="view-case" hidden></article>
+      <article class="view view--page" id="view-page" hidden></article>
+    </main>
+  </div>
 </body>
 </html>

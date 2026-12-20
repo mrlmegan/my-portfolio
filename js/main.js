@@ -1,27 +1,18 @@
-// entry point: page content first (so the nav knows which section it's in),
-// then the shared pieces
-import { initGrid } from "./grid.js";
+// entry point: the page first, then the shared pieces. there is one page now; the old
+// project pages (menkai.html, ...) send you to their place on it (index.html#menkai)
 import { renderNav } from "./nav.js";
-import { renderFooter } from "./footer.js";
-import { initReveal } from "./reveal.js";
 import { initLightbox } from "./lightbox.js";
+import { roll } from "./roll.js";
 
-const page = document.body.dataset.page;
+// the doodles first: the home page lights the one whose page is open
+renderNav();
 
-initGrid();
-
-if (page === "home") {
+if (document.body.dataset.page === "home") {
   const { renderHome } = await import("./home.js");
   renderHome();
-} else if (page === "dev" || page === "design") {
-  const { renderWorks } = await import("./works.js");
-  renderWorks(page);
-} else if (page === "work") {
-  const { renderCase } = await import("./case.js");
-  await renderCase();
 }
 
-renderNav(page, document.body.dataset.section);
-renderFooter();
+roll();
 initLightbox();
-initReveal();
+// everything is drawn: the prerender (tools/prerender.mjs) waits for this before it copies the page
+document.documentElement.classList.add("reveal-ready");
