@@ -14,7 +14,7 @@ const sentence = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 for (const w of WORKS) {
   const url = `${SITE}${w.slug}.html`;
-  const title = `${w.title} · megan ulambayar`;
+  const title = `${w.name || w.title} · Megan Ulambayar`;
   const desc = attr(sentence(w.line));
   let html = template
     .replace(/<title>.*?<\/title>/, `<title>${attr(title)}</title>`)
@@ -40,7 +40,8 @@ for (const w of WORKS) {
 
 // ---- for search engines and ai tools
 const strip = (s) => String(s).replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
-const pages = ["", "dev.html", "design.html", ...WORKS.map((w) => `${w.slug}.html`)];
+// one page: the project addresses (menkai.html) only point back to it
+const pages = [""];
 
 writeFileSync(new URL("sitemap.xml", root), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -49,7 +50,7 @@ ${pages.map((p) => `  <url><loc>${SITE}${p}</loc></url>`).join("\n")}
 `);
 
 const entry = (w) => {
-  const lines = [`### ${w.title}`, "", `${sentence(strip(w.line))}`, "", `- case study: ${SITE}${w.slug}.html`];
+  const lines = [`### ${w.title}`, "", `${sentence(strip(w.line))}`, "", `- case study: ${SITE}#${w.slug}`];
   if (w.role) lines.push(`- role: ${strip(w.role)}`);
   if (w.year) lines.push(`- year: ${w.year}`);
   if (w.client) lines.push(`- client: ${strip(w.client)}`);
@@ -66,11 +67,11 @@ Each case study page carries its full text in the HTML. Home: ${SITE}
 
 ## Development
 
-${WORKS.filter((w) => w.kind === "dev").map(entry).join("\n\n")}
+${WORKS.filter((w) => w.kind === "dev" && !w.hidden).map(entry).join("\n\n")}
 
 ## Design
 
-${WORKS.filter((w) => w.kind === "design").map(entry).join("\n\n")}
+${WORKS.filter((w) => w.kind === "design" && !w.hidden).map(entry).join("\n\n")}
 
 ## Contact
 

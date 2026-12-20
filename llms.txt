@@ -6,37 +6,27 @@ Each case study page carries its full text in the HTML. Home: https://mrlmegan.g
 
 ## Development
 
-### menkai website redesign
-
-A truck dealer's first website, rebuilt two years later in react.
-
-- case study: https://mrlmegan.github.io/my-portfolio/menkai.html
-- role: web developer in 2024, designer and front-end developer for the 2026 redesign
-- year: 2024 · 2026
-- client: ООО «Мэнкай», novosibirsk
-- tools: react 19, vite, css modules, sharp
-- status: the original site was live from june 2024 to 2026. the redesign is my own unofficial concept and hasn't been deployed for the client.
-
 ### the little desk
 
-A study planner disguised as a cozy pixel room. it plans your week around when you're free, then learns how long things really take you.
+A study planner disguised as a cozy pixel room. It plans your week around when you're free, then learns how long things really take you.
 
-- case study: https://mrlmegan.github.io/my-portfolio/little-desk.html
-- role: design and development
+- case study: https://mrlmegan.github.io/my-portfolio/#little-desk
+- role: Design and development
 - year: 2026
 - tools: electron, react, three.js, typescript
-- status: out now on itch.io. free, for windows.
-- download for windows: https://mrlmegan.itch.io/the-little-desk
+- status: Out now on itch.io. Free, for Windows.
+- Download for Windows: https://mrlmegan.itch.io/the-little-desk
 
-### this portfolio
+### menkai website redesign
 
-Designed in figma, hand-coded with no framework and no build step.
+A truck dealer's first website, then my own concept redesign of it in React.
 
-- case study: https://mrlmegan.github.io/my-portfolio/portfolio.html
-- role: design and development
-- year: 2026
-- tools: html, css, javascript, canvas
-- source on github: https://github.com/mrlmegan/my-portfolio
+- case study: https://mrlmegan.github.io/my-portfolio/#menkai
+- role: Dev in 2024, design and front-end in 2026
+- year: 2024 · 2026
+- client: ООО «Мэнкай», Novosibirsk
+- tools: react 19, vite, css modules, sharp
+- status: A concept: the 2024 site was live until 2026, and the redesign hasn't been deployed for the client.
 
 ## Design
 
@@ -44,18 +34,18 @@ Designed in figma, hand-coded with no framework and no build step.
 
 Seasonal campaigns, reels and newsletters for a local service business.
 
-- case study: https://mrlmegan.github.io/my-portfolio/aplus.html
-- role: marketing graphic designer · solo, remote
+- case study: https://mrlmegan.github.io/my-portfolio/#aplus
+- role: Marketing graphic designer · solo, remote
 - year: 2026
-- client: a+ gutter & window cleaning, kamloops
+- client: A+ Gutter & Window Cleaning, Kamloops
 - tools: canva, capcut, mailchimp, meta business suite
 
 ### the asu yearbook
 
 Two editions as editor-in-chief, designed like a scrapbook.
 
-- case study: https://mrlmegan.github.io/my-portfolio/yearbook.html
-- role: yearbook editor-in-chief
+- case study: https://mrlmegan.github.io/my-portfolio/#yearbook
+- role: Yearbook editor-in-chief
 - year: 2023–25
 - tools: canva, editorial design, team lead
 
@@ -63,8 +53,8 @@ Two editions as editor-in-chief, designed like a scrapbook.
 
 Event graphics for a student design club: a new theme every time, one identity throughout.
 
-- case study: https://mrlmegan.github.io/my-portfolio/umass-design.html
-- role: social media coordinator
+- case study: https://mrlmegan.github.io/my-portfolio/#umass-design
+- role: Social media coordinator
 - year: 2026
 - tools: figma, canva, mailchimp
 

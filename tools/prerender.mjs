@@ -22,10 +22,7 @@ if (!EDGE) throw new Error("prerender needs microsoft edge installed");
 
 // which parts of each page the scripts fill in
 const PAGES = [
-  { file: "index.html", mounts: ["selected-list"] },
-  { file: "dev.html", mounts: ["works"] },
-  { file: "design.html", mounts: ["works"] },
-  ...WORKS.map((w) => ({ file: `${w.slug}.html`, mounts: ["case"] })),
+  { file: "index.html", mounts: ["index-list", "design-list", "view-about", "site-out", "rail-icons"] },
 ];
 
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".mp4": "video/mp4", ".woff2": "font/woff2" };
@@ -80,6 +77,13 @@ async function rendered(file) {
     await sleep(100);
   }
   await sleep(300);
+  // the hover roll splits each name into two copies of every letter; readers that don't run
+  // scripts would see "MMeennkkaaii", so write the plain name back. roll() splits it again on load
+  await run(`document.querySelectorAll(".is-rolled").forEach((el) => {
+    el.textContent = el.getAttribute("aria-label");
+    el.classList.remove("is-rolled");
+    el.removeAttribute("aria-label");
+  })`);
   return run("document.documentElement.outerHTML");
 }
 
