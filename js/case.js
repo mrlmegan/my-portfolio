@@ -2,11 +2,14 @@
 //   dev work is a case study, kept lean: the name, one line, the way to get it (if there is
 //   one), its picture, then each slide from data.js: a heading, its words, its pictures. a slide
 //   can also tell versions apart (the little desk's three tries), as tabs.
-//   design work is a gallery: the name, one line, its numbers in a thin bar, and the pieces.
+//   every project opens on its facts (role, when, client, tools, status) as notion-style rows.
+//   design work is a gallery: the name, one line, its facts, the thinking behind it in short
+//   beats, its numbers in a thin bar, and the pieces.
 // the page scrolls normally; nothing takes over the wheel. every project ends on a folder
 // holding the next one, like the folders under the hero.
 import { tabs } from "./tabs.js";
 import { VISIBLE } from "./data.js";
+import { DIMS } from "./dims.js";
 
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const isVid = (src) => /\.mp4$/i.test(src);
@@ -14,12 +17,37 @@ const attr = (s) => String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;
 const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// a quiet way back to every project: the landing, with the projects folder open
+const back = `<a class="cs__back" href="#projects"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8 H3 M7 4 L3 8 L7 12"/></svg>All projects</a>`;
+
+// the facts, as notion-style rows: a small icon and a label, then the value
+const FICON = {
+  role: `<path d="M8 7.5 A2.5 2.5 0 1 0 8 2.5 A2.5 2.5 0 1 0 8 7.5 Z M3 14 C3.4 11.2 5.4 9.6 8 9.6 C10.6 9.6 12.6 11.2 13 14"/>`,
+  when: `<path d="M2.5 4 H13.5 V13.5 H2.5 Z M2.5 7 H13.5 M5.5 2.5 V5 M10.5 2.5 V5"/>`,
+  client: `<path d="M3 14 V3.5 H9.5 V14 M9.5 7 H13 V14 M1.8 14 H14.2 M5.2 6 H7.2 M5.2 8.5 H7.2 M5.2 11 H7.2"/>`,
+  tools: `<path d="M10 2.5 C12 2 14 4 13.5 6 C13 7.6 11.2 8.2 9.8 7.6 L4.5 13 C3.8 13.7 2.8 13.2 3 12.3 L8.4 6.2 C7.8 4.8 8.4 3 10 2.5 Z"/>`,
+  status: `<path d="M8 14 A6 6 0 1 0 8 2 A6 6 0 1 0 8 14 Z M5.5 8.2 L7.2 9.8 L10.6 6.2"/>`,
+};
+function facts(w) {
+  const rows = [
+    ["role", "Role", esc(w.role)],
+    ["when", "When", esc(w.timeline || w.year)],
+    w.client && ["client", "Client", esc(w.client)],
+    w.tags?.length && ["tools", "Tools", w.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")],
+    w.status && ["status", "Status", esc(w.status)],
+  ].filter(Boolean);
+  return `<dl class="props cs__facts">${rows.map(([k, l, v]) => `
+        <div class="prop"><dt><svg class="i" viewBox="0 0 16 16" aria-hidden="true">${FICON[k]}</svg>${l}</dt><dd>${v}</dd></div>`).join("")}
+      </dl>`;
+}
+
 // draws project w into mount; returns a function that takes it down again
 export function renderCase(w, mount) {
   mount.setAttribute("aria-label", w.name);
   mount.className = `view view--case view--${w.kind}`;
   mount.innerHTML = (w.kind === "design" ? gallery(w) : head(w) + (w.slides || []).map(section).join("")) + next(w);
   tabs(mount);
+  wire(mount);
   const io = playVisible(mount);
   return () => { io.disconnect(); mount.innerHTML = ""; };
 }
@@ -29,11 +57,14 @@ function head(w) {
   const links = (w.links || []).map((l) => `<a class="pill pill--on" href="${l.href}" target="_blank" rel="noopener noreferrer">${l.label} <span aria-hidden="true">↗</span></a>`).join("");
   return `
     <header class="cs__head">
+      ${back}
       <h1 class="cs__title">${w.name}</h1>
       <p class="cs__line">${w.line}</p>
+      ${facts(w)}
       ${links ? `<p class="cs__links">${links}</p>` : ""}
     </header>
-    ${pic ? `<figure class="cs__hero">${picture(pic, true)}</figure>` : ""}`;
+    ${w.compare ? `<div class="cs__hero cs__hero--cmp">${compare(w.compare)}<p class="cmp__hint">Drag across to compare 2024 with 2026</p></div>`
+      : pic ? `<figure class="cs__hero">${picture(pic, true)}</figure>` : ""}`;
 }
 
 // the end of every project: the hero's dock, with two folders: the next project, and say hi
@@ -62,7 +93,7 @@ function next(w) {
 
 // a slide: its heading and words side by side, on the same line, then what it shows
 function section(s) {
-  if (s.layout === "stage") return stage(s);
+  if (s.brand) return brand(s);
   const list = s.list ? `<ol class="cs__list">${s.list.map((p) => `<li><span>${p}</span></li>`).join("")}</ol>` : "";
   const stats = s.stats ? `<dl class="cs__stats">${s.stats.map(([n, l]) => `<div><dt>${n}</dt><dd class="lbl">${l}</dd></div>`).join("")}</dl>` : "";
   const code = s.code ? `<div class="cs__code"><p class="lbl">${s.code.file}</p><pre><code>${esc(s.code.text)}</code></pre></div>` : "";
@@ -76,9 +107,106 @@ function section(s) {
           ${list}${stats}
         </div>
       </div>
-      ${code || pictures(s.media || [], s.phone)}
+      ${code || (s.toggle ? toggle(s.toggle) : pictures(s.media || [], s.phone))}
+      ${s.compare ? compare(s.compare) : ""}
       ${s.versions ? versions(s.versions) : ""}
     </section>`;
+}
+
+// a brand: the direction shown in its own colours, on its own paper: the typeface set large,
+// its button, then each colour as a swatch, and the old red against the new one
+function brand(s) {
+  const b = s.brand;
+  if (b.font && !document.querySelector(`link[data-font="${b.font}"]`)) {
+    const l = document.createElement("link");
+    l.rel = "stylesheet"; l.dataset.font = b.font;
+    l.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(b.font)}:wght@400;600&display=swap`;
+    document.head.append(l);
+  }
+  const ff = b.font ? ` style="font-family:'${attr(b.font)}', sans-serif"` : "";
+  return `
+    <section class="cs__sec">
+      <div class="cs__pair">
+        <h2 class="cs__h">${s.h}</h2>
+        <div class="cs__body">
+          ${s.p ? `<p>${s.p}</p>` : ""}
+          ${s.sub ? `<p class="sub">${s.sub}</p>` : ""}
+        </div>
+      </div>
+      <div class="brand">
+        <div class="brand__top">
+          <div>
+            <p class="brand__spec"${ff}>${esc(b.specimen)}</p>
+            <p class="brand__font">${esc(b.font)} · 400 / 600 · Cyrillic and Latin</p>
+          </div>
+          <span class="brand__btn" style="background:${b.colors[0][1]}">${esc(b.button)}</span>
+        </div>
+        <ul class="brand__sw">${b.colors.map(([n, c]) => `
+          <li><span class="sw" style="background:${c}"></span><span class="sw__n">${n}</span><span class="sw__c">${c}</span></li>`).join("")}
+        </ul>
+        ${b.before ? `<p class="brand__shift"><span class="sw sw--sm" style="background:${b.before}"></span>${b.before} in 2024<span aria-hidden="true">→</span><span class="sw sw--sm" style="background:${b.colors[0][1]}"></span>${b.colors[0][1]} now</p>` : ""}
+      </div>
+    </section>`;
+}
+
+// ---- things to play with -------------------------------------------------------------
+
+// before and after: drag across the picture (or tab to it and use the arrow keys)
+const compare = (list) => `
+      <div class="cmp" data-compare>
+        ${list.length > 1 ? `<div class="seg" role="group" aria-label="Page">${list.map((c, k) => `
+          <button type="button" aria-pressed="${!k}" data-pair data-b="${attr(c.before.src)}" data-ba="${attr(c.before.alt)}" data-a="${attr(c.after.src)}" data-aa="${attr(c.after.alt)}">${c.name}</button>`).join("")}
+        </div>` : ""}
+        <div class="cmp__frame" style="--x:50%">
+          <img class="cmp__after" src="${list[0].after.src}" alt="${attr(list[0].after.alt)}" draggable="false" loading="lazy" decoding="async">
+          <div class="cmp__before"><img src="${list[0].before.src}" alt="${attr(list[0].before.alt)}" draggable="false" loading="lazy" decoding="async"></div>
+          <span class="cmp__tag cmp__tag--l" aria-hidden="true">2024</span><span class="cmp__tag cmp__tag--r" aria-hidden="true">2026</span>
+          <span class="cmp__line" aria-hidden="true"><span class="cmp__knob"><svg viewBox="0 0 16 16"><path d="M6 4 L2 8 L6 12 M10 4 L14 8 L10 12"/></svg></span></span>
+          <input class="cmp__range" type="range" min="0" max="100" value="50" aria-label="Slide between the 2024 page and the 2026 redesign">
+        </div>
+      </div>`;
+
+// a picture with one part you can click: the little desk's window turns the room to day
+const toggle = (t) => `
+      <div class="tog" data-toggle>
+        <div class="tog__frame">
+          <img class="tog__a" src="${t.a.src}" alt="${attr(t.a.alt)}" loading="lazy" decoding="async">
+          <img class="tog__b" src="${t.b.src}" alt="${attr(t.b.alt)}" loading="lazy" decoding="async">
+          <button class="tog__spot" type="button" aria-pressed="false" data-say="${attr(t.say[0])}" data-unsay="${attr(t.say[1])}" aria-label="${attr(t.say[0])}"
+            style="left:${t.spot[0]}%;top:${t.spot[1]}%;width:${t.spot[2]}%;height:${t.spot[3]}%"><span class="tog__dot"></span><span class="tog__say">${t.say[0]}</span></button>
+        </div>
+        ${t.hint ? `<p class="lbl tog__hint">${t.hint}</p>` : ""}
+      </div>`;
+
+function wire(root) {
+  $$("[data-compare]", root).forEach((c) => {
+    const frame = c.querySelector(".cmp__frame"), range = c.querySelector(".cmp__range");
+    const after = c.querySelector(".cmp__after"), before = c.querySelector(".cmp__before img");
+    const set = (v) => { v = Math.max(0, Math.min(100, v)); frame.style.setProperty("--x", `${v}%`); range.value = Math.round(v); };
+    range.addEventListener("input", () => set(+range.value));
+    let drag = false;
+    const at = (e) => { const r = frame.getBoundingClientRect(); set(((e.clientX - r.left) / r.width) * 100); };
+    frame.addEventListener("pointerdown", (e) => { drag = true; frame.setPointerCapture(e.pointerId); frame.classList.add("is-drag"); at(e); });
+    frame.addEventListener("pointermove", (e) => { if (drag) at(e); });
+    for (const t of ["pointerup", "pointercancel"]) frame.addEventListener(t, () => { drag = false; frame.classList.remove("is-drag"); });
+    $$("[data-pair]", c).forEach((b) => b.addEventListener("click", () => {
+      $$("[data-pair]", c).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      after.src = b.dataset.a; after.alt = b.dataset.aa;
+      before.src = b.dataset.b; before.alt = b.dataset.ba;
+      set(50);
+    }));
+  });
+  $$("[data-toggle]", root).forEach((t) => {
+    const f = t.querySelector(".tog__frame"), b = t.querySelector(".tog__spot"), say = t.querySelector(".tog__say");
+    b.addEventListener("click", () => {
+      const on = f.classList.toggle("is-b");
+      const words = on ? b.dataset.unsay : b.dataset.say;
+      b.setAttribute("aria-pressed", String(on));
+      b.setAttribute("aria-label", words);
+      say.textContent = words;
+      t.querySelector(".tog__hint")?.classList.add("is-done");
+    });
+  });
 }
 
 // the versions of a project (the little desk's three tries), as tabs: one version at a time,
@@ -114,50 +242,30 @@ function gallery(w) {
     .filter((m) => m?.src && !seen.has(m.src) && seen.add(m.src));
   // its numbers, if any slide has them, as one thin bar under the line
   const stats = (w.slides || []).flatMap((s) => s.stats || []);
+  // the thinking: each slide's heading and its first line, as short beats
+  const beats = (w.slides || []).filter((s) => s.h && s.p);
   return `
     <header class="cs__head">
+      ${back}
       <h1 class="cs__title">${w.name}</h1>
       <p class="cs__line">${w.line}</p>
+      ${facts(w)}
+      ${beats.length ? `<ol class="beats">${beats.map((b) => `<li class="beat"><h2 class="beat__h">${b.h}</h2><p>${b.p}</p></li>`).join("")}</ol>` : ""}
       ${stats.length ? `<dl class="statbar">${stats.map(([n, l]) => `<div><dt>${n}</dt><dd>${l}</dd></div>`).join("")}</dl>` : ""}
     </header>
+
     <div class="wall wall--${w.wall || "plain"}">${pieces.map((m) => `
       <figure class="fig">${picture(m)}${m.label ? `<figcaption class="lbl">${m.label}</figcaption>` : ""}</figure>`).join("")}
     </div>`;
 }
 
-// a stage slide, apple-style: a centred headline and a line or two, then the thing itself:
-// phones in device frames, two big numbers, or a picture; a list becomes a set of tiles
-function stage(s) {
-  const phones = s.phone && s.media ? `
-      <div class="devices">${s.media.map((m) => `
-        <figure class="device">
-          ${m.label ? `<figcaption class="device__label">${m.label}</figcaption>` : ""}
-          <div class="device__frame"><img src="${m.src}" alt="${attr(m.alt)}" decoding="async" loading="lazy" data-zoom="${m.src}" data-alt="${attr(m.alt)}"></div>
-        </figure>`).join("")}
-      </div>` : "";
-  const nums = s.bignums ? `
-      <div class="bignums">${s.bignums.map(([n, l], k) => `
-        ${k ? `<svg class="bignums__arrow" viewBox="0 0 80 24" aria-hidden="true"><path d="M2 13 C20 10 40 15 70 11 M60 4 L72 11 L61 19"/></svg>` : ""}
-        <div class="bignum"><span class="bignum__n">${n}</span><span class="bignum__l">${l}</span></div>`).join("")}
-      </div>` : "";
-  const tiles = s.list ? `<ul class="tiles">${s.list.map((p) => `<li class="tile">${p}</li>`).join("")}</ul>` : "";
-  return `
-    <section class="cs__sec cs__sec--stage">
-      <div class="stg__head">
-        <h2 class="stg__h">${s.h}</h2>
-        ${s.p ? `<p class="stg__p">${s.p}</p>` : ""}
-      </div>
-      ${phones || nums || (s.media ? pictures(s.media) : "")}
-      ${tiles}
-      ${s.sub ? `<p class="stg__sub">${s.sub}</p>` : ""}
-    </section>`;
-}
-
 // a picture or a video; with a still to show, a video loads nothing until it's on screen
+// its width and height go on the tag, so it holds its place before it loads
+const wh = (src) => (DIMS[src] ? ` width="${DIMS[src][0]}" height="${DIMS[src][1]}"` : "");
 function picture(m, eager) {
   return isVid(m.src)
-    ? `<video src="${m.src}"${m.poster ? ` poster="${m.poster}" preload="none"` : ' preload="metadata"'} muted loop playsinline aria-label="${attr(m.alt)}"></video>`
-    : `<img src="${m.src}" alt="${attr(m.alt)}" decoding="async"${eager ? "" : ' loading="lazy"'} data-zoom="${m.src}" data-alt="${attr(m.alt)}">`;
+    ? `<video src="${m.src}"${m.poster ? ` poster="${m.poster}" preload="none"` : ' preload="metadata"'}${wh(m.poster)} muted loop playsinline aria-label="${attr(m.alt)}"></video>`
+    : `<img src="${m.src}" alt="${attr(m.alt)}"${wh(m.src)} decoding="async"${eager ? "" : ' loading="lazy"'} data-zoom="${m.src}" data-alt="${attr(m.alt)}">`;
 }
 
 // videos play only while they're on screen

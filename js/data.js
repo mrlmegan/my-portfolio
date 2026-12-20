@@ -22,9 +22,6 @@
 //                                    by default dev screens stack and everything else sits in a row
 //   phone    true                   phone screens: drawn with a rounded edge
 //   code     { file, text }         a short code excerpt where a picture would be
-//   layout   "stage"                centred and roomier, apple-style: phones in device frames,
-//                                    a list as tiles, numbers large
-//   bignums  [[number, label], ...]  two big numbers with an arrow between them (before → after)
 //   list     [...]                  a numbered list, kept short
 //   stats    [[number, label]]
 //   versions [{ name, design, logic, media, more }]   versions of the project, each with what
@@ -107,6 +104,18 @@ export const WORKS = [
         media: [{ src: img("little-desk/timer.png"), alt: "The desk clock up close, set to a 30 minute focus timer, with a paper tag to pick the task and length" }],
       },
       {
+        h: "Day and night",
+        p: "The same room in two lights: daylight through the window, then the lamp and the city after dark. Both come from one small palette, so at night the lamp is the warmest thing on screen.",
+        // click the window to switch the room between night and day
+        toggle: {
+          a: { src: img("little-desk/desk-night.png"), alt: "The little desk at night: the lamp on, city lights through the window" },
+          b: { src: img("little-desk/desk-day.png"), alt: "The little desk by day: sunlight through the window onto the desk" },
+          spot: [27, 1, 42, 34],             // the window: left, top, width, height, in % of the picture
+          say: ["Make it day", "Make it night"],
+          hint: "Click the window",
+        },
+      },
+      {
         h: "Real pixels, drawn in code",
         p: "No sprites and no image files in the room. Every surface is painted at runtime, then rendered small and scaled up.",
         list: [
@@ -115,6 +124,11 @@ export const WORKS = [
           "The scheduler is plain TypeScript with no interface code in it, tested on its own with Vitest",
         ],
         media: [{ src: img("little-desk/demo.mp4"), poster: img("little-desk/demo.jpg"), alt: "The little desk in use" }],
+      },
+      {
+        h: "Where it is now",
+        p: "It's early: out on itch.io, free for Windows, and still in testing, with only a handful of people using it so far.",
+        sub: "Next is speed. It looks like a game but doesn't yet run as smoothly as one, so the rendering is the first thing I'm reworking. After that, the changes come from what testers tell me.",
       },
     ],
   },
@@ -125,6 +139,11 @@ export const WORKS = [
     discipline: "Web, Front-end",
     tools: ["React", "Vite", "Figma"],
     screen: img("menkai/redesign-home.jpg"),
+    // the point of the project: drag across to compare 2024 with 2026, at the top of the page
+    compare: [
+      { name: "Home page", before: { src: img("menkai/home.jpg"), alt: "The original 2024 Menkai home page" }, after: { src: img("menkai/redesign-home.jpg"), alt: "The redesigned home page with a yellow mining dump truck" } },
+      { name: "Model page", before: { src: img("menkai/product.jpg"), alt: "The 2024 model page, a long spec table" }, after: { src: img("menkai/redesign-product.jpg"), alt: "The redesigned model page with four key numbers under the title" } },
+    ],
     kind: "dev",
     flagship: true,
     title: "menkai website redesign",
@@ -144,19 +163,29 @@ export const WORKS = [
         h: "A dealer with no website",
         p: "Buyers are quarries and logistics firms. Prices are on request, so the site has one job: show the right truck, then get the buyer to sales.",
         sub: "In 2024 I hand-coded the company's first site in HTML, CSS and vanilla JavaScript. It was live until 2026. Then I went back and redesigned it, in Figma first, then React. The redesign is my own concept and hasn't been deployed.",
-        media: [{ src: img("menkai/home.jpg"), alt: "The original 2024 Menkai home page", label: "2024" }],
+      },
+      {
+        h: "One red, graphite and warm paper",
+        p: "The 2024 site used a pure screen red on flat greys. The redesign keeps one red but deepens it, so white text on it passes WCAG AA (about 5.2 to 1), and sets it against graphite and a warm off-white instead of grey.",
+        sub: "One typeface, Onest, carries both the Russian copy and the model names. Every colour, size and space comes from one token file.",
+        brand: {
+          colors: [
+            ["Brand red", "#D71920"], ["Red, pressed", "#B5141A"], ["Graphite", "#23272B"],
+            ["Ink", "#16181B"], ["Paper", "#F6F5F2"], ["Line", "#D9DCDF"],
+          ],
+          before: "#FB0100",
+          font: "Onest",
+          specimen: "Карьерные самосвалы",
+          button: "Запросить цену",
+        },
       },
       {
         h: "The numbers buyers compare, up top",
         p: "On the 2024 model page, the figures that matter were somewhere in a long table. The redesign puts weight, power, wheels and engine right under the title.",
-        media: [
-          { src: img("menkai/product.jpg"), alt: "The 2024 model page, a long spec table", label: "2024" },
-          { src: img("menkai/redesign-product.jpg"), alt: "The redesigned model page with four key numbers under the title", label: "2026" },
-        ],
+        media: [{ src: img("menkai/redesign-product-specs.jpg"), alt: "The redesigned spec sheet: the main figures open, the other groups folded, with the dimension drawing beside them" }],
       },
       {
         h: "Built for a phone first",
-        layout: "stage",                // centred, apple-style: the phones in frames, the details as tiles
         p: "The 2024 spec table ran off the screen with the drawing on top of it. The redesign was laid out for the phone first, then widened.",
         phone: true,
         media: [
@@ -174,8 +203,7 @@ export const WORKS = [
         h: "Data, not pages",
         p: "Each model page used to be its own hand-copied HTML file of 250–400 lines. Now all eight models share one template and one JSON file.",
         sub: "The headline numbers are stored as labels and looked up in the full spec sheet, so they can never disagree with the table.",
-        layout: "stage",
-        bignums: [["8", "hand-copied model pages, 250–400 lines each"], ["1", "template and one JSON file, for all eight"]],
+        stats: [["8 → 1", "hand-copied model pages, now one template and one JSON file"], ["250–400", "lines in each page it replaced"]],
       },
       {
         h: "The print catalog",
@@ -186,6 +214,11 @@ export const WORKS = [
           { src: img("menkai/catalog-4.jpg"), alt: "Catalog page: Menkai four-axle container semi-trailer with dimensions and weights" },
         ],
         layout: "row",
+      },
+      {
+        h: "Looking back at my own code",
+        p: "Opening the 2024 site two years later, the problems were easy to see: eight copied pages, photos at full size, a spec table that broke on a phone. The redesign answers each one.",
+        sub: "It's still a concept. Before it shipped, I'd want to watch a few buyers find a truck and ask for a price on their phones, and see where they stop.",
       },
     ],
   },

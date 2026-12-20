@@ -15,7 +15,7 @@ if (!/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) {
   document.head.append(s);
 }
 
-// the doodles first: the home page lights the one whose page is open
+// the contact links first: the home page lights the one whose page is open
 renderNav();
 
 if (document.body.dataset.page === "home") {
