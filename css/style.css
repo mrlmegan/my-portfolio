@@ -172,6 +172,10 @@ html.side-open .side { opacity: 1; visibility: visible; transform: none; transit
   opacity: 0; transform: translate(-50%, 3px); pointer-events: none; transition: opacity 0.2s, transform 0.3s var(--ease);
 }
 .link--icon:is(:hover, :focus-visible) .link__name { opacity: 1; transform: translate(-50%, 0); }
+/* the end icons: their name opens inward, so it stays on the page */
+.link--icon:first-child .link__name { left: 0; transform: translate(0, 4px); }
+.link--icon:last-child .link__name { left: auto; right: 0; transform: translate(0, 4px); }
+.link--icon:is(:first-child, :last-child):is(:hover, :focus-visible) .link__name { transform: none; }
 /* on touch there's no hover: the names sit beside the icons, faint */
 @media (hover: none) {
   .roll__c > span:last-child { display: none; }
