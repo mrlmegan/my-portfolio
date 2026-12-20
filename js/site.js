@@ -5,7 +5,7 @@ export const SITE = {
   linkedin: "https://www.linkedin.com/in/megan-ulambayar/",
   github: "https://github.com/mrlmegan",
   repo: "https://github.com/mrlmegan/my-portfolio",
-  resume: "assets/UlambayarMegan_Resume.pdf",
+  resume: "assets/Megan_Ulambayar_Resume.pdf",
 };
 
 
@@ -55,7 +55,7 @@ export const PAGES = {
 
 // the résumé, on the site (the PDF is one click away)
 export const RESUME = {
-  pdf: "assets/UlambayarMegan_Resume.pdf",
+  pdf: "assets/Megan_Ulambayar_Resume.pdf",
   line: "Computer science student (class of 2029) working where engineering meets design. I design it, then I build it.",
   experience: [
     {

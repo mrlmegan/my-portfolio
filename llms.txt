@@ -63,4 +63,4 @@ Event graphics for a student design club: a new theme every time, one identity t
 - email: meganulambayar@gmail.com
 - linkedin: https://www.linkedin.com/in/megan-ulambayar/
 - github: https://github.com/mrlmegan
-- resume: https://mrlmegan.github.io/my-portfolio/assets/UlambayarMegan_Resume.pdf
+- resume: https://mrlmegan.github.io/my-portfolio/assets/Megan_Ulambayar_Resume.pdf
