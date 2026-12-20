@@ -59,46 +59,54 @@ export const RESUME = {
   line: "Computer science student (class of 2029) working where engineering meets design. I design it, then I build it.",
   experience: [
     {
-      role: "Social Media Coordinator", where: "UMass Design · Amherst, MA", when: "Oct 2026 – now",
+      role: "Freelance Web Developer", where: "ООО «Мэнкай» (Menkai) · Novosibirsk (remote)", when: "Apr – Jun 2024 · 2026",
       points: [
-        "Design every graphic in Figma and Canva, then adapt each into assets for Instagram, LinkedIn, Discord events and campus display boards",
-        "Produce weekly Mailchimp newsletters for event promotion",
+        "Built the company's first website in HTML, CSS and vanilla JavaScript, live from 2024 to 2026",
+        "Designed a concept redesign in Figma and rebuilt it in React 19 and Vite: one data-driven template and one JSON catalog in place of eight hand-copied pages",
+        "Wrote a script to migrate every model out of the old HTML tables, and an image pipeline that cut photos from 140 MB to 3.7 MB",
       ],
     },
     {
       role: "Marketing Graphic Designer", where: "A+ Gutter & Window Cleaning · Kamloops, BC (remote)", when: "May 2026 – now",
       points: [
-        "Short-form reels from concept through edit and upload; top reel reached 4,000+ views",
-        "Newsletters, posters and a door hanger, each built around one message; one poster reached 1,000 views in 3 hours with no paid boost",
+        "Produce short-form reels from concept to upload; the top reel reached 4,000+ views",
+        "Design newsletters, posters and print pieces; one poster reached 1,000 views in 3 hours with no paid promotion",
       ],
     },
     {
-      role: "Co-President, Digital Media Club & Co-Teacher, Digital Media Class", where: "American School of Ulaanbaatar · Mongolia", when: "Sep 2023 – Jun 2025",
+      role: "Social Media Coordinator", where: "UMass Design · Amherst, MA", when: "Oct 2026 – now",
+      points: [
+        "Design event graphics in Figma and adapt each for Instagram, LinkedIn, Discord and campus screens",
+        "Promoted 3 events this semester and write weekly Mailchimp newsletters",
+      ],
+    },
+    {
+      role: "Co-President, Digital Media Club", where: "American School of Ulaanbaatar · Mongolia", when: "Sep 2023 – Jun 2025",
       points: [
         "Grew the school's YouTube, TikTok and Instagram by 2,000+ combined followers",
-        "Co-taught 24 students across four production teams; yearbook editor-in-chief two years running",
+        "Led a 20-person team, then co-taught the digital media class (24 students); yearbook editor-in-chief twice",
       ],
     },
+  ],
+  projects: [
     {
-      role: "Web Developer (Freelance)", where: "ООО «Мэнкай» (Menkai) · Novosibirsk (remote)", when: "Apr – Jun 2024 · 2026",
+      role: "The Little Desk", where: "Electron, React, Three.js, TypeScript", when: "Dec 2026",
       points: [
-        "Hand-coded the company's first website in HTML, CSS and JavaScript, in use from June 2024 to 2026",
-        "Redesigning it in Figma and rebuilding it in React 19 + Vite; an image pipeline cut photos from 70 MB to 3.7 MB",
+        "A desktop study planner, free on itch.io, that plans your week around free time and learns how long tasks really take",
+        "Its interface is an interactive 3D pixel-art room built in Three.js; three versions to get there",
       ],
     },
   ],
   education: [
-    { what: "B.S. Computer Science", where: "University of Massachusetts Amherst", when: "2025 – 2029" },
-    { what: "High School Diploma", where: "American School of Ulaanbaatar", when: "2021 – 2025" },
+    { what: "B.S. Computer Science", where: "University of Massachusetts Amherst", when: "Expected May 2029" },
   ],
   honors: [
     { what: "Silver Award, Cambridge re:think Essay Competition", where: "Top 0.25% of entrants", when: "Apr 2025" },
   ],
   skills: [
-    ["Languages", "JavaScript, Python, Java, C++, HTML/CSS"],
-    ["Frameworks", "React, Vite, React Native, Electron, Three.js"],
-    ["Design", "Figma, Canva, Responsive web design"],
-    ["Media", "CapCut, DaVinci Resolve, Mailchimp, Meta Business Suite"],
-    ["Tools", "Git, GitHub, IntelliJ, VS Code, Notion"],
+    ["Languages", "JavaScript, TypeScript, Python, Java, C++, HTML, CSS"],
+    ["Frameworks", "React, React Native, Electron, Three.js, Vite, Node.js"],
+    ["Tools", "Git, GitHub, VS Code, IntelliJ, Figma, Notion"],
+    ["Media", "Canva, CapCut, DaVinci Resolve, Mailchimp, Meta Business Suite"],
   ],
 };

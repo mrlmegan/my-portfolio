@@ -412,15 +412,16 @@ function resume() {
         <p class="pg__line">${r.line}</p>
         <a class="pill pill--on" href="${r.pdf}" ${EXT}>PDF <span aria-hidden="true">↗</span></a>
       </div>
+${[["Experience", r.experience], ["Projects", r.projects]].map(([h, list]) => `
       <section class="cv__sec">
-        <h2 class="cv__h">Experience</h2>
-        ${r.experience.map((e) => `
+        <h2 class="cv__h">${h}</h2>
+        ${list.map((e) => `
           <div class="cv__item">
             <div class="cv__row"><span class="cv__what">${e.role}</span><span class="row__year">${e.when}</span></div>
             <p class="sub">${e.where}</p>
             <ul class="cv__points">${e.points.map((x) => `<li>${x}</li>`).join("")}</ul>
           </div>`).join("")}
-      </section>
+      </section>`).join("")}
       <section class="cv__sec">
         <h2 class="cv__h">Education</h2>
         ${r.education.map((e) => item(e.what, e.where, e.when)).join("")}
