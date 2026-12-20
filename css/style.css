@@ -97,7 +97,7 @@ a:is(:hover, :focus-visible) .roll__c > span:last-child { transform: translate(-
 
 /* ---------- the bar: the index folded to my middle name and five icons ---------- */
 .rail {
-  grid-area: 1 / 1; position: sticky; top: var(--frame); height: calc(100svh - var(--frame) * 2);
+  grid-area: 1 / 1; position: sticky; top: var(--frame); z-index: 3; /* above the panel, so its hover names show */ height: calc(100svh - var(--frame) * 2);
   display: flex; flex-direction: column; align-items: center; padding: 12px 0 14px;
   border-radius: 14px; cursor: pointer; transition: background 0.3s, opacity 0.3s;
 }
