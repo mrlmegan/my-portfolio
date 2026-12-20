@@ -146,7 +146,9 @@ html.side-open .side { opacity: 1; visibility: visible; transform: none; transit
 
 .side__nav { margin-top: auto; }
 .side__list { border-top: 1px solid var(--rule); }
-.side__list--design { margin-top: 28px; }
+/* a small label over each list */
+.side__k { margin-bottom: 8px; font: 400 11px/1 var(--mono); color: var(--mut); }
+.side__k--design { margin-top: 28px; }
 .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--rule); color: var(--mut); transition: color 0.3s; }
 .row:is(:hover, :focus-visible), .row[aria-current] { color: var(--hi); }
 .row__year { font: 400 11px/1 var(--mono); letter-spacing: 0.02em; color: var(--mut); opacity: 0.8; transition: opacity 0.3s; }

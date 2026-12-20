@@ -24,9 +24,6 @@ for (const w of WORKS) {
     .replace(/(<meta property="og:description" content=")[^"]*/, `$1${desc}`)
     .replace(/(<meta property="og:url" content=")[^"]*/, `$1${url}`)
     .replace('<body data-page="work">', `<body data-page="work" data-slug="${w.slug}">`)
-    // a page that brings its own styles gets them up front, so its first paint is styled
-    .replace('<link rel="stylesheet" href="css/style.css">', `<link rel="stylesheet" href="css/style.css">${w.custom ? `
-  <link rel="stylesheet" href="css/${w.custom}.css">` : ""}`)
     // work.html sends old ?p= links on to these pages; these pages stay put
     .replace(/\s*<script>\s*\/\/ old links[\s\S]*?<\/script>/, "");
   if (w.cover) {

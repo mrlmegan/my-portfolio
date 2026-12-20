@@ -2,7 +2,7 @@
 // this list; tools/pages.mjs writes a small page per project (menkai.html, ...) for link previews.
 //
 // card fields:
-//   slug, kind ("dev" | "design"), flagship (the first flagship is picked when the page opens),
+//   slug, kind ("dev" | "design"),
 //   hidden (left off the page), name (shown in the list and as the page title), tools,
 //   screen (dev: the first screen in the home window), prints (design: three pieces on the home page),
 //   title, line, role, year, timeline, client, tags, status, links, cover,
@@ -37,7 +37,6 @@ export const WORKS = [
     tools: ["Electron", "React", "Three.js"],
     screen: img("little-desk/desk-day.png"),
     kind: "dev",
-    flagship: true,
     title: "the little desk",
     short: "little desk",
     line: "A study planner disguised as a cozy pixel room. It plans your week around when you're free, then learns how long things really take you.",
@@ -145,7 +144,6 @@ export const WORKS = [
       { name: "Model page", before: { src: img("menkai/product.jpg"), alt: "The 2024 model page, a long spec table" }, after: { src: img("menkai/redesign-product.jpg"), alt: "The redesigned model page with four key numbers under the title" } },
     ],
     kind: "dev",
-    flagship: true,
     title: "menkai website redesign",
     short: "menkai",
     line: "A truck dealer's first website, then my own concept redesign of it in React.",
@@ -224,76 +222,6 @@ export const WORKS = [
   },
 
   {
-    slug: "portfolio",
-    // its write-up describes the previous version of this site, so it stays off the page for now
-    hidden: true,
-    name: "This portfolio",
-    discipline: "Web, Interaction",
-    tools: ["JavaScript", "CSS", "Figma"],
-    screen: img("portfolio/home.jpg"),
-    kind: "dev",
-    title: "this portfolio",
-    line: "Designed in figma, hand-coded with no framework and no build step.",
-    role: "Design and development",
-    year: "2026",
-    tags: ["html", "css", "javascript", "canvas"],
-    thumb: img("thumbs/portfolio.jpg"),
-    cover: { src: img("portfolio/home.jpg"), alt: "This portfolio's home page" },
-    theme: { accent: "#ea9cc4", variant: "blueprint" },
-    sections: [
-      {
-        key: "design", title: "drawn first",
-        lead: "every page started as a frame in figma: a drafting grid, a cursor that snaps to it, and four typefaces with one job each.",
-        figma: [
-          { src: img("portfolio/figma-0.jpg"), alt: "Figma frame of the home page hero: &this is my portfolio" },
-          { src: img("portfolio/figma-3.jpg"), alt: "Figma frame of a case study page for player select" },
-          { src: img("portfolio/figma-6.jpg"), alt: "Figma frame of the about page with a portrait and quest log" },
-        ],
-        specimen: true,
-      },
-      {
-        key: "grid", title: "a cursor that snaps", split: "below",
-        lead: "the drafting grid and the cursor are drawn on two canvases, not the dom.",
-        widget: "cursor",
-        points: [
-          "one canvas sits behind the page, the other on top with <code>pointer-events: none</code>, so the cursor never blocks a click",
-          "28px cells with a stronger line every fourth; lines near the pointer brighten",
-          "the cursor snaps to the nearest grid point. <code>mix-blend-mode: difference</code> keeps it visible over light images",
-          "it only replaces the cursor on a mouse or trackpad (<code>pointer: fine</code>). touch screens behave normally",
-          "both canvases scale with <code>devicePixelRatio</code>, capped at 2 to keep redraws cheap",
-        ],
-      },
-      {
-        key: "architecture", title: "one data file",
-        lead: "no framework, no build step. github pages serves the repo exactly as it is.",
-        points: [
-          "every card and case page is rendered from <code>data.js</code>. a case study is an ordered list of sections, and each section an ordered list of blocks",
-          "plain es modules: the entry script loads only what the page needs",
-          "the 404 page writes its own <code>&lt;base&gt;</code> so styles and links resolve at any depth",
-          "scroll reveals have a failsafe: if the scripts haven't started within 2.5 seconds, everything shows",
-          "reduced-motion support, visible focus states and alt text throughout",
-        ],
-      },
-      {
-        key: "blueprint", title: "every box, outlined",
-        lead: "turn on blueprint mode to see the boxes this page is built from: every section, card and block, outlined as the browser lays it out.",
-        widget: "blueprint",
-      },
-      {
-        key: "responsive", title: "every screen",
-        lead: "checked at 375, 430, 768, 1024, 1366 and 1920 pixels wide.",
-        devices: [
-          { src: img("portfolio/screen-desktop.jpg"), alt: "The portfolio home page on a laptop", kind: "laptop" },
-          { src: img("portfolio/screen-tablet.jpg"), alt: "The portfolio home page on a tablet", kind: "tablet" },
-          { src: img("portfolio/screen-phone.jpg"), alt: "The portfolio home page on a phone", kind: "phone" },
-        ],
-      },
-    ],
-    gallery: [{ src: img("portfolio/screen-desktop.jpg"), alt: "Portfolio home page", cap: "home" }],
-    links: [{ label: "Source on GitHub", href: "https://github.com/mrlmegan/my-portfolio" }],
-  },
-
-  {
     slug: "aplus",
     wall: "polaroid",                  // how its gallery hangs: polaroid, tape or pin
     name: "A+ Gutter & Window",
@@ -301,7 +229,6 @@ export const WORKS = [
     tools: ["Canva", "CapCut", "Mailchimp"],
     prints: [img("aplus/poster-fire.jpg"), img("aplus/poster-50-off.jpg"), img("aplus/poster-sipping-scrubbing.jpg")],
     kind: "design",
-    flagship: true,
     title: "a+ gutter & window cleaning",
     short: "a+",
     line: "Seasonal campaigns, reels and newsletters for a local service business.",
@@ -469,8 +396,5 @@ export const WORKS = [
   },
 ];
 
-export const FLAGSHIPS = () => WORKS.filter((w) => w.flagship);
 // what the home page shows, in order
 export const VISIBLE = WORKS.filter((w) => !w.hidden);
-export const bySlug = (slug) => WORKS.find((w) => w.slug === slug);
-export const ofKind = (kind) => WORKS.filter((w) => w.kind === kind);
