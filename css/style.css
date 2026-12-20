@@ -313,7 +313,9 @@ html[data-view="about"] .stage { padding-bottom: 28px; }
 .fold:is(:hover, :focus-visible, [aria-expanded="true"]) .fold__name { color: var(--hi); }
 
 /* ---------- the end of every project: the hero's dock, two folders ---------- */
-.nextp { display: flex; justify-content: center; margin-top: 120px; }
+.nextp { display: flex; justify-content: center; margin-top: 160px; }
+/* like the hero: the dock sits low, near the bottom edge of the panel */
+html[data-view="case"] .stage { padding-bottom: 28px; }
 .dock--end .fold { width: auto; min-width: 96px; padding-inline: 14px; }
 .dock--end .fold__name { white-space: nowrap; }
 /* the projects, folded away until the folder opens them */
@@ -589,7 +591,7 @@ html.pop-open { overflow: hidden; }
   .hero { min-height: 0; display: flex; flex-direction: column; gap: 40px; }
   .hero__text { margin: 0; padding: 0; }
   .hero .dock { align-self: center; margin-top: 0; }
-  html[data-view="about"] .stage { padding-bottom: 48px; }
+  html:is([data-view="about"], [data-view="case"]) .stage { padding-bottom: 48px; }
   .side { grid-area: auto; position: static; height: auto; width: auto; padding: 20px var(--pad) 32px; gap: 0; transform: none; opacity: 1; visibility: visible; transition: none; }
   .ab__reel { margin: 40px 0; }
   .side::after { content: none; }
