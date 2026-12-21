@@ -240,13 +240,12 @@ export const WORKS = [
     theme: { accent: "#f2c94c", variant: "feed" },
     // the gallery, row by row. a list inside a row is a carousel: a stack you click through
     exhibit: [
-      [
-        [img("aplus/freeze-1.jpg"), img("aplus/freeze-2.jpg"), img("aplus/freeze-4.jpg"), img("aplus/freeze-5.jpg")],
-        [img("aplus/ads/natural-light.jpg"), img("aplus/ads/skip-the-ladder.jpg"), img("aplus/ads/review.jpg"), img("aplus/ads/deserves-an-a.jpg"), img("aplus/ads/streak-free.jpg")],
-      ],
-      [img("aplus/poster-fire.jpg"), img("aplus/poster-50-off.jpg"), img("aplus/poster-sipping-scrubbing.jpg")],
-      [img("aplus/gutter-signs.jpg"), [img("aplus/newsletter-summer-glow-up.jpg"), img("aplus/newsletter-fall-refresh.jpg"), img("aplus/newsletter-why-book.jpg")]],
-      [{ src: "assets/video/aplus/christmas-reel.mp4", poster: "assets/video/aplus/christmas-reel.jpg", alt: "A Christmas reel for A+" }, { src: "assets/video/aplus/reel-3.mp4", poster: "assets/video/aplus/reel-3.jpg", alt: "A reel for A+" }],
+      { note: "One message, five beats", items: [[img("aplus/freeze-1.jpg"), img("aplus/freeze-2.jpg"), img("aplus/freeze-4.jpg"), img("aplus/freeze-5.jpg")]] },
+      { note: "Ads that sell the weekend", items: [[img("aplus/ads/natural-light.jpg"), img("aplus/ads/skip-the-ladder.jpg"), img("aplus/ads/review.jpg"), img("aplus/ads/deserves-an-a.jpg"), img("aplus/ads/streak-free.jpg")]] },
+      { note: "One idea per piece", items: [img("aplus/poster-fire.jpg"), img("aplus/poster-50-off.jpg"), img("aplus/poster-sipping-scrubbing.jpg")] },
+      { note: "Explain first, sell last", items: [img("aplus/gutter-signs.jpg")] },
+      { note: "One offer, one button", items: [[img("aplus/newsletter-summer-glow-up.jpg"), img("aplus/newsletter-fall-refresh.jpg"), img("aplus/newsletter-why-book.jpg")]] },
+      { note: "Reels, start to finish", items: [{ src: "assets/video/aplus/christmas-reel.mp4", poster: "assets/video/aplus/christmas-reel.jpg", alt: "A Christmas reel for A+" }, { src: "assets/video/aplus/reel-3.mp4", poster: "assets/video/aplus/reel-3.jpg", alt: "A reel for A+" }] },
     ],
     slides: [
       {
@@ -375,14 +374,16 @@ export const WORKS = [
     cover: { src: img("umass/blind-logo-instagram.jpg"), alt: "Blind Logo event Instagram post" },
     theme: { accent: "#9b7fd4", variant: "formats" },
     exhibit: [
-      [
+      { note: "Meet the board", items: [
         [img("umass/board/executive.jpg"), img("umass/board/prez.jpg"), img("umass/board/vice-prez.jpg")],
         [img("umass/board/marketing.jpg"), img("umass/board/media-chair.jpg"), img("umass/board/socials.jpg")],
         [img("umass/board/planning.jpg"), img("umass/board/events-1.jpg"), img("umass/board/events-2.jpg")],
-      ],
-      [[img("umass/meet-the-panelists.jpg"), img("player-select/sahil.jpg")], img("player-select/panel.jpg"), img("umass/blind-logo-instagram.jpg")],
-      [[img("zero-dollars/cover.jpg"), img("zero-dollars/figma.jpg"), img("zero-dollars/github.jpg")], [img("thanksgiving/cover.jpg"), img("thanksgiving/dinner.jpg"), img("thanksgiving/leftovers.jpg")], img("umass/horror-show-instagram.jpg")],
-      [{ src: "assets/video/umass/event-reel.mp4", poster: "assets/video/umass/event-reel.jpg", alt: "Event promo reel" }],
+      ] },
+      { note: "Push the theme, keep the club", items: [[img("umass/meet-the-panelists.jpg"), img("player-select/sahil.jpg")], img("player-select/panel.jpg"), img("umass/blind-logo-instagram.jpg")] },
+      { note: "$0.00", items: [[img("zero-dollars/cover.jpg"), img("zero-dollars/figma.jpg"), img("zero-dollars/github.jpg")]] },
+      { note: "Thanksgiving, in pie charts", items: [[img("thanksgiving/cover.jpg"), img("thanksgiving/dinner.jpg"), img("thanksgiving/leftovers.jpg")]] },
+      { note: "Rebuild, don't crop", items: [img("umass/horror-show-instagram.jpg")] },
+      { note: "A reel for an event that doesn't exist", items: [{ src: "assets/video/umass/event-reel.mp4", poster: "assets/video/umass/event-reel.jpg", alt: "Event promo reel" }] },
     ],
     slides: [
       {

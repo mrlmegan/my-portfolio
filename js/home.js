@@ -111,8 +111,8 @@ export function renderHome() {
     dw.setAttribute("role", "link");
     dw.tabIndex = 0;
     const toDesign = () => {
-      const small = $("#view-about .pcards--small");
-      const y = $("#projects").getBoundingClientRect().top + scrollY + (small.getBoundingClientRect().top - inner.getBoundingClientRect().top) + 64 - 32;
+      const first = $$("#view-about .pcard").find((c) => VISIBLE.find((w) => w.slug === c.dataset.card)?.kind === "design");
+      const y = $("#projects").getBoundingClientRect().top + scrollY + (first.getBoundingClientRect().top - inner.getBoundingClientRect().top) + 64 - 32;
       setProjects(true, false);
       glide(y);
     };
@@ -219,7 +219,8 @@ function peeks() {
 // once: the drawer grows as the page scrolls, so the scroll is never stopped short
 function glide(y) {
   if (reduce) return window.scrollTo(0, y);
-  const from = scrollY, t0 = performance.now(), dur = 700;
+  // the same length and feel as every other move on the site (--move-t, --move-e)
+  const from = scrollY, t0 = performance.now(), dur = 600;
   const ease = (t) => 1 - Math.pow(1 - t, 4);
   const step = (now) => {
     const t = Math.min(1, (now - t0) / dur);
@@ -349,12 +350,29 @@ function sky(view) {
   const w = view.clientWidth, h = view.scrollHeight;
   let seed = 20261221;
   const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const n = Math.round((w * h) / 8000), dust = Math.round((w * h) / 5000);
+  const n = Math.round((w * h) / 8000), dust = Math.round((w * h) / 6500);
+  // on the first screen they gather round the photo and thin out towards (and fade behind) the
+  // headline; further down the page they're sparser
+  const vr = view.getBoundingClientRect();
+  const rel = (el) => { const b = el?.getBoundingClientRect(); return b && b.width ? { l: b.left - vr.left, t: b.top - vr.top, r: b.right - vr.left, b: b.bottom - vr.top } : null; };
+  const me = rel(view.querySelector(".hero__me")), hl = rel(view.querySelector(".hero__text--about .ab__hello")), hero = rel(view.querySelector(".hero"));
+  const cx = me ? (me.l + me.r) / 2 : w * 0.75, cy = me ? (me.t + me.b) / 2 : 300, R = Math.max(160, w * 0.3);
   let html = "";
   for (let i = 0; i < n; i++) {
     const t = r(), k = t < 0.45 ? "sparkle" : t < 0.75 ? "star" : "heart";
     const size = k === "sparkle" ? 5 + Math.round(r() * 4) : 7 + Math.round(r() * r() * 9);
-    html += `<i class="spr spr--${k}" style="left:${(r() * 98).toFixed(2)}%;top:${(r() * 99).toFixed(2)}%;width:${size}px;--o:${(0.25 + r() * 0.45).toFixed(2)};--t:${(3 + r() * 5).toFixed(1)}s;animation-delay:${(-r() * 8).toFixed(1)}s">${pix(k)}</i>`;
+    const x = r() * 0.98, y = r() * 0.99, px = x * w, py = y * h;
+    let o = 0.25 + r() * 0.45, keep = r();
+    if (hero && py < hero.b) {
+      const near = Math.exp(-Math.hypot(px - cx, py - cy) / R);
+      if (keep > 0.12 + 0.88 * near) continue;
+      if (hl) {
+        const dx = Math.max(hl.l - px, 0, px - hl.r), dy = Math.max(hl.t - py, 0, py - hl.b);
+        o *= Math.min(1, Math.hypot(dx, dy) / 140);
+        if (o < 0.08) continue;
+      }
+    } else if (keep > 0.55) continue;
+    html += `<i class="spr spr--${k}" style="left:${(x * 100).toFixed(2)}%;top:${(y * 100).toFixed(2)}%;width:${size}px;--o:${o.toFixed(2)};--t:${(3 + r() * 5).toFixed(1)}s;animation-delay:${(-r() * 8).toFixed(1)}s">${pix(k)}</i>`;
   }
   for (let i = 0; i < dust; i++) {
     html += `<b class="sky__dust" style="left:${(r() * 100).toFixed(2)}%;top:${(r() * 100).toFixed(2)}%;--o:${(0.15 + r() * 0.4).toFixed(2)};--t:${(2 + r() * 6).toFixed(1)}s;animation-delay:${(-r() * 8).toFixed(1)}s${r() < 0.25 ? ";width:3px;height:3px" : ""}"></b>`;
@@ -362,13 +380,6 @@ function sky(view) {
   el.innerHTML = html;
 }
 
-// the about's air: hearts and stars across the whole hero, further out and fainter
-const AIR = [
-  ["star", 4, 8, 14, 0.3], ["heart", 22, 3, 10, 2.4], ["star", 46, 12, 9, 1.1], ["heart", 63, 5, 13, 3.2],
-  ["star", 92, 14, 12, 0.7], ["heart", 2, 38, 11, 1.9], ["star", 52, 46, 8, 2.8], ["heart", 97, 44, 10, 0.2],
-  ["star", 12, 64, 12, 3.6], ["heart", 40, 72, 9, 1.4], ["star", 86, 70, 13, 2.2], ["heart", 66, 86, 11, 0.9],
-  ["star", 28, 90, 10, 3.0], ["heart", 94, 92, 12, 1.6],
-];
 const POP_SPR = [
   ["heart", 4, 6, 16, 0], ["star", 90, 4, 14, 1.3], ["star", 2, 46, 11, 2.2], ["heart", 95, 38, 12, 0.7],
   ["star", 8, 88, 13, 1.8], ["heart", 88, 84, 15, 2.6], ["heart", 48, 2, 9, 3.1], ["star", 56, 95, 10, 0.4],
@@ -393,15 +404,14 @@ function about() {
   const tail = (words, pic) => { const i = words.lastIndexOf(" "); return `${words.slice(0, i + 1)}<span class="nw">${words.slice(i + 1)}${pic}</span>`; };
   // a phrase that opens its project; a comma after it rides with its picture, so it never starts a line
   const hl = (slug, words, p = "") => `<a class="hl" href="#${slug}" data-hint="${slug}">${tail(words, chip(slug) + (p ? `<span class="hl__p">${p}</span>` : ""))}</a>`;
-  const card = (w) => `
-            <a class="pcard" href="#${w.slug}" data-card="${w.slug}">
+  const card = (w, k) => `
+            <a class="pcard${k === 0 ? " pcard--feature" : ""}" href="#${w.slug}" data-card="${w.slug}" style="--i:${k}">
               <span class="pcard__pic"><img src="assets/video/cards/${w.slug}.jpg" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="pcard__loop" data-src="assets/video/cards/${w.slug}.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></span>
               <span class="pcard__body">
                 <span class="pcard__name"><span class="pcard__title" data-roll>${w.name}</span><span class="row__year">${year(w.year)}</span></span>
                 <span class="pcard__line">${w.line}</span>
               </span>
             </a>`;
-  const dev = VISIBLE.filter((w) => w.kind === "dev"), design = VISIBLE.filter((w) => w.kind === "design");
   const edu = RESUME.education.map((e) => `
           <li class="edu__item"><div><p class="edu__what">${e.what}</p><p class="edu__where">${e.where}</p></div><span class="row__year">${e.when.replace(/\s*–\s*/, "–")}</span></li>`).join("");
   return `
@@ -440,9 +450,7 @@ function about() {
       <!-- the projects folder opens this, right here; until then the hero is the whole screen -->
       <section class="ab__projects" id="projects" aria-label="Projects">
         <div class="ab__projects-in" inert>
-          <div class="pcards" style="--n:2">${dev.map(card).join("")}
-          </div>
-          <div class="pcards pcards--small" style="--n:3">${design.map(card).join("")}
+          <div class="pcards">${VISIBLE.map(card).join("")}
           </div>
         </div>
       </section>
@@ -645,6 +653,9 @@ function router() {
   const setMenu = (open) => { root.classList.toggle("menu-open", open); menu.setAttribute("aria-expanded", String(open)); };
   menu.addEventListener("click", () => setMenu(!isOpen()));
 
+  // where you were among the projects, so coming back puts you there again
+  let gallery = null, back = false;
+  window.navigation?.addEventListener("navigate", (e) => { back = e.navigationType === "traverse"; });
   const go = (hash, first) => {
     const slug = hash.replace(/^#/, "");
     const w = VISIBLE.find((v) => v.slug === slug);
@@ -653,10 +664,14 @@ function router() {
     if (!view) return;                          // some other anchor (the skip link): leave the stage alone
     const key = view === "about" ? (slug || "home") : slug;
     if (key === current) return;
+    // leaving the landing with its projects open: remember the spot
+    if (current === "home" || current === "projects") gallery = $("#view-about .ab").classList.contains("is-projects") && !first ? scrollY : null;
+    const restore = view === "about" && key !== "about" && gallery !== null && (key === "projects" || back) ? gallery : null;
+    back = false;
     current = key;
     // once the new view has settled: #projects opens the drawer
     const after = () => {
-      if (key === "projects") setProjects(true);
+      if (key === "projects" && restore === null) setProjects(true);
     };
 
     const swap = () => {
@@ -680,7 +695,13 @@ function router() {
       views.about.dataset.mode = key === "about" ? "about" : "home";
       window.__reclearSprites?.();
       placeMark();
-      if (key === "home" || key === "about") setProjects(false, false);
+      if (restore !== null) {
+        // straight back to the open projects, without replaying the opening
+        const ab = $("#view-about .ab");
+        ab.classList.add("is-instant");
+        setProjects(true, false);
+        requestAnimationFrame(() => requestAnimationFrame(() => ab.classList.remove("is-instant")));
+      } else if (key === "home" || key === "about") setProjects(false, false);
       if (view !== "about") $$("#view-about .peek video").forEach((v) => v.pause());
       if (view === "about") playHero();
       document.documentElement.dataset.view = view;
@@ -698,7 +719,7 @@ function router() {
       const title = w ? w.name : isPage ? (PAGES[slug]?.title || "Résumé") : key === "about" ? "About" : "";
       document.title = title ? `${title} · Megan Ulambayar` : "Megan Ulambayar";
       if (!first) {
-        window.scrollTo(0, 0);
+        window.scrollTo(0, restore ?? 0);
         stage.focus({ preventScroll: true });
       }
     };

@@ -41,10 +41,25 @@ function facts(w) {
       </dl>`;
 }
 
+// the facts as one compact strip under the hero: when, role, client, tools, status
+function strip(w) {
+  const bits = [
+    ["when", esc(w.timeline || w.year)],
+    ["role", esc(w.role)],
+    w.client && ["client", esc(w.client)],
+    w.status && ["status", esc(w.status)],
+  ].filter(Boolean);
+  return `<div class="strip">${bits.map(([k, v]) => `<span class="strip__i"><svg class="i" viewBox="0 0 16 16" aria-hidden="true">${FICON[k]}</svg>${v}</span>`).join("")}${
+    w.tags?.length ? `<span class="strip__tags">${w.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</span>` : ""}</div>`;
+}
+
 // draws project w into mount; returns a function that takes it down again
 export function renderCase(w, mount) {
   mount.setAttribute("aria-label", w.name);
-  mount.className = `view view--case view--${w.kind}`;
+  const art = w.kind === "design" && w.theme;
+  mount.className = `view view--case view--${w.kind}${art?.variant ? ` art--${art.variant}` : ""}`;
+  // a design project wears its own colour; the frame around it stays the same
+  if (art?.accent) mount.style.setProperty("--accent", art.accent); else mount.style.removeProperty("--accent");
   mount.innerHTML = (w.kind === "design" ? gallery(w) : head(w) + (w.slides || []).map(section).join("")) + next(w);
   tabs(mount);
   wire(mount);
@@ -61,11 +76,10 @@ function head(w) {
       ${back}
       <h1 class="cs__title">${w.name}</h1>
       <p class="cs__line">${w.line}</p>
-      ${facts(w)}
-      ${links ? `<p class="cs__links">${links}</p>` : ""}
     </header>
     ${w.compare ? `<div class="cs__hero cs__hero--cmp">${compare(w.compare)}<p class="cmp__hint">Drag across to compare 2024 with 2026</p></div>`
-      : pic ? `<figure class="cs__hero">${picture(pic, true)}</figure>` : ""}`;
+      : pic ? `<figure class="cs__hero">${picture(pic, true)}</figure>` : ""}
+    <div class="cs__meta">${strip(w)}${links ? `<p class="cs__links">${links}</p>` : ""}</div>`;
 }
 
 // the end of every project: the hero's dock, with two folders: the next project, and say hi
@@ -244,26 +258,45 @@ function gallery(w) {
   // every alt the slides already wrote, so the gallery can name its pictures
   const alts = new Map([w.cover, ...(w.slides || []).flatMap((s) => s.media || [])].filter((m) => m?.src).map((m) => [m.src, m.alt]));
   const asM = (m) => (typeof m === "string" ? { src: m, alt: alts.get(m) || "" } : m);
+  // a gallery whose rows carry their own notes says its thinking beside the work, so the head
+  // is just the name, the line and the strip, and the work starts right under it
+  const noted = (w.exhibit || []).some((r) => !Array.isArray(r));
+  const slide = (h) => (w.slides || []).find((s) => s.h === h);
   return `
     <header class="cs__head">
       ${back}
       <h1 class="cs__title">${w.name}</h1>
       <p class="cs__line">${w.line}</p>
-      ${facts(w)}
-      ${beats.length ? `<ol class="beats">${beats.map((b) => `<li class="beat"><h2 class="beat__h">${b.h}</h2><p>${b.p}</p></li>`).join("")}</ol>` : ""}
-      ${stats.length ? `<dl class="statbar">${stats.map(([n, l]) => `<div><dt>${n}</dt><dd>${l}</dd></div>`).join("")}</dl>` : ""}
+      <div class="cs__meta">${strip(w)}</div>
+      ${!noted && beats.length ? `<ol class="beats">${beats.map((b) => `<li class="beat"><h2 class="beat__h">${b.h}</h2><p>${b.p}</p></li>`).join("")}</ol>` : ""}
+      ${!noted && stats.length ? `<dl class="statbar">${stats.map(([n, l]) => `<div><dt>${n}</dt><dd>${l}</dd></div>`).join("")}</dl>` : ""}
     </header>
-    ${w.scrapbook ? scrapbook(w, asM) : exhibit(w.exhibit || [], asM)}`;
+    ${w.scrapbook ? scrapbook(w, asM) : exhibit(w.exhibit || [], asM, slide)}`;
 }
 
 // rows of work, every piece in a row the same height. a list inside a row is a carousel,
 // shown as a stack of cards: click (or tap, or press enter) to send the top one to the back
 const ratio = (m) => { const d = DIMS[m.poster || m.src]; return d ? d[0] / d[1] : 0.8; };
-function exhibit(rows, asM) {
-  return `<div class="ex">${rows.map((row) => `
-    <div class="ex__row">${row.map((it) => Array.isArray(it) ? stack(it.map(asM)) : `
-      <figure class="ex__item" style="--ar:${ratio(asM(it)).toFixed(3)}">${picture(asM(it))}</figure>`).join("")}
-    </div>`).join("")}
+// a row can also be { note, items }: the slide called note is set beside its pieces
+function exhibit(rows, asM, slide) {
+  const items = (row) => row.map((it) => Array.isArray(it) ? stack(it.map(asM)) : `
+      <figure class="ex__item" style="--ar:${ratio(asM(it)).toFixed(3)}">${picture(asM(it))}</figure>`).join("");
+  return `<div class="ex">${rows.map((row) => {
+    if (Array.isArray(row)) return `
+    <div class="ex__row">${items(row)}
+    </div>`;
+    const s = slide(row.note) || {};
+    return `
+    <section class="ex__noted">
+      <div class="ex__note">
+        <h2 class="ex__h">${s.h || ""}</h2>
+        ${s.p ? `<p>${s.p}</p>` : ""}
+        ${s.stats ? `<dl class="ex__stats">${s.stats.map(([n, l]) => `<div><dt>${n}</dt><dd>${l}</dd></div>`).join("")}</dl>` : ""}
+      </div>
+      <div class="ex__row">${items(row.items)}
+      </div>
+    </section>`;
+  }).join("")}
   </div>`;
 }
 function stack(list) {
