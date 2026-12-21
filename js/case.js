@@ -54,7 +54,7 @@ export function renderCase(w, mount) {
 
 function head(w) {
   const pic = w.screen ? { src: w.screen, alt: w.cover?.alt } : w.cover;
-  const links = (w.links || []).map((l) => `<a class="pill pill--on" href="${l.href}" target="_blank" rel="noopener noreferrer">${l.label} <span aria-hidden="true">↗</span></a>`).join("");
+  const links = (w.links || []).map((l) => `<a class="pill pill--on" href="${l.href}" target="_blank" rel="noopener noreferrer">${l.label} <span aria-hidden="true">↗︎</span></a>`).join("");
   return `
     <header class="cs__head">
       ${back}
@@ -144,7 +144,7 @@ function brand(s) {
         <ul class="brand__sw">${b.colors.map(([n, c]) => `
           <li><span class="sw" style="background:${c}"></span><span class="sw__n">${n}</span><span class="sw__c">${c}</span></li>`).join("")}
         </ul>
-        ${b.before ? `<p class="brand__shift"><span class="sw sw--sm" style="background:${b.before}"></span>${b.before} in 2024<span aria-hidden="true">→</span><span class="sw sw--sm" style="background:${b.colors[0][1]}"></span>${b.colors[0][1]} now</p>` : ""}
+        ${b.before ? `<p class="brand__shift"><span class="sw sw--sm" style="background:${b.before}"></span>${b.before} in 2024<span aria-hidden="true">→︎</span><span class="sw sw--sm" style="background:${b.colors[0][1]}"></span>${b.colors[0][1]} now</p>` : ""}
       </div>
     </section>`;
 }

@@ -201,7 +201,7 @@ export const WORKS = [
         h: "Data, not pages",
         p: "Each model page used to be its own hand-copied HTML file of 250–400 lines. Now all eight models share one template and one JSON file.",
         sub: "The headline numbers are stored as labels and looked up in the full spec sheet, so they can never disagree with the table.",
-        stats: [["8 → 1", "hand-copied model pages, now one template and one JSON file"], ["250–400", "lines in each page it replaced"]],
+        stats: [["8 →︎ 1", "hand-copied model pages, now one template and one JSON file"], ["250–400", "lines in each page it replaced"]],
       },
       {
         h: "The print catalog",
@@ -260,6 +260,22 @@ export const WORKS = [
         ],
       },
       {
+        h: "Ads that sell the weekend",
+        p: "A paid ad set in one system: navy, one yellow button, and the phone number on every ad. Each one sells a single reason to book: the light, the time, the trust, the price, the team.",
+        media: [
+          { src: img("aplus/ads/natural-light.jpg"), alt: "Let more natural light into your home, over a snowy Kamloops lake" },
+          { src: img("aplus/ads/skip-the-ladder.jpg"), alt: "Skip the ladder, keep your weekend: doing it yourself against the A+ standard" },
+          { src: img("aplus/ads/review.jpg"), alt: "A five-star homeowner review over a valley at sunset" },
+          { src: img("aplus/ads/deserves-an-a.jpg"), alt: "Your home deserves an A+, from $179, with three services listed" },
+          { src: img("aplus/ads/streak-free.jpg"), alt: "Streak-free windows, zero hassle, with a photo of the team" },
+        ],
+      },
+      {
+        h: "Explain first, sell last",
+        p: "An illustrated infographic on the four signs a gutter needs cleaning. The ask waits until the last line.",
+        media: [{ src: img("aplus/gutter-signs.jpg"), alt: "Is your gutter trying to tell you something? Four signs it's time for a cleaning, over an illustrated gutter full of leaves and icicles" }],
+      },
+      {
         h: "One offer, one button",
         p: "Mailchimp newsletters for seasonal offers, each built around a single thing to click.",
         media: [
@@ -272,7 +288,10 @@ export const WORKS = [
         h: "Reels, start to finish",
         p: "Concept, filming notes, editing and upload, all in CapCut.",
         stats: [["4,000+", "Views on the top reel"], ["1,000", "Views in 3 hours on one post, no paid boost"]],
-        media: [{ src: "assets/video/aplus/reel-3.mp4", poster: "assets/video/aplus/reel-3.jpg", alt: "A reel for A+ Gutter & Window Cleaning" }],
+        media: [
+          { src: "assets/video/aplus/christmas-reel.mp4", poster: "assets/video/aplus/christmas-reel.jpg", alt: "A Christmas reel for A+ Gutter & Window Cleaning" },
+          { src: "assets/video/aplus/reel-3.mp4", poster: "assets/video/aplus/reel-3.jpg", alt: "A reel for A+ Gutter & Window Cleaning" },
+        ],
       },
     ],
   },
@@ -356,6 +375,22 @@ export const WORKS = [
           { src: img("umass/meet-the-panelists.jpg"), alt: "Meet the panelists, player select lineup" },
           { src: img("player-select/sahil.jpg"), alt: "Sahil Chaturvedi character file" },
           { src: img("player-select/panel.jpg"), alt: "Industry panel poster" },
+        ],
+      },
+      {
+        h: "Meet the board",
+        p: "A notebook cover for each team, then a card for each member, decorated with stickers in that person's favourite styles: y2k chrome, gothic windows, 90s grunge, pixel art, synthwave.",
+        sub: "The layout, the polaroid and the info block stay fixed, so nine very different cards still read as one set.",
+        media: [
+          { src: img("umass/board/executive.jpg"), alt: "Executive notebook cover: meet your prez and vice prez" },
+          { src: img("umass/board/prez.jpg"), alt: "Meet the prez card with chrome stickers" },
+          { src: img("umass/board/vice-prez.jpg"), alt: "Meet the vice prez card with gothic window and temple stickers" },
+          { src: img("umass/board/marketing.jpg"), alt: "Marketing notebook cover: meet your media team" },
+          { src: img("umass/board/media-chair.jpg"), alt: "Meet the media chair card with 90s grunge stickers" },
+          { src: img("umass/board/socials.jpg"), alt: "Meet the social media coordinator card with pixel art stickers" },
+          { src: img("umass/board/planning.jpg"), alt: "Planning notebook cover: meet your event planners" },
+          { src: img("umass/board/events-1.jpg"), alt: "Meet the event coordinator card with synthwave stickers" },
+          { src: img("umass/board/events-2.jpg"), alt: "Meet the event coordinator card with y2k stickers" },
         ],
       },
       {

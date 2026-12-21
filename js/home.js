@@ -14,6 +14,7 @@ import { VISIBLE } from "./data.js";
 import { ME, SITE, PAGES, RESUME } from "./site.js";
 import { renderCase } from "./case.js";
 import { roll } from "./roll.js";
+import { keyboard, initKeyboard } from "./keyboard.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -28,7 +29,8 @@ export function renderHome() {
   $("#index-list").innerHTML = VISIBLE.filter((w) => w.kind === "dev").map(row).join("");
   $("#design-list").innerHTML = VISIBLE.filter((w) => w.kind === "design").map(row).join("");
   $("#view-about").innerHTML = about();
-  splitWords($("#view-about .ab__hello"));
+  $$("#view-about .ab__hello").forEach(splitWords);
+  initKeyboard($("#view-about"));
   peeks();
   // pointing at a project in the about's opening sentence lights its row in the index
   $$("#view-about [data-hint]").forEach((a) => {
@@ -46,16 +48,36 @@ export function renderHome() {
     if (move) glide(open ? $("#projects").getBoundingClientRect().top + scrollY - 32 : 0);
   };
   fold.addEventListener("click", () => setProjects(!ab.classList.contains("is-projects")));
-  // each card's short silent loop plays while the card is on screen and stops when it leaves.
-  // the clip loads only the first time it's needed; with reduced motion or data saver, covers stay still
-  if (!reduce && !navigator.connection?.saveData && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver((entries) => entries.forEach(({ target: v, isIntersecting: on }) => {
-      if (on) {
+  // the script stands on the panel's own right edge, not the narrower text column's, so the same
+  // share of it shows at every width
+  const mark = $("#view-about .hero__mark"), stage = $(".stage");
+  if (mark && stage && "ResizeObserver" in window) {
+    const place = () => { if (!mark.offsetParent) return; const gap = stage.getBoundingClientRect().right - mark.offsetParent.getBoundingClientRect().right; mark.style.setProperty("--mark-r", `${-gap}px`); };
+    placeMark = place;
+    new ResizeObserver(place).observe(stage);
+  }
+  // each card rests on its clip's first frame and plays only while you hover it (or tab to it).
+  // the clip loads the first time; leaving stops it and returns it to that first frame.
+  // with reduced motion, or on a touch screen with no hover, the still stays
+  if (!reduce && matchMedia("(hover: hover)").matches) {
+    document.querySelectorAll("#view-about .pcard").forEach((card) => {
+      const v = card.querySelector(".pcard__loop");
+      if (!v) return;
+      let off;
+      const play = () => {
+        clearTimeout(off);
         if (!v.src) v.src = v.dataset.src;
         v.play().then(() => v.classList.add("is-on")).catch(() => {});
-      } else v.pause();
-    }), { threshold: 0.35 });
-    document.querySelectorAll("#view-about .pcard__loop").forEach((v) => io.observe(v));
+      };
+      const stop = () => {
+        v.classList.remove("is-on");
+        off = setTimeout(() => { v.pause(); v.currentTime = 0; }, 600);
+      };
+      card.addEventListener("pointerenter", play);
+      card.addEventListener("pointerleave", stop);
+      card.addEventListener("focus", play);
+      card.addEventListener("blur", stop);
+    });
   }
   // "design work" in the sentence opens the same drawer and glides straight to the three design
   // cards (its pictures still open each project). the target is where the cards will sit once
@@ -73,6 +95,10 @@ export function renderHome() {
     dw.addEventListener("click", (e) => { if (!e.target.closest("a")) toDesign(); });
     dw.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target === dw) toDesign(); });
   }
+  $("#view-about .ab__down")?.addEventListener("click", (e) => {
+    e.preventDefault();
+    glide($("#more").getBoundingClientRect().top + scrollY - 32);
+  });
   document.addEventListener("click", (e) => {
     const a = e.target.closest("[data-pop]");
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
@@ -83,6 +109,7 @@ export function renderHome() {
 }
 
 let setProjects = () => {};
+let placeMark = () => {};
 
 // ---- pointing at a project in the hero: the room takes on its colour, and one small card shows
 // what it is, set just above the picture in the line (below it when there's no room above).
@@ -90,7 +117,7 @@ let setProjects = () => {};
 // links simply open the project
 const PEEK = {
   "little-desk": { glow: "#ffb35c", video: "assets/img/little-desk/demo.mp4", poster: "assets/img/little-desk/demo.jpg", cap: "live · out on itch.io · windows" },
-  menkai: { glow: "#e5342b", img: "assets/img/menkai/redesign-home.jpg", cap: "2026 redesign", stat: "140 MB → 3.7 MB" },
+  menkai: { glow: "#e5342b", img: "assets/img/menkai/redesign-home.jpg", cap: "2026 redesign", stat: "140 MB →︎ 3.7 MB" },
 };
 const DESIGN_GLOW = "#9b7fd4";
 function peeks() {
@@ -210,7 +237,7 @@ function openPop(key, opener) {
     document.body.append(pop);
   }
   pop.opener = opener;
-  pop.setAttribute("aria-label", key === "resume" ? "Résumé" : "Say hi");
+  pop.setAttribute("aria-label", { resume: "Résumé", email: "Say hi", linkedin: "LinkedIn", github: "GitHub" }[key] || key);
   const body = pop.querySelector(".pop__body");
   body.innerHTML = page(key);
   copyButtons(body);
@@ -235,7 +262,21 @@ const ICON = {
   mail: `<path d="M2 4 H14 V12 H2 Z M2 4.5 L8 9 L14 4.5"/>`,
   arrow: `<path d="M5 11 L11 5 M6 5 H11 V10"/>`,
   grid: `<path d="M3 3 H7 V7 H3 Z M9 3 H13 V7 H9 Z M3 9 H7 V13 H3 Z M9 9 H13 V13 H9 Z"/>`,
+  linkedin: `<path d="M3 3 H13 V13 H3 Z M5.5 7.5 V11 M5.5 5.2 V5.4 M8 11 V7.5 M8 9 C8 7.6 10.5 7 10.5 9 V11"/>`,
+  github: `<path d="M6.3 13.2 V11.3 C4.4 11.8 4 10.6 3.5 10.2 M9.7 13.2 V11.2 C9.7 10.5 9.5 10.1 9.2 9.9 C10.9 9.7 12.3 9 12.3 6.9 C12.3 6.2 12 5.6 11.6 5.2 C11.8 4.6 11.7 4 11.5 3.5 C11 3.5 10.4 3.8 10 4.1 A6.2 6.2 0 0 0 6 4.1 C5.6 3.8 5 3.5 4.5 3.5 C4.3 4 4.2 4.6 4.4 5.2 C4 5.6 3.7 6.2 3.7 6.9 C3.7 9 5.1 9.7 6.8 9.9 C6.5 10.1 6.3 10.5 6.3 11.2"/>`,
 };
+// the pixel heart and star from my profile picture, drawn on a grid so they stay crisp at any size
+const PIX = {
+  heart: [".###.###.", "#########", "#########", ".#######.", "..#####..", "...###...", "....#...."],
+  star: ["....#....", "...###...", "#########", "..#####..", "..##.##..", ".##...##.", ".#.....#."],
+};
+const pix = (k) => { const g = PIX[k]; return `<svg viewBox="0 0 ${g[0].length} ${g.length}" shape-rendering="crispEdges" aria-hidden="true"><path d="${g.flatMap((r, y) => [...r].map((c, x) => (c === "#" ? `M${x} ${y}h1v1h-1z` : ""))).join("")}"/></svg>`; };
+// where they float: x and y in % of the box, size in px, delay in s
+const SPRINKLE = [
+  ["heart", 6, 14, 26, 0], ["star", 84, 8, 24, 1.2], ["heart", 92, 40, 18, 2.1], ["star", 2, 52, 18, 0.6],
+  ["heart", 78, 70, 22, 1.7], ["star", 16, 84, 14, 2.6], ["heart", 50, 2, 12, 0.9],
+];
+const sprinkle = (cls, list = SPRINKLE) => `<div class="${cls}" aria-hidden="true">${list.map(([k, x, y, s, d]) => `<i class="spr spr--${k}" style="--x:${x}%;--y:${y}%;--s:${s}px;--d:${d}s">${pix(k)}</i>`).join("")}</div>`;
 // a folder: its back, a sheet of paper, and a front that tips open on hover
 const folder = (g) => `<svg class="fold__svg" viewBox="0 0 72 60" aria-hidden="true">
   <path class="fold__back" d="M6 12 A5 5 0 0 1 11 7 H26.5 A4 4 0 0 1 29.4 8.2 L33 12 H61 A5 5 0 0 1 66 17 V50 A5 5 0 0 1 61 55 H11 A5 5 0 0 1 6 50 Z"/>
@@ -257,7 +298,7 @@ function about() {
   const hl = (slug, words, p = "") => `<a class="hl" href="#${slug}" data-hint="${slug}">${tail(words, chip(slug) + (p ? `<span class="hl__p">${p}</span>` : ""))}</a>`;
   const card = (w) => `
             <a class="pcard" href="#${w.slug}" data-card="${w.slug}">
-              <span class="pcard__pic"><img src="${w.thumb || w.cover.src}" alt="" width="960" height="720" loading="lazy" decoding="async"><video class="pcard__loop" data-src="assets/video/cards/${w.slug}.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></span>
+              <span class="pcard__pic"><img src="assets/video/cards/${w.slug}.jpg" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="pcard__loop" data-src="assets/video/cards/${w.slug}.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></span>
               <span class="pcard__body">
                 <span class="pcard__name"><span class="pcard__title" data-roll>${w.name}</span><span class="row__year">${year(w.year)}</span></span>
                 <span class="pcard__line">${w.line}</span>
@@ -271,14 +312,31 @@ function about() {
       <header class="hero">
         <div class="hero__glow" aria-hidden="true"></div>
         <img class="hero__mark" src="assets/img/brand/script-outline.webp" alt="" aria-hidden="true" width="480" height="1642" decoding="async">
-        <div class="hero__text">
+        <div class="hero__text hero__text--home">
           <h2 class="ab__hello">Hello, I'm <em>Megan</em>. <span class="ab__soft">Here's an assortment of things I've thought about a little too much:</span> ${hl("little-desk", "a planner that lives in a pixel room", ",")} ${hl("menkai", "a truck dealer's website", ",")}<span class="ab__soft"> and</span> <span class="hl hl--design">${tail("design work", `<span class="chips">${["aplus", "yearbook", "umass-design"].map((k) => `<a href="#${k}" data-hint="${k}" aria-label="${by(k).name}">${chip(k)}</a>`).join("")}</span>`)}</span> <span class="ab__soft nw">along the way.</span></h2>
           <p class="ab__sub">Design, development, and everything in between. CS at UMass Amherst.</p>
         </div>
-        <nav class="dock" aria-label="Open">
+        <div class="hero__text hero__text--about">
+          <figure class="hero__me">
+            ${sprinkle("hero__spr", [["heart", -16, 6, 20, 0], ["star", 96, -4, 18, 1.2], ["heart", 104, 62, 14, 2.1], ["star", -12, 78, 14, 0.6], ["heart", 70, 104, 12, 1.7]])}
+            <span class="hero__ring"><img src="assets/img/about/me.jpg" alt="Megan Ulambayar" width="900" height="900" decoding="async"></span>
+          </figure>
+          <div>
+            <h2 class="ab__hello">Hello, I'm <em>Megan</em>. <span class="ab__soft">I write code like a designer, and design like someone who'll have to build it.</span></h2>
+            <p class="ab__sub">Computer science at UMass Amherst.</p>
+            <a class="ab__down" href="#more">Keep scrolling <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3 V12.5 M4 9 L8 13 L12 9"/></svg></a>
+          </div>
+        </div>
+        <nav class="dock dock--home" aria-label="Open">
           <button class="fold" type="button" id="fold-projects" aria-expanded="false" aria-controls="projects"><span class="fold__ico">${folder("grid")}<span class="fold__count" aria-label="${VISIBLE.length} projects">${VISIBLE.length}</span></span><span class="fold__name">Projects</span></button>
           <a class="fold" href="#resume" data-pop="resume" aria-haspopup="dialog">${folder("page")}<span class="fold__name">Résumé</span></a>
           <a class="fold" href="#email" data-pop="email" aria-haspopup="dialog">${folder("mail")}<span class="fold__name">Say hi</span></a>
+        </nav>
+        <nav class="dock dock--about" aria-label="Find me">
+          <a class="fold" href="#email" data-pop="email" aria-haspopup="dialog">${folder("mail")}<span class="fold__name">Email</span></a>
+          <a class="fold" href="#linkedin" data-pop="linkedin" aria-haspopup="dialog">${folder("linkedin")}<span class="fold__name">LinkedIn</span></a>
+          <a class="fold" href="#github" data-pop="github" aria-haspopup="dialog">${folder("github")}<span class="fold__name">GitHub</span></a>
+          <a class="fold" href="#resume" data-pop="resume" aria-haspopup="dialog">${folder("page")}<span class="fold__name">Résumé</span></a>
         </nav>
       </header>
 
@@ -293,10 +351,16 @@ function about() {
       </section>
 
       <!-- only on the about (#about): the rest of me, below the hero -->
-      <div class="ab__more">
+      <div class="ab__more" id="more">
+        ${sprinkle("more__spr", [["star", 97, 3, 16, 0.4], ["heart", -2, 30, 14, 1.4], ["star", 99, 62, 12, 2.2], ["heart", 96, 92, 16, 0.8]])}
         <section class="ab__sec ab__sec--pair">
           <h3 class="ab__h">A bit more</h3>
           <div>${ME.paragraphs.map((p, k) => `<p class="ab__p${k ? " sub" : ""}">${p}</p>`).join("")}</div>
+        </section>
+
+        <section class="ab__sec ab__sec--pair ab__sec--kb">
+          <h3 class="ab__h">On my desk</h3>
+${keyboard()}
         </section>
 
         <section class="ab__sec ab__sec--pair">
@@ -365,7 +429,7 @@ function page(key) {
   const p = PAGES[key];
   const btn = (b, k) => b.copy
     ? `<button class="pill${k ? "" : " pill--on"}" type="button" data-copy="${b.copy}">${b.label}</button>`
-    : `<a class="pill${k ? "" : " pill--on"}" href="${b.href}"${b.href.startsWith("mailto:") ? "" : ` ${EXT}`}>${b.label} <span aria-hidden="true">↗</span></a>`;
+    : `<a class="pill${k ? "" : " pill--on"}" href="${b.href}"${b.href.startsWith("mailto:") ? "" : ` ${EXT}`}>${b.label} <span aria-hidden="true">↗︎</span></a>`;
   const object = { email: postcard, linkedin: badge, github: repo }[key](p);
   return `
     <div class="pg pg--${key}">
@@ -399,7 +463,7 @@ const badge = (p) => `
         <span class="badge__strap" aria-hidden="true"></span>
         <div class="badge__card">
           <span class="badge__hole" aria-hidden="true"></span>
-          <div class="badge__photo"><img src="assets/img/about/megan.jpg" alt="Megan Ulambayar" width="640" height="640"></div>
+          <div class="badge__photo"><img src="assets/img/about/me.jpg" alt="Megan Ulambayar" width="900" height="900"></div>
           <p class="badge__name">Megan<br>Ulambayar</p>
           <p class="badge__role">Computer science, UMass Amherst</p>
           <p class="badge__foot"><span>${p.big}</span><span class="badge__in" aria-hidden="true">in</span></p>
@@ -409,7 +473,7 @@ const badge = (p) => `
 // github: a pinned repository card, wide, like the badge's place on the linkedin page
 const repo = (p) => `
       <a class="repo" href="${SITE.repo}" ${EXT}>
-        <span class="repo__top">${icon("page")}<span><span class="sub">${p.big.replace("@", "")} /</span> my-portfolio</span><span class="tag tag--quiet">public</span></span>
+        <span class="repo__top"><img class="repo__av" src="assets/img/about/pfp-pixel.jpg" alt="" width="640" height="640"><span><span class="sub">${p.big.replace("@", "")} /</span> my-portfolio</span><span class="tag tag--quiet">public</span></span>
         <span class="repo__desc">This site: designed in Figma, hand-coded with no framework. Every project on it comes from one data file.</span>
         <span class="repo__meta"><span class="repo__lang"><i aria-hidden="true"></i>JavaScript</span><span>HTML</span><span>CSS</span></span>
       </a>`;
@@ -421,7 +485,7 @@ function resume() {
     <div class="pg pg--resume">
       <div class="cv__head">
         <p class="pg__line">${r.line}</p>
-        <a class="pill pill--on" href="${r.pdf}" ${EXT}>PDF <span aria-hidden="true">↗</span></a>
+        <a class="pill pill--on" href="${r.pdf}" ${EXT}>PDF <span aria-hidden="true">↗︎</span></a>
       </div>
 ${[["Experience", r.experience], ["Projects", r.projects]].map(([h, list]) => `
       <section class="cv__sec">
@@ -494,10 +558,9 @@ function router() {
     const key = view === "about" ? (slug || "home") : slug;
     if (key === current) return;
     current = key;
-    // once the new view has settled: #projects opens the drawer, #about glides down past the hero
+    // once the new view has settled: #projects opens the drawer
     const after = () => {
       if (key === "projects") setProjects(true);
-      if (key === "about") glide(views.about.querySelector(".ab__more").getBoundingClientRect().top + scrollY - 32);
     };
 
     const swap = () => {
@@ -514,6 +577,7 @@ function router() {
       if (isPage) { views.page.innerHTML = page(slug); copyButtons(views.page); }
       for (const [k, el] of Object.entries(views)) el.hidden = k !== view;
       views.about.dataset.mode = key === "about" ? "about" : "home";
+      placeMark();
       if (key === "home" || key === "about") setProjects(false, false);
       if (view !== "about") $$("#view-about .peek video").forEach((v) => v.pause());
       if (view === "about") playHero();

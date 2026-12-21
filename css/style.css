@@ -78,6 +78,9 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; font-size:
 .defs { position: absolute; }
 /* small line icons (notion-ish) */
 .i { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+/* the side column's icons: thin pink outlines of the real marks, like the old skill logos, a touch larger */
+.i--logo { stroke-width: 0.9; }
+:root { --ico: #c99aa7; --ico-hi: #f0c9d3; }
 
 /* ---------- the roll: hover a project name and its letters flip, one by one, into the serif ---------- */
 .roll { display: inline; }
@@ -107,14 +110,14 @@ html.side-open .rail { opacity: 0; visibility: hidden; pointer-events: none; }
 /* the cue lands at the same height as the fold button beside my name (77px from the top) */
 .rail__open { display: flex; flex-direction: column; align-items: center; gap: 9px; padding: 6px 4px; border-radius: 10px; }
 .rail__script { width: auto; height: 42px; opacity: 0.85; transition: opacity 0.3s; }
-.rail__cue { width: 16px; height: 16px; color: var(--mut); transition: color 0.25s, transform 0.4s var(--ease); }
+.rail__cue { width: 19px; height: 19px; color: var(--ico); transition: color 0.25s, transform 0.4s var(--ease); }
 .rail:hover .rail__script { opacity: 1; }
-.rail:hover .rail__cue { color: var(--hi); transform: translateX(2px); }
+.rail:hover .rail__cue { color: var(--ico-hi); transform: translateX(2px); }
 .rail__icons { margin-top: auto; display: flex; flex-direction: column; gap: 2px; }
-.rail__i { position: relative; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; color: var(--mut); transition: color 0.25s, background 0.25s; }
-.rail__i .i { width: 15px; height: 15px; }
-.rail__i:is(:hover, :focus-visible) { color: var(--hi); background: var(--tint); }
-.rail__i[aria-current] { color: var(--hi); }
+.rail__i { position: relative; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; color: var(--ico); transition: color 0.25s, background 0.25s; }
+.rail__i .i { width: 19px; height: 19px; }
+.rail__i:is(:hover, :focus-visible) { color: var(--ico-hi); background: var(--tint); }
+.rail__i[aria-current] { color: var(--ico-hi); }
 .rail__i::after {
   content: attr(data-tip); position: absolute; left: calc(100% + 10px); top: 50%; white-space: nowrap; z-index: 5;
   padding: 2px 8px; border-radius: 6px; background: var(--float); color: var(--hi); font-size: 12px; line-height: 1.5; text-transform: lowercase;
@@ -133,9 +136,9 @@ html.side-open .rail { opacity: 0; visibility: hidden; pointer-events: none; }
 }
 html.side-open .side { opacity: 1; visibility: visible; transform: none; transition: opacity 0.4s 0.12s, transform 0.55s var(--ease) 0.08s; }
 /* fold it back to the bar */
-.side__fold { position: absolute; top: 62px; right: 12px; z-index: 1; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; color: var(--mut); transition: color 0.25s, background 0.25s; }
-.side__fold .i { width: 16px; height: 16px; }
-.side__fold:is(:hover, :focus-visible) { color: var(--hi); background: var(--tint); }
+.side__fold { position: absolute; top: 62px; right: 12px; z-index: 1; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; color: var(--ico); transition: color 0.25s, background 0.25s; }
+.side__fold .i { width: 19px; height: 19px; }
+.side__fold:is(:hover, :focus-visible) { color: var(--ico-hi); background: var(--tint); }
 .side::-webkit-scrollbar { display: none; }
 
 /* who: my middle name in mongolian script, as tall as the two rows of my name beside it.
@@ -160,11 +163,11 @@ html.side-open .side { opacity: 1; visibility: visible; transform: none; transit
 /* ---------- the ways in: about me and the four ways to get in touch ----------
    one row of five bare icons, edge to edge like the work rows, level with the foot of the panel */
 .links { display: block; margin-top: auto; margin-bottom: -30px; }
-.link .i { width: 16.5px; height: 16.5px; }
+.link .i { width: 20px; height: 20px; }
 .links__row { display: flex; justify-content: space-between; margin: 0 -10px; }
-.link--icon { position: relative; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; color: color-mix(in srgb, var(--mut) 70%, var(--ink)); transition: color 0.25s, background 0.25s; }
-.link--icon:is(:hover, :focus-visible) { color: var(--hi); background: var(--tint); }
-.link--icon[aria-current] { color: var(--hi); }
+.link--icon { position: relative; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; color: var(--ico); transition: color 0.25s, background 0.25s; }
+.link--icon:is(:hover, :focus-visible) { color: var(--ico-hi); background: var(--tint); }
+.link--icon[aria-current] { color: var(--ico-hi); }
 /* its name, in a small tag above it, so it never runs off the foot of the screen */
 .link__name {
   position: absolute; left: 50%; bottom: calc(100% + 6px); z-index: 5; white-space: nowrap;
@@ -283,8 +286,8 @@ a.hl:is(:hover, :focus-visible) .chip { transform: rotate(0) scale(1.12); }
 .hero.is-glow .hero__glow { opacity: 0.1; }
 /* my middle name, tall down the right edge of the first screen, in quiet grey; the sentence
    keeps clear of it */
-/* the narrower the panel, the further the script slides off the right edge, handing its room to the sentence */
-.hero__mark { position: absolute; bottom: -14px; right: calc(var(--pad) * -1 - 70px - clamp(0px, (1150px - 100cqi) * 0.22, 100px)); z-index: 0; width: auto; height: min(calc(100% + 42px), 820px); opacity: 0.22; pointer-events: none; user-select: none; }
+/* the script stands at the panel's right edge with a bit under half of it showing, at every width */
+.hero__mark { position: absolute; bottom: -14px; right: var(--mark-r, 0px); transform: translateX(56%); z-index: 0; width: auto; height: min(calc(100% + 42px), 820px); opacity: 0.22; pointer-events: none; user-select: none; }
 .stage { overflow-x: clip; }
 @media (max-width: 800px) { .hero__mark { display: none; } .hero__text { padding-right: 0; } }
 /* the preview: one small card, floating over the sentence so nothing moves */
@@ -305,13 +308,14 @@ a.hl:is(:hover, :focus-visible) .chip { transform: rotate(0) scale(1.12); }
 .peek__stat { flex: none; padding: 3px 7px; border-radius: 999px; background: var(--tint); font: 400 11px/1.2 var(--mono); color: var(--hi); }
 .peek__stat[hidden] { display: none; }
 /* the sentence sits in the space above the folders, nudged down so it reads as centred */
-.hero__text { margin: auto 0; padding: 15svh clamp(0px, 26cqi - 130px, 170px) 4svh 0; }
+.hero__text { margin: auto 0; padding: 15svh calc(min(13svh, 108px) + 12px) 4svh 0; }
 .hero .dock { align-self: center; margin-top: 28px; flex: none; }
 @media (max-height: 760px) { .fold__svg { width: 54px; } .fold { width: 84px; } }
 /* the landing is one screen: nothing below the hero until the projects folder opens */
 html[data-view="about"] .stage { padding-bottom: 28px; }
 #view-about[data-mode="home"] .ab__more { display: none; }
 .ab__more { padding-bottom: 84px; }
+.repo__av { width: 22px; height: 22px; border-radius: 50%; image-rendering: pixelated; }
 
 /* arriving: the sentence comes in word by word, its pictures pop in, then the rest */
 .ab__hello .w { display: inline-block; line-height: 1; }
@@ -708,20 +712,25 @@ html.pop-open { overflow: hidden; }
   /* on a phone the index is a slim bar on every page: my name, and a menu button that opens the
      work list and the ways in below it. the first screen is the hero, not a list */
   .who { margin-bottom: 0; }
+  html:not(.menu-open) .who { display: none; }
   html.menu-open .who { margin-bottom: 20px; }
+  .who__script { height: 30px; }
+  .who__name { font-size: 15px; }
+  .side { min-height: 52px; padding-top: 12px; padding-bottom: 8px; }
+  html.menu-open .side { padding-bottom: 28px; }
   .side__nav { margin-top: 0; }
   html:not(.menu-open) :is(.side__nav, .links) { display: none; }
   .side { position: relative; }
   /* a small pink hamburger; open, its lines fold into an × */
-  .menu-btn { display: grid; place-content: center; gap: 4px; position: absolute; top: max(14px, env(safe-area-inset-top)); right: var(--pad); width: 42px; height: 42px; border-radius: 50%; background: rgba(227, 185, 196, 0.12); transition: background 0.3s; }
-  .menu-btn span { display: block; width: 18px; height: 2px; border-radius: 2px; background: #e3b9c4; transition: transform 0.4s var(--ease), opacity 0.2s; }
-  .menu-btn span:nth-child(2) { width: 12px; justify-self: end; }
+  .menu-btn { display: grid; place-content: center; gap: 3.5px; position: absolute; top: max(10px, env(safe-area-inset-top)); right: var(--pad); width: 34px; height: 34px; border-radius: 50%; background: rgba(227, 185, 196, 0.12); transition: background 0.3s; }
+  .menu-btn span { display: block; width: 15px; height: 1.6px; border-radius: 2px; background: #e3b9c4; transition: transform 0.4s var(--ease), opacity 0.2s; }
+  .menu-btn span:nth-child(2) { width: 10px; justify-self: end; }
   html.menu-open .side__nav { display: block; }
   html.menu-open .links { display: block; margin: 24px 0 4px; }
   html.menu-open .menu-btn { background: rgba(227, 185, 196, 0.2); }
-  html.menu-open .menu-btn span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  html.menu-open .menu-btn span:nth-child(1) { transform: translateY(5.1px) rotate(45deg); }
   html.menu-open .menu-btn span:nth-child(2) { opacity: 0; }
-  html.menu-open .menu-btn span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+  html.menu-open .menu-btn span:nth-child(3) { transform: translateY(-5.1px) rotate(-45deg); }
   .row { padding: 12px 0; }
   /* the five icons in one row, each with its name in small type underneath */
   .links__row { display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 0; margin: 0 -6px; }
@@ -778,3 +787,83 @@ html.pop-open { overflow: hidden; }
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* ---- the about's own hero: its opening, my photo where the script stands on home, pixel
+   hearts and stars drifting around it, and folders for finding me */
+#view-about[data-mode="home"] :is(.hero__text--about, .hero__me, .dock--about),
+#view-about[data-mode="about"] :is(.hero__text--home, .dock--home, .hero__mark) { display: none; }
+#view-about[data-mode="about"] .hero__text--about { display: grid; grid-template-columns: minmax(0, 33rem) auto; justify-content: center; align-items: center; column-gap: clamp(32px, 6cqi, 64px); padding-right: 0; }
+.hero__me { position: relative; order: 2; width: clamp(132px, 20cqi, 200px); margin: 0; }
+.hero__ring { display: block; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #000; box-shadow: 0 0 0 5px var(--panel), 0 0 0 6.5px rgba(232, 195, 205, 0.32), 0 24px 60px rgba(0, 0, 0, 0.5); }
+.hero__ring img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform: scale(1.5); transform-origin: 50% 32%; }
+.ab__down { display: inline-flex; align-items: center; gap: 6px; margin-top: 22px; font-size: 13px; color: var(--mut); transition: color 0.2s ease; }
+.ab__down:hover { color: var(--hi); }
+.ab__down .i { width: 14px; height: 14px; animation: down-nudge 2.2s ease-in-out infinite; }
+@keyframes down-nudge { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) { .ab__down .i { animation: none; } }
+.hero__spr, .more__spr { position: absolute; inset: 0; pointer-events: none; }
+.hero__spr { z-index: 1; }
+.more__spr { z-index: 0; }
+.ab__more { position: relative; }
+.spr { position: absolute; left: var(--x); top: var(--y); width: var(--s); color: #eea0c4; opacity: 0.85; animation: spr-float 6s ease-in-out var(--d) infinite; }
+.spr--star { opacity: 0.7; }
+.more__spr .spr { opacity: 0.4; }
+.spr svg { display: block; width: 100%; height: auto; fill: currentColor; }
+@keyframes spr-float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-7px) rotate(4deg); } }
+@media (prefers-reduced-motion: reduce) { .spr { animation: none; } }
+@media (max-width: 800px) {
+  #view-about[data-mode="about"] .hero__text--about { grid-template-columns: 1fr; row-gap: 28px; padding-right: 0; }
+  .hero__me { order: -1; width: 112px; }
+  .more__spr { display: none; }
+}
+
+/* phones: smaller folders */
+@media (max-width: 800px) {
+  .fold { width: 72px; padding: 6px 0 4px; gap: 3px; }
+  .fold__svg { width: 48px; }
+  .fold__name { font-size: 11.5px; }
+  .dock { gap: 2px; padding: 8px 8px 6px; border-radius: 18px; }
+}
+/* arrows stay plain text everywhere (iPhones draw some as emoji otherwise) */
+body { font-variant-emoji: text; }
+
+/* ---- the keyboard on my desk: an angled 65% board, white caps on a black case. each cap has a
+   lower skirt (its shadow edge) so it reads as solid, and sinks onto the plate when pressed */
+.ab__sec--kb .kb { grid-column: 1 / -1; }
+.kb { --u: min(46px, 5.3cqi); margin-top: 28px; }
+.kb__stage { perspective: 1600px; padding: 8px 0 0; }
+.kb__tilt { position: relative; width: max-content; margin: 0 auto; transform: rotateX(34deg) rotateZ(-7deg); transform-style: preserve-3d; margin-top: calc(var(--u) * -0.2); margin-bottom: calc(var(--u) * 0.2); }
+.kb__case { position: relative; padding: calc(var(--u) * 0.42); border-radius: calc(var(--u) * 0.34); background: linear-gradient(160deg, #2b2a2e, #161518 60%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -2px 0 rgba(0, 0, 0, 0.5), 0 calc(var(--u) * 0.32) 0 #0b0b0c, 0 calc(var(--u) * 0.9) calc(var(--u) * 1.2) rgba(0, 0, 0, 0.55); }
+.kb__plate { position: relative; width: calc(var(--u) * 16); height: calc(var(--u) * 5); border-radius: 4px; background: #0e0e10; box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.8); }
+.kk { --h: calc(var(--u) * 0.16); position: absolute; left: calc(var(--x) * var(--u) + 1.5px); top: calc(var(--y) * var(--u) + 1.5px); width: calc(var(--w) * var(--u) - 3px); height: calc(var(--u) - 3px - var(--h)); padding: 0; border-radius: calc(var(--u) * 0.12); background: linear-gradient(180deg, #f6f4ef, #e3e0d8); box-shadow: 0 var(--h) 0 #b9b5ab, 0 calc(var(--h) + 2px) 4px rgba(0, 0, 0, 0.55); color: #1c1b1d; cursor: pointer; touch-action: manipulation; transition: transform 0.06s ease-out, box-shadow 0.06s ease-out; -webkit-tap-highlight-color: transparent; }
+.kk__cap { position: absolute; inset: calc(var(--u) * 0.07) calc(var(--u) * 0.09) calc(var(--u) * 0.11); display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 1px; padding: calc(var(--u) * 0.06) calc(var(--u) * 0.1); border-radius: calc(var(--u) * 0.09); background: linear-gradient(180deg, #fffefb, #f1efe9); box-shadow: inset 0 -1px 1px rgba(0, 0, 0, 0.06); font: 500 calc(var(--u) * 0.27)/1 var(--font); letter-spacing: 0; text-transform: none; }
+.kk__sh { font-size: 0.82em; opacity: 0.75; }
+.kk--word .kk__cap { font-size: calc(var(--u) * 0.2); justify-content: flex-end; }
+.kk__cap svg { width: calc(var(--u) * 0.24); height: auto; margin: auto; fill: currentColor; }
+.kk.is-down { transform: translateY(calc(var(--h) * 0.8)); box-shadow: 0 calc(var(--h) * 0.2) 0 #b9b5ab, 0 1px 2px rgba(0, 0, 0, 0.6); }
+.kk.is-down .kk__cap { background: linear-gradient(180deg, #f2f0ea, #e8e5de); }
+.kk:focus-visible { outline: 2px solid #eea0c4; outline-offset: 2px; }
+/* a cap I pulled, and the switch under it: milky housing, banana-milk stem */
+.kb__loose { position: absolute; left: calc(100% + var(--u) * 0.8); top: calc(var(--u) * 1.4); display: grid; gap: calc(var(--u) * 0.5); justify-items: center; }
+.kk--loose { position: relative; left: auto; top: auto; width: calc(var(--u) - 3px); transform: rotate(14deg); cursor: default; }
+.kb__switch { position: relative; display: block; width: calc(var(--u) * 0.78); height: calc(var(--u) * 0.78); border-radius: calc(var(--u) * 0.1); background: linear-gradient(160deg, rgba(255, 253, 247, 0.92), rgba(226, 221, 210, 0.82)); box-shadow: 0 calc(var(--u) * 0.12) 0 rgba(170, 164, 150, 0.9), 0 calc(var(--u) * 0.2) 8px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.5); transform: rotate(-10deg); }
+.kb__switch i { position: absolute; inset: 26%; border-radius: 3px; background: #f6df8a; box-shadow: inset 0 -2px 0 #d9bd5c; }
+.kb__switch i::before, .kb__switch i::after { content: ""; position: absolute; left: 50%; top: 50%; background: #e1c45f; border-radius: 1px; transform: translate(-50%, -50%); }
+.kb__switch i::before { width: 64%; height: 18%; }
+.kb__switch i::after { width: 18%; height: 64%; }
+.kb__foot { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 36px; }
+.kb__hint { font-size: 13px; color: var(--mut); }
+.kb__snd { padding: 4px 12px; font-size: 12px; }
+.kb__snd[aria-pressed="false"] { opacity: 0.6; }
+@media (max-width: 800px) {
+  .kb { --u: 5.6cqi; }
+  .kb__tilt { transform: rotateX(22deg); margin-top: 0; margin-bottom: calc(var(--u) * -0.4); }
+  .kb__loose { display: none; }
+  .kb__foot { flex-wrap: wrap; }
+}
+/* the 3D board takes over; the drawn caps stay in the page, invisible, for screen readers and tab */
+.kb__gl { display: block; width: 100%; touch-action: manipulation; }
+.kb--3d .kb__tilt { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); transform: none; }
+.kb--3d .kb__stage { padding: 0; perspective: none; }
+.kb--3d .kb__foot { margin-top: 4px; }
+.kb--3d .kk:focus-visible { outline: none; }
