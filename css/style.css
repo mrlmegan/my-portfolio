@@ -288,7 +288,7 @@ a.hl:is(:hover, :focus-visible) .chip { transform: rotate(0) scale(1.12); }
 /* my middle name, tall down the right edge of the first screen, in quiet grey; the sentence
    keeps clear of it */
 /* the script stands at the panel's right edge with a bit under half of it showing, at every width */
-.hero__mark { position: absolute; bottom: -14px; right: var(--mark-r, 0px); transform: translateX(56%); z-index: 0; width: auto; height: min(calc(100% + 42px), 820px); opacity: 0.22; pointer-events: none; user-select: none; }
+.hero__mark { position: absolute; bottom: -14px; right: var(--mark-r, 0px); transform: translateX(var(--mark-x, 56%)); transition: transform 0.3s ease; z-index: 0; width: auto; height: min(calc(100% + 42px), 820px); opacity: 0.22; pointer-events: none; user-select: none; }
 .stage { overflow-x: clip; }
 @media (max-width: 800px) { .hero__mark { display: none; } .hero__text { padding-right: 0; } }
 /* the preview: one small card, floating over the sentence so nothing moves */

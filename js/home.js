@@ -62,9 +62,23 @@ export function renderHome() {
   // share of it shows at every width
   const mark = $("#view-about .hero__mark"), stage = $(".stage");
   if (mark && stage && "ResizeObserver" in window) {
-    const place = () => { if (!mark.offsetParent) return; const gap = stage.getBoundingClientRect().right - mark.offsetParent.getBoundingClientRect().right; mark.style.setProperty("--mark-r", `${-gap}px`); };
+    // it shows as much of itself as the room beside the sentence allows: all of it on a wide
+    // screen (a little in from the edge), down to a bit under half when it's tight
+    const range = document.createRange();
+    const place = () => {
+      if (!mark.offsetParent) return;
+      const sr = stage.getBoundingClientRect();
+      mark.style.setProperty("--mark-r", `${-(sr.right - mark.offsetParent.getBoundingClientRect().right)}px`);
+      let right = 0;
+      $$("#view-about .hero__text--home :is(.ab__hello, .ab__sub)").forEach((el) => { range.selectNodeContents(el); for (const r of range.getClientRects()) right = Math.max(right, r.right); });
+      const mw = mark.offsetWidth, free = sr.right - right - 32;
+      const visible = Math.max(mw * 0.44, Math.min(mw, free));
+      const tx = visible >= mw ? -Math.min(32, free - mw) : mw - visible;
+      mark.style.setProperty("--mark-x", `${Math.round(tx)}px`);
+    };
     placeMark = place;
     new ResizeObserver(place).observe(stage);
+    document.fonts?.ready.then(place);
   }
   // each card rests on its clip's first frame and plays only while you hover it (or tab to it).
   // the clip loads the first time; leaving stops it and returns it to that first frame.
