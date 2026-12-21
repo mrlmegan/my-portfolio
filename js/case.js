@@ -48,6 +48,7 @@ export function renderCase(w, mount) {
   mount.innerHTML = (w.kind === "design" ? gallery(w) : head(w) + (w.slides || []).map(section).join("")) + next(w);
   tabs(mount);
   wire(mount);
+  stacks(mount);
   const io = playVisible(mount);
   return () => { io.disconnect(); mount.innerHTML = ""; };
 }
@@ -235,15 +236,14 @@ function pictures(items, phone) {
   </div>`;
 }
 
-// design work: every piece once, in a loose wall
+// design work: its head (title, line, beats, numbers), then the work itself, either as a
+// gallery of rows (w.exhibit) or as a scrapbook spread (w.scrapbook)
 function gallery(w) {
-  const seen = new Set();
-  const pieces = [w.cover, ...(w.slides || []).flatMap((s) => s.media || [])]
-    .filter((m) => m?.src && !seen.has(m.src) && seen.add(m.src));
-  // its numbers, if any slide has them, as one thin bar under the line
   const stats = (w.slides || []).flatMap((s) => s.stats || []);
-  // the thinking: each slide's heading and its first line, as short beats
   const beats = (w.slides || []).filter((s) => s.h && s.p);
+  // every alt the slides already wrote, so the gallery can name its pictures
+  const alts = new Map([w.cover, ...(w.slides || []).flatMap((s) => s.media || [])].filter((m) => m?.src).map((m) => [m.src, m.alt]));
+  const asM = (m) => (typeof m === "string" ? { src: m, alt: alts.get(m) || "" } : m);
   return `
     <header class="cs__head">
       ${back}
@@ -253,9 +253,75 @@ function gallery(w) {
       ${beats.length ? `<ol class="beats">${beats.map((b) => `<li class="beat"><h2 class="beat__h">${b.h}</h2><p>${b.p}</p></li>`).join("")}</ol>` : ""}
       ${stats.length ? `<dl class="statbar">${stats.map(([n, l]) => `<div><dt>${n}</dt><dd>${l}</dd></div>`).join("")}</dl>` : ""}
     </header>
+    ${w.scrapbook ? scrapbook(w, asM) : exhibit(w.exhibit || [], asM)}`;
+}
 
-    <div class="wall wall--${w.wall || "plain"}">${pieces.map((m) => `
-      <figure class="fig">${picture(m)}${m.label ? `<figcaption class="lbl">${m.label}</figcaption>` : ""}</figure>`).join("")}
+// rows of work, every piece in a row the same height. a list inside a row is a carousel,
+// shown as a stack of cards: click (or tap, or press enter) to send the top one to the back
+const ratio = (m) => { const d = DIMS[m.poster || m.src]; return d ? d[0] / d[1] : 0.8; };
+function exhibit(rows, asM) {
+  return `<div class="ex">${rows.map((row) => `
+    <div class="ex__row">${row.map((it) => Array.isArray(it) ? stack(it.map(asM)) : `
+      <figure class="ex__item" style="--ar:${ratio(asM(it)).toFixed(3)}">${picture(asM(it))}</figure>`).join("")}
+    </div>`).join("")}
+  </div>`;
+}
+function stack(list) {
+  const ar = ratio(list[0]).toFixed(3);
+  return `
+      <div class="ex__item ex__item--stack" style="--ar:${ar}">
+        <div class="stack" data-stack role="group" aria-roledescription="carousel" aria-label="${attr(list[0].alt)}">
+          <div class="stack__deck" style="--ar:${ar}">${list.map((m, i) => `
+            <button class="stack__card" type="button" style="--d:${Math.min(i, 3)}" aria-label="${i + 1} of ${list.length}. Show the next one"${i ? ' tabindex="-1"' : ""}>
+              <img src="${m.src}" alt="${attr(m.alt)}"${wh(m.src)} decoding="async" loading="lazy" draggable="false">
+            </button>`).join("")}
+          </div>
+          <div class="stack__dots" aria-hidden="true">${list.map((_, i) => `<i${i ? "" : ' class="is-on"'}></i>`).join("")}</div>
+        </div>
+      </div>`;
+}
+function stacks(root) {
+  $$("[data-stack]", root).forEach((st) => {
+    const cards = $$(".stack__card", st), dots = $$(".stack__dots i", st), n = cards.length;
+    let top = 0, busy = false;
+    const lay = () => cards.forEach((c, i) => {
+      const d = (i - top + n) % n;
+      c.style.setProperty("--d", Math.min(d, 3));
+      c.classList.toggle("is-deep", d > 2);
+      c.tabIndex = d ? -1 : 0;
+      dots[i].classList.toggle("is-on", d === 0);
+    });
+    st.addEventListener("click", (e) => {
+      const card = e.target.closest(".stack__card");
+      if (!card || busy) return;
+      const leaving = cards[top], refocus = document.activeElement === leaving;
+      if (reduce) { top = (top + 1) % n; lay(); if (refocus) cards[top].focus(); return; }
+      busy = true;
+      leaving.classList.add("is-out");
+      setTimeout(() => {
+        top = (top + 1) % n;
+        leaving.classList.remove("is-out");
+        leaving.classList.add("is-back");
+        lay();
+        if (refocus) cards[top].focus({ preventScroll: true });
+        setTimeout(() => { leaving.classList.remove("is-back"); busy = false; }, 420);
+      }, 260);
+    });
+  });
+}
+
+// the yearbook, laid out like its own pages: spreads and photos of the printed book,
+// tilted and overlapping, with a few pink tags
+function scrapbook(w, asM) {
+  const p = (src, cls) => { const m = asM(`assets/img/yearbook/${src}`); return `<img class="${cls || ""}" src="${m.src}" alt="${attr(m.alt)}"${wh(m.src)} decoding="async" data-zoom="${m.src}" data-alt="${attr(m.alt)}">`; };
+  return `
+    <div class="sb">
+      <figure class="sb__p sb__note">${p("book-editors-note.jpg")}</figure>
+      <figure class="sb__p sb__cover">${p("cover.jpg")}</figure>
+      <figure class="sb__p sb__sup">${p("book-superlatives-1.jpg")}<span class="sb__tag">hand-drawn doodles</span></figure>
+      <figure class="sb__p sb__spread sb__hs">${p("high-school-1.jpg")}${p("high-school-2.jpg")}<span class="sb__tag sb__tag--b">section openers</span></figure>
+      <figure class="sb__p sb__home">${p("book-homeroom.jpg")}<span class="sb__tag sb__tag--c">editor-in-chief, twice</span></figure>
+      <figure class="sb__p sb__spread sb__hc">${p("homecoming-1.jpg")}${p("homecoming-2.jpg")}</figure>
     </div>`;
 }
 

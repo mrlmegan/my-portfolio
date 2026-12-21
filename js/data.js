@@ -6,7 +6,7 @@
 //   hidden (left off the page), name (shown in the list and as the page title), tools,
 //   screen (dev: the first screen in the home window), prints (design: three pieces on the home page),
 //   title, line, role, year, timeline, client, tags, status, links, cover,
-//   wall (design only: how its gallery hangs, "polaroid", "tape" or "pin")
+//   exhibit (design: its gallery, row by row; a list in a row is a click-through stack), scrapbook (the yearbook's collage)
 //
 // a dev project opens as a lean case study: its name, line, links and cover, then `slides`,
 // written by hand, in order. a design project opens as a gallery instead: its name, line,
@@ -223,7 +223,6 @@ export const WORKS = [
 
   {
     slug: "aplus",
-    wall: "polaroid",                  // how its gallery hangs: polaroid, tape or pin
     name: "A+ Gutter & Window",
     discipline: "Campaigns, Motion",
     tools: ["Canva", "CapCut", "Mailchimp"],
@@ -239,6 +238,16 @@ export const WORKS = [
     thumb: img("thumbs/aplus.jpg"),
     cover: { src: img("aplus/freeze-1.jpg"), alt: "Beat the freeze carousel cover with icicles hanging from a gutter" },
     theme: { accent: "#f2c94c", variant: "feed" },
+    // the gallery, row by row. a list inside a row is a carousel: a stack you click through
+    exhibit: [
+      [
+        [img("aplus/freeze-1.jpg"), img("aplus/freeze-2.jpg"), img("aplus/freeze-4.jpg"), img("aplus/freeze-5.jpg")],
+        [img("aplus/ads/natural-light.jpg"), img("aplus/ads/skip-the-ladder.jpg"), img("aplus/ads/review.jpg"), img("aplus/ads/deserves-an-a.jpg"), img("aplus/ads/streak-free.jpg")],
+      ],
+      [img("aplus/poster-fire.jpg"), img("aplus/poster-50-off.jpg"), img("aplus/poster-sipping-scrubbing.jpg")],
+      [img("aplus/gutter-signs.jpg"), [img("aplus/newsletter-summer-glow-up.jpg"), img("aplus/newsletter-fall-refresh.jpg"), img("aplus/newsletter-why-book.jpg")]],
+      [{ src: "assets/video/aplus/christmas-reel.mp4", poster: "assets/video/aplus/christmas-reel.jpg", alt: "A Christmas reel for A+" }, { src: "assets/video/aplus/reel-3.mp4", poster: "assets/video/aplus/reel-3.jpg", alt: "A reel for A+" }],
+    ],
     slides: [
       {
         h: "One message, five beats",
@@ -298,7 +307,6 @@ export const WORKS = [
 
   {
     slug: "yearbook",
-    wall: "tape",                  // how its gallery hangs: polaroid, tape or pin
     name: "ASU Yearbook",
     discipline: "Editorial, Print",
     tools: ["Canva", "Editorial layout"],
@@ -312,6 +320,7 @@ export const WORKS = [
     thumb: img("thumbs/yearbook.jpg"),
     cover: { src: img("yearbook/cover.jpg"), alt: "ASU's 2024-2025 yearbook cover, a sticker collage" },
     theme: { accent: "#f2a93b", variant: "book" },
+    scrapbook: true,
     slides: [
       {
         h: "A year, kept like a scrapbook",
@@ -351,7 +360,6 @@ export const WORKS = [
 
   {
     slug: "umass-design",
-    wall: "pin",                  // how its gallery hangs: polaroid, tape or pin
     name: "UMass Design",
     discipline: "Event identity",
     tools: ["Figma", "Canva", "Mailchimp"],
@@ -366,6 +374,16 @@ export const WORKS = [
     thumb: img("thumbs/umass-design.jpg"),
     cover: { src: img("umass/blind-logo-instagram.jpg"), alt: "Blind Logo event Instagram post" },
     theme: { accent: "#9b7fd4", variant: "formats" },
+    exhibit: [
+      [
+        [img("umass/board/executive.jpg"), img("umass/board/prez.jpg"), img("umass/board/vice-prez.jpg")],
+        [img("umass/board/marketing.jpg"), img("umass/board/media-chair.jpg"), img("umass/board/socials.jpg")],
+        [img("umass/board/planning.jpg"), img("umass/board/events-1.jpg"), img("umass/board/events-2.jpg")],
+      ],
+      [[img("umass/meet-the-panelists.jpg"), img("player-select/sahil.jpg")], img("player-select/panel.jpg"), img("umass/blind-logo-instagram.jpg")],
+      [[img("zero-dollars/cover.jpg"), img("zero-dollars/figma.jpg"), img("zero-dollars/github.jpg")], [img("thanksgiving/cover.jpg"), img("thanksgiving/dinner.jpg"), img("thanksgiving/leftovers.jpg")], img("umass/horror-show-instagram.jpg")],
+      [{ src: "assets/video/umass/event-reel.mp4", poster: "assets/video/umass/event-reel.jpg", alt: "Event promo reel" }],
+    ],
     slides: [
       {
         h: "Push the theme, keep the club",
@@ -418,8 +436,6 @@ export const WORKS = [
         stats: [["5", "Formats per graphic"], ["3", "Events promoted this semester"]],
         media: [
           { src: img("umass/horror-show-instagram.jpg"), alt: "Horror Show Instagram post", label: "Instagram" },
-          { src: img("umass/horror-show-linkedin.jpg"), alt: "Horror Show LinkedIn event cover", label: "LinkedIn" },
-          { src: img("umass/horror-show-cics.jpg"), alt: "Horror Show CICS screen", label: "CICS screen" },
         ],
       },
       {

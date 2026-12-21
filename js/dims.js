@@ -83,5 +83,6 @@ export const DIMS = {
   "assets/img/zero-dollars/figma.jpg": [864, 1080],
   "assets/img/zero-dollars/github.jpg": [864, 1080],
   "assets/video/aplus/reel-3.jpg": [766, 720],
+  "assets/video/aplus/christmas-reel.jpg": [720, 1280],
   "assets/video/umass/event-reel.jpg": [720, 900],
 };

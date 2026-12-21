@@ -38,14 +38,23 @@ export function keyboard() {
                 </div>
               </div>
             </div>
+            <div class="kb__chat">
+              <p class="kb__bubble is-empty" aria-live="polite" aria-label="What you've typed on my keyboard"><span class="kb__text"></span><span class="kb__caret" aria-hidden="true"></span><span class="kb__ph" aria-hidden="true">Type something</span></p>
+              <span class="kb__count" aria-hidden="true">0/${MAX}</span>
+            </div>
             <div class="kb__foot">
               <p class="kb__hint">Click a key, or type on yours.</p>
-              <button class="pill kb__snd" type="button" aria-pressed="true">Sound on</button>
+              <button class="kb__snd" type="button" aria-pressed="true" aria-label="Sound" title="Sound">${SPK}</button>
             </div>
           </div>`;
 }
 
+// ---- the message bubble: what's typed on the board, up to MAX characters
+const MAX = 40;
+
 // ---- the thock
+// the sound toggle: a speaker with waves when on, crossed out when off
+const SPK = `<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6 H5 L8.5 3 V13 L5 10 H2.5 Z"/><path class="kb__on" d="M10.8 5.6 C11.8 6.8 11.8 9.2 10.8 10.4 M12.8 3.9 C14.7 6.2 14.7 9.8 12.8 12.1"/><path class="kb__off" d="M10.8 6.2 L14.2 9.8 M14.2 6.2 L10.8 9.8"/></svg>`;
 let ctx, out, noise, soundOn = true;
 const audio = () => {
   if (ctx) return ctx;
@@ -54,65 +63,80 @@ const audio = () => {
   // iPhones mute web sound on silent unless the page says it's playing media
   try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch {}
   ctx = new AC();
-  // warm the whole board a little, like lube does
-  out = ctx.createBiquadFilter();
-  out.type = "lowpass";
-  out.frequency.value = 2600;
-  const vol = ctx.createGain();
-  vol.gain.value = 0.7;
-  out.connect(vol).connect(ctx.destination);
-  noise = ctx.createBuffer(1, ctx.sampleRate * 0.25, ctx.sampleRate);
-  const d = noise.getChannelData(0);
-  for (let j = 0; j < d.length; j++) d[j] = Math.random() * 2 - 1;
+  out = ctx.createGain();
+  out.gain.value = 0.9;
+  // a gentle limiter, so a fast run of keys never clips
+  const lim = ctx.createDynamicsCompressor();
+  lim.threshold.value = -10; lim.ratio.value = 8; lim.attack.value = 0.001; lim.release.value = 0.08;
+  out.connect(lim).connect(ctx.destination);
+  noise = makeNoise(ctx);
   return ctx;
+};
+const makeNoise = (c) => {
+  const b = c.createBuffer(1, c.sampleRate * 0.5, c.sampleRate), d = b.getChannelData(0);
+  for (let j = 0; j < d.length; j++) d[j] = Math.random() * 2 - 1;
+  return b;
 };
 // the same key always sounds the same, and no two keys quite alike
 const rnd = (i, s) => { const x = Math.sin(i * 12.9898 + s * 78.233) * 43758.5453; return x - Math.floor(x); };
-function burst(t, { type, f, q, g, len }) {
-  const src = ctx.createBufferSource();
-  src.buffer = noise;
-  const fl = ctx.createBiquadFilter();
-  fl.type = type;
-  fl.frequency.value = f;
-  fl.Q.value = q;
-  const gn = ctx.createGain();
-  gn.gain.setValueAtTime(g, t);
-  gn.gain.exponentialRampToValueAtTime(0.0008, t + len);
-  src.connect(fl).connect(gn).connect(out);
-  src.start(t, Math.random() * 0.1, len + 0.02);
+
+// a key is a tiny strike that rings the parts it hits. these are those parts' resonances, from
+// recordings of lubed linears in an aluminium-plate board: a low case and plate body (the thock),
+// the keycap's own ring, and a faint tick right at the start. [hz, q, level]
+const MODES = [
+  [190, 7, 1.0],
+  [420, 9, 0.75],
+  [880, 8, 0.42],
+  [1750, 6, 0.2],
+  [3300, 4, 0.08],
+];
+function strike(c, dest, nz, t, { scale, amp, len, ring = 1, low = 1 }) {
+  const src = c.createBufferSource();
+  src.buffer = nz;
+  const ex = c.createGain();
+  ex.gain.setValueAtTime(0, t);
+  ex.gain.linearRampToValueAtTime(amp, t + 0.0004);
+  ex.gain.exponentialRampToValueAtTime(0.0003, t + len);
+  src.connect(ex);
+  MODES.forEach(([f, q, g], k) => {
+    const bp = c.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.value = f * scale * (0.98 + Math.random() * 0.04);
+    bp.Q.value = q * ring;
+    const gg = c.createGain();
+    // a narrow filter lets little of a short burst through: make that back up
+    gg.gain.value = g * (k < 2 ? low : 1) * q * ring * 0.9;
+    ex.connect(bp).connect(gg).connect(dest);
+  });
+  // the very front of the sound: a dry, quiet click of plastic on plastic
+  const hp = c.createBiquadFilter();
+  hp.type = "highpass";
+  hp.frequency.value = 2500;
+  const cg = c.createGain();
+  cg.gain.value = 0.18;
+  ex.connect(hp).connect(cg).connect(dest);
+  src.start(t, Math.random() * 0.4, len + 0.01);
 }
-function tone(t, f0, f1, g, len) {
-  const o = ctx.createOscillator(), gn = ctx.createGain();
-  o.type = "sine";
-  o.frequency.setValueAtTime(f0, t);
-  o.frequency.exponentialRampToValueAtTime(f1, t + len * 0.6);
-  gn.gain.setValueAtTime(0.0001, t);
-  gn.gain.exponentialRampToValueAtTime(g, t + 0.003);
-  gn.gain.exponentialRampToValueAtTime(0.0008, t + len);
-  o.connect(gn).connect(out);
-  o.start(t);
-  o.stop(t + len + 0.02);
+// one key going down (the bottom-out) or coming back up (the top-out)
+export function voice(c, dest, nz, t, i, w, up) {
+  const a = rnd(i, 1), big = Math.min(w, 6.25), j = 0.96 + Math.random() * 0.08;
+  // wider keys are lower; each key sits a little apart from its neighbours
+  const scale = (0.94 + a * 0.12) * (1 - Math.min(big - 1, 3) * 0.05);
+  if (up) {
+    // the return is lighter and higher: the stem meets the top of the housing
+    strike(c, dest, nz, t, { scale: scale * 1.35, amp: 0.32 * j, len: 0.002, ring: 0.8, low: 0.45 });
+    return;
+  }
+  strike(c, dest, nz, t, { scale, amp: (w >= 2 ? 1.3 : 0.9) * j, len: 0.0035, ring: 1 });
+  // a stabilised key lands on both sides, a hair apart, and rings a touch longer
+  if (w >= 2) strike(c, dest, nz, t + 0.004 + Math.random() * 0.003, { scale: scale * 0.92, amp: 0.55 * j, len: 0.003, ring: 1.25 });
 }
 function thock(i, w, up) {
   if (!soundOn || !audio()) return;
   if (ctx.state === "suspended") ctx.resume();
-  const t = ctx.currentTime + 0.002, a = rnd(i, 1), b = rnd(i, 2), big = Math.min(w, 6.25);
-  if (up) {
-    // the return: a small, soft, muted tock
-    tone(t, 230 + a * 50, 170, 0.1, 0.035);
-    burst(t, { type: "bandpass", f: 520 + b * 120, q: 3, g: 0.12, len: 0.03 });
-    return;
-  }
-  // the thock: a deep body that drops, a woody case resonance, a muffled puff of air.
-  // almost no high click, because the switches are lubed. wider keys sit lower
-  const f = 112 + a * 26 - (big - 1) * 5;
-  tone(t, f * 1.5, f * 0.62, 0.55, 0.1 + big * 0.012);
-  burst(t, { type: "bandpass", f: 360 + b * 140 - big * 8, q: 4.5, g: 0.55, len: 0.07 + big * 0.006 });
-  burst(t, { type: "lowpass", f: 420 + b * 120, q: 0.6, g: 0.45, len: 0.05 });
-  burst(t, { type: "bandpass", f: 1900 + b * 500, q: 2, g: 0.035, len: 0.012 });
-  // a stabilised key adds its own low knock
-  if (w >= 2) tone(t + 0.005, 82 + a * 10, 58, 0.3, 0.14);
+  voice(ctx, out, noise, ctx.currentTime + 0.002, i, w, up);
 }
+export { makeNoise };
 
 export function initKeyboard(root) {
   const kb = root?.querySelector("[data-kb]");
@@ -120,7 +144,42 @@ export function initKeyboard(root) {
   const keys = [...kb.querySelectorAll(".kk[data-code]")];
   const byCode = new Map(keys.map((k) => [k.dataset.code, k]));
   let gl = null;
-  const down = (k) => { if (k.classList.contains("is-down")) return; k.classList.add("is-down"); gl?.press(k.dataset.code, true); thock(+k.dataset.i, +k.dataset.w, false); };
+  // the bubble: letters from my keys (or yours), shift and caps work, backspace and delete take
+  // one back, enter sends it off and starts again. it stops at MAX and shakes if you push on
+  const bubble = kb.querySelector(".kb__bubble"), textEl = kb.querySelector(".kb__text"), count = kb.querySelector(".kb__count");
+  const legend = new Map(ROWS.flat().map(([lab, code, , sh]) => [code, [lab, sh]]));
+  let msg = "", caps = false, sticky = false;
+  const shiftOn = () => sticky || keys.some((k) => k.dataset.code.startsWith("Shift") && k.classList.contains("is-down"));
+  const show = () => {
+    textEl.textContent = msg;
+    bubble.classList.toggle("is-empty", !msg);
+    count.textContent = `${msg.length}/${MAX}`;
+    count.classList.toggle("is-full", msg.length >= MAX);
+  };
+  const nudge = () => { bubble.classList.remove("is-full"); void bubble.offsetWidth; bubble.classList.add("is-full"); };
+  const put = (ch) => { if (msg.length >= MAX) return nudge(); msg += ch; show(); };
+  const type = (code, key) => {
+    if (code === "Backspace" || code === "Delete") { msg = msg.slice(0, -1); return show(); }
+    if (code === "Enter") {
+      if (!msg) return;
+      bubble.classList.add("is-sent");
+      setTimeout(() => { msg = ""; show(); bubble.classList.remove("is-sent"); }, 320);
+      return;
+    }
+    if (code === "Escape") { msg = ""; return show(); }
+    if (code === "CapsLock") { caps = !caps; return; }
+    if (code.startsWith("Shift")) { if (key === undefined) sticky = !sticky; return; }
+    if (code === "Space") return put(" ");
+    // your own keyboard knows its own layout: use what it typed
+    if (key !== undefined) { if (key.length === 1) put(key); return; }
+    const [lab, sh] = legend.get(code) || [];
+    if (!lab || lab.length > 1) return;
+    const shift = shiftOn();
+    sticky = false;
+    if (/[A-Z]/.test(lab)) put(shift !== caps ? lab : lab.toLowerCase());
+    else put(shift && sh ? sh : lab);
+  };
+  const down = (k, key) => { if (k.classList.contains("is-down")) return; type(k.dataset.code, key); k.classList.add("is-down"); gl?.press(k.dataset.code, true); thock(+k.dataset.i, +k.dataset.w, false); };
   const up = (k) => { if (!k.classList.contains("is-down")) return; k.classList.remove("is-down"); gl?.press(k.dataset.code, false); thock(+k.dataset.i, +k.dataset.w, true); };
   // the real 3D board, fetched when you come near it. until then (or without WebGL) the drawn
   // one stands in; once it's up, the buttons stay for screen readers and the tab key
@@ -151,8 +210,10 @@ export function initKeyboard(root) {
     if (!seen || busy(e) || e.target.closest?.(".kk")) return;
     const k = byCode.get(e.code);
     if (!k) return;
-    if (SCROLLERS.has(e.code)) e.preventDefault();
-    if (!e.repeat) down(k);
+    if (SCROLLERS.has(e.code) || e.code === "Backspace" || e.code === "Quote" || e.code === "Slash") e.preventDefault();
+    if (e.ctrlKey || e.metaKey || e.altKey) { if (!e.repeat) { k.classList.add("is-down"); gl?.press(k.dataset.code, true); thock(+k.dataset.i, +k.dataset.w, false); } return; }
+    if (e.repeat) { if (e.code === "Backspace") type("Backspace"); return; }
+    down(k, e.key);
   });
   window.addEventListener("keyup", (e) => { const k = byCode.get(e.code); if (k) up(k); });
   window.addEventListener("blur", () => keys.forEach(up));
@@ -161,6 +222,5 @@ export function initKeyboard(root) {
   snd.addEventListener("click", () => {
     soundOn = !soundOn;
     snd.setAttribute("aria-pressed", String(soundOn));
-    snd.textContent = soundOn ? "Sound on" : "Sound off";
   });
 }
