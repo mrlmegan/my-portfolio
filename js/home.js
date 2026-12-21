@@ -326,8 +326,14 @@ function clearSprites(root) {
     return r;
   };
   const boxes = $$(AVOID, root).filter(ok).map((el) => shown(el.getBoundingClientRect(), el)).filter(Boolean);
-  const range = document.createRange();
-  $$(AVOID_TEXT, root).filter(ok).forEach((el) => { range.selectNodeContents(el); boxes.push(...range.getClientRects()); });
+  const range = document.createRange(), words = [];
+  $$(AVOID_TEXT, root).filter(ok).forEach((el) => { range.selectNodeContents(el); words.push(...range.getClientRects()); });
+  boxes.push(...words);
+  // specks only need to miss the words, where they'd read as stray punctuation
+  $$(".sky__dust", root).forEach((d) => {
+    const r = d.getBoundingClientRect();
+    d.classList.toggle("is-hid", words.some((b) => r.right + 4 > b.left && r.left - 4 < b.right && r.bottom + 2 > b.top && r.top - 2 < b.bottom));
+  });
   const real = boxes.filter((r) => r.width && r.height);
   const pad = 10;
   sprs.forEach((s) => {
@@ -420,7 +426,7 @@ function about() {
         <div class="hero__glow" aria-hidden="true"></div>
         <img class="hero__mark" src="assets/img/brand/script-outline.webp" alt="" aria-hidden="true" width="480" height="1642" decoding="async">
         <div class="hero__text hero__text--home">
-          <h2 class="ab__hello">Hello, I'm <em>Megan</em>. <span class="ab__soft">Here's an assortment of things I've thought about a little too much:</span> ${hl("little-desk", "a planner that lives in a pixel room", ",")} ${hl("menkai", "a truck dealer's website", ",")}<span class="ab__soft"> and</span> <span class="hl hl--design">${tail("design work", `<span class="chips">${["aplus", "yearbook", "umass-design"].map((k) => `<a href="#${k}" data-hint="${k}" aria-label="${by(k).name}">${chip(k)}</a>`).join("")}</span>`)}</span> <span class="ab__soft nw">along the way.</span></h2>
+          <h1 class="ab__hello">Hello, I'm <em>Megan</em>. <span class="ab__soft">Here's an assortment of things I've thought about a little too much:</span> ${hl("little-desk", "a planner that lives in a pixel room", ",")} ${hl("menkai", "a truck dealer's website", ",")}<span class="ab__soft"> and</span> <span class="hl hl--design">${tail("design work", `<span class="chips">${["aplus", "yearbook", "umass-design"].map((k) => `<a href="#${k}" data-hint="${k}" aria-label="${by(k).name}">${chip(k)}</a>`).join("")}</span>`)}</span> <span class="ab__soft nw">along the way.</span></h1>
           <p class="ab__sub">Design, development, and everything in between. CS at UMass Amherst.</p>
         </div>
         <div class="hero__text hero__text--about">
@@ -429,7 +435,7 @@ function about() {
             <span class="hero__ring"><img src="assets/img/about/me.jpg" alt="Megan Ulambayar" width="900" height="900" decoding="async"></span><svg class="hero__bow" viewBox="0 0 19 11" shape-rendering="crispEdges" aria-hidden="true"><path fill="#f6bdd1" d="M1 0h1v1h-1zM2 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM0 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM18 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM7 4h1v1h-1zM11 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM7 6h1v1h-1zM11 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM0 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM18 9h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1z"/><path fill="#fde6ef" d="M1 1h1v1h-1zM2 1h1v1h-1zM16 1h1v1h-1zM17 1h1v1h-1zM1 2h1v1h-1zM17 2h1v1h-1z"/><path fill="#e79bb9" d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM1 8h1v1h-1zM17 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1z"/><path fill="#efa6c2" d="M8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1z"/></svg>
           </figure>
           <div>
-            <h2 class="ab__hello">Hello, I'm <em>Megan</em>. <span class="ab__soft">I write code like a designer, and design like someone who'll have to build it.</span></h2>
+            <h1 class="ab__hello">Hello, I'm <em>Megan</em>. <span class="ab__soft">I write code like a designer, and design like someone who'll have to build it.</span></h1>
             <p class="ab__sub">Computer science at UMass Amherst.</p>
             <a class="ab__down" href="#more">Keep scrolling <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3 V12.5 M4 9 L8 13 L12 9"/></svg></a>
           </div>
@@ -458,27 +464,34 @@ function about() {
       <!-- only on the about (#about): the rest of me, below the hero -->
       <div class="ab__more" id="more">
         <section class="ab__sec ab__sec--pair">
-          <h3 class="ab__h">A bit more</h3>
+          <h2 class="ab__h">A bit more</h2>
           <div>${ME.paragraphs.map((p, k) => `<p class="ab__p${k ? " sub" : ""}">${p}</p>`).join("")}</div>
         </section>
 
         <section class="ab__sec ab__sec--pair ab__sec--kb">
-          <h3 class="ab__h">On my desk</h3>
+          <h2 class="ab__h">On my desk</h2>
 ${keyboard()}
         </section>
 
         <section class="ab__sec ab__sec--pair">
-          <h3 class="ab__h">Education</h3>
+          <h2 class="ab__h">Education</h2>
           <ul class="edu">${edu}
           </ul>
         </section>
 
         <section class="ab__sec ab__sec--pair">
-          <h3 class="ab__h">Skills</h3>
+          <h2 class="ab__h">Skills</h2>
           <dl class="props">${skills.map((g) => `
             <div class="prop"><dt>${icon(g.key)}${g.label}</dt><dd>${g.items.map((t) => `<span class="tag">${t}</span>`).join("")}</dd></div>`).join("")}
           </dl>
         </section>
+
+        <nav class="nextp" aria-label="Where next">
+          <div class="dock dock--end">
+            <a class="fold" href="#projects">${folder("grid")}<span class="fold__name">Projects</span></a>
+            <a class="fold" href="#email" data-pop="email" aria-haspopup="dialog">${folder("mail")}<span class="fold__name">Say hi</span></a>
+          </div>
+        </nav>
       </div>
     </div>`;
 }
@@ -687,7 +700,7 @@ function router() {
       }
       if (isPage) {
         // the contact pages get the same hearts and stars as their pop-ups; the résumé stays plain
-        views.page.innerHTML = page(slug) + (slug === "resume" ? "" : sprinkle("pop__spr pop__spr--page", POP_SPR));
+        views.page.innerHTML = `<h1 class="sr-only">${PAGES[slug]?.title || "Résumé"}</h1>` + page(slug) + (slug === "resume" ? "" : sprinkle("pop__spr pop__spr--page", POP_SPR));
         copyButtons(views.page);
         requestAnimationFrame(() => clearSprites(views.page));
       }
@@ -717,7 +730,7 @@ function router() {
         a.setAttribute("href", on ? "#" : `#${a.dataset.page}`);
       });
       const title = w ? w.name : isPage ? (PAGES[slug]?.title || "Résumé") : key === "about" ? "About" : "";
-      document.title = title ? `${title} · Megan Ulambayar` : "Megan Ulambayar";
+      document.title = title ? `${title} · Megan Ulambayar` : "Megan Ulambayar · Design and development";
       if (!first) {
         window.scrollTo(0, restore ?? 0);
         stage.focus({ preventScroll: true });

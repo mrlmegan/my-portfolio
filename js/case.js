@@ -268,10 +268,12 @@ function gallery(w) {
       <h1 class="cs__title">${w.name}</h1>
       <p class="cs__line">${w.line}</p>
       <div class="cs__meta">${strip(w)}</div>
-      ${!noted && beats.length ? `<ol class="beats">${beats.map((b) => `<li class="beat"><h2 class="beat__h">${b.h}</h2><p>${b.p}</p></li>`).join("")}</ol>` : ""}
-      ${!noted && stats.length ? `<dl class="statbar">${stats.map(([n, l]) => `<div><dt>${n}</dt><dd>${l}</dd></div>`).join("")}</dl>` : ""}
     </header>
-    ${w.scrapbook ? scrapbook(w, asM) : exhibit(w.exhibit || [], asM, slide)}`;
+    ${w.scrapbook ? scrapbook(w, asM) : exhibit(w.exhibit || [], asM, slide)}
+    ${noted ? "" : `<div class="cs__after">
+      ${beats.length ? `<ol class="beats">${beats.map((b) => `<li class="beat"><h2 class="beat__h">${b.h}</h2><p>${b.p}</p></li>`).join("")}</ol>` : ""}
+      ${stats.length ? `<dl class="statbar">${stats.map(([n, l]) => `<div><dt>${n}</dt><dd>${l}</dd></div>`).join("")}</dl>` : ""}
+    </div>`}`;
 }
 
 // rows of work, every piece in a row the same height. a list inside a row is a carousel,
@@ -346,7 +348,7 @@ function stacks(root) {
 // the yearbook, laid out like its own pages: spreads and photos of the printed book,
 // tilted and overlapping, with a few pink tags
 function scrapbook(w, asM) {
-  const p = (src, cls) => { const m = asM(`assets/img/yearbook/${src}`); return `<img class="${cls || ""}" src="${m.src}" alt="${attr(m.alt)}"${wh(m.src)} decoding="async" data-zoom="${m.src}" data-alt="${attr(m.alt)}">`; };
+  const p = (src, cls) => { const m = asM(`assets/img/yearbook/${src}`); return `<img class="${cls || ""}" src="${m.src}" alt="${attr(m.alt)}"${wh(m.src)} decoding="async" tabindex="0" role="button" aria-haspopup="dialog" data-zoom="${m.src}" data-alt="${attr(m.alt)}">`; };
   return `
     <div class="sb">
       <figure class="sb__p sb__note">${p("book-editors-note.jpg")}</figure>
@@ -364,7 +366,7 @@ const wh = (src) => (DIMS[src] ? ` width="${DIMS[src][0]}" height="${DIMS[src][1
 function picture(m, eager) {
   return isVid(m.src)
     ? `<video src="${m.src}"${m.poster ? ` poster="${m.poster}" preload="none"` : ' preload="metadata"'}${wh(m.poster)} muted loop playsinline aria-label="${attr(m.alt)}"></video>`
-    : `<img src="${m.src}" alt="${attr(m.alt)}"${wh(m.src)} decoding="async"${eager ? "" : ' loading="lazy"'} data-zoom="${m.src}" data-alt="${attr(m.alt)}">`;
+    : `<img src="${m.src}" alt="${attr(m.alt)}"${wh(m.src)} decoding="async"${eager ? "" : ' loading="lazy"'} tabindex="0" role="button" aria-haspopup="dialog" data-zoom="${m.src}" data-alt="${attr(m.alt)}">`;
 }
 
 // videos play only while they're on screen

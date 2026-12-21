@@ -154,13 +154,14 @@ export const WORKS = [
     thumb: img("thumbs/menkai.jpg"),
     cover: { src: img("menkai/redesign-home.jpg"), alt: "Menkai redesign home page with a yellow mining dump truck" },
     status: "A concept: the 2024 site was live until 2026, and the redesign hasn't been deployed for the client.",
+    links: [{ label: "Open the redesign", href: "https://mrlmegan.github.io/menkai-website-redesign/" }],
     theme: { accent: "#e5342b", variant: "browser" },
     // the case study, slide by slide. the first slide (cover and facts) comes from the fields above
     slides: [
       {
         h: "A dealer with no website",
         p: "Buyers are quarries and logistics firms. Prices are on request, so the site has one job: show the right truck, then get the buyer to sales.",
-        sub: "In 2024 I hand-coded the company's first site in HTML, CSS and vanilla JavaScript. It was live until 2026. Then I went back and redesigned it, in Figma first, then React. The redesign is my own concept and hasn't been deployed.",
+        sub: "In 2024 I hand-coded the company's first site in HTML, CSS and vanilla JavaScript. It was live until 2026. Then I went back and redesigned it, in Figma first, then React. The redesign is my own concept and hasn't been deployed for the client.",
       },
       {
         h: "One red, graphite and warm paper",
@@ -234,7 +235,7 @@ export const WORKS = [
     role: "Marketing graphic designer · solo, remote",
     year: "2026",
     client: "A+ Gutter & Window Cleaning, Kamloops",
-    tags: ["canva", "capcut", "mailchimp", "meta business suite"],
+    tags: ["Canva", "CapCut", "Mailchimp", "Meta Business Suite"],
     thumb: img("thumbs/aplus.jpg"),
     cover: { src: img("aplus/freeze-1.jpg"), alt: "Beat the freeze carousel cover with icicles hanging from a gutter" },
     theme: { accent: "#f2c94c", variant: "feed" },
@@ -315,7 +316,7 @@ export const WORKS = [
     line: "Two editions as editor-in-chief, designed like a scrapbook.",
     role: "Yearbook editor-in-chief",
     year: "2023–25",
-    tags: ["canva", "editorial design", "team lead"],
+    tags: ["Canva", "Editorial design", "Team lead"],
     thumb: img("thumbs/yearbook.jpg"),
     cover: { src: img("yearbook/cover.jpg"), alt: "ASU's 2024-2025 yearbook cover, a sticker collage" },
     theme: { accent: "#f2a93b", variant: "book" },
@@ -369,7 +370,7 @@ export const WORKS = [
     line: "Event graphics for a student design club: a new theme every time, one identity throughout.",
     role: "Social media coordinator",
     year: "2026",
-    tags: ["figma", "canva", "mailchimp"],
+    tags: ["Figma", "Canva", "Mailchimp"],
     thumb: img("thumbs/umass-design.jpg"),
     cover: { src: img("umass/blind-logo-instagram.jpg"), alt: "Blind Logo event Instagram post" },
     theme: { accent: "#9b7fd4", variant: "formats" },

@@ -6,6 +6,10 @@ let list = [];
 let at = 0;
 
 export function initLightbox() {
+  // enter or space opens the focused picture, like a click
+  document.addEventListener("keydown", (e) => {
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches?.("img[data-zoom]")) { e.preventDefault(); e.target.click(); }
+  });
   document.addEventListener("click", (e) => {
     const trigger = e.target.closest("[data-zoom]");
     if (!trigger) return;

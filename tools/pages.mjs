@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { WORKS } from "../js/data.js";
 import { SITE as LINKS } from "../js/site.js";
 
-const SITE = "https://mrlmegan.github.io/my-portfolio/";
+const SITE = "https://meganulambayar.vercel.app/";
 const root = new URL("../", import.meta.url);
 const template = readFileSync(new URL("work.html", root), "utf8");
 const attr = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");

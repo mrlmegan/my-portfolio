@@ -1038,3 +1038,20 @@ body { font-variant-emoji: text; }
   .ex__noted { grid-template-columns: 1fr; grid-template-areas: "work" "note"; gap: 18px; }
   .ex__note { position: static; }
 }
+
+/* ---------- finish ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+::selection { background: var(--pink); color: #140d10; }
+:focus-visible { outline: 2px solid var(--pink); }
+img[data-zoom] { cursor: zoom-in; }
+.sky__dust.is-hid { visibility: hidden; }
+.cs__after { margin-top: clamp(40px, 6cqi, 72px); }
+.cs__after .beats { margin-top: 0; }
+/* the icon for the page you're on */
+.rail__i[aria-current] { background: color-mix(in srgb, var(--pink) 14%, transparent); }
+/* easier to hit with a thumb, without moving anything */
+.cs__back { position: relative; }
+.cs__back::before { content: ""; position: absolute; inset: -12px -10px; }
+@media (max-width: 600px) {
+  .cv__row { flex-direction: column; gap: 3px; }
+}
