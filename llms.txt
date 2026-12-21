@@ -13,7 +13,7 @@ A study planner disguised as a cozy pixel room. It plans your week around when y
 - case study: https://mrlmegan.github.io/my-portfolio/#little-desk
 - role: Design and development
 - year: 2026
-- tools: electron, react, three.js, typescript
+- tools: Electron, React, Three.js, TypeScript
 - status: Out now on itch.io. Free, for Windows.
 - Download for Windows: https://mrlmegan.itch.io/the-little-desk
 
@@ -25,7 +25,7 @@ A truck dealer's first website, then my own concept redesign of it in React.
 - role: Dev in 2024, design and front-end in 2026
 - year: 2024 · 2026
 - client: ООО «Мэнкай», Novosibirsk
-- tools: react 19, vite, css modules, sharp
+- tools: React 19, Vite, CSS Modules, sharp
 - status: A concept: the 2024 site was live until 2026, and the redesign hasn't been deployed for the client.
 
 ## Design

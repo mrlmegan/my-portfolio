@@ -231,7 +231,7 @@ const versions = (list) => `
 function pictures(items, phone) {
   if (!items.length) return "";
   return `<div class="cs__media${items.length > 1 ? " cs__media--set" : ""}${phone ? " is-phone" : ""}" style="--n:${items.length}">${items.map((m) => `
-    <figure class="fig">${picture(m)}${m.label ? `<figcaption class="lbl">${m.label}</figcaption>` : ""}</figure>`).join("")}
+    <figure class="fig">${picture(m)}${m.label ? (m.note ? `<figcaption><span class="lbl">${m.label}</span> <span class="fig__note">${m.note}</span></figcaption>` : `<figcaption class="lbl">${m.label}</figcaption>`) : ""}</figure>`).join("")}
   </div>`;
 }
 

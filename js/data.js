@@ -42,7 +42,7 @@ export const WORKS = [
     line: "A study planner disguised as a cozy pixel room. It plans your week around when you're free, then learns how long things really take you.",
     role: "Design and development",
     year: "2026",
-    tags: ["electron", "react", "three.js", "typescript"],
+    tags: ["Electron", "React", "Three.js", "TypeScript"],
     // the page says how long it really took
     timeline: "Built through November 2026, three versions in. Out in December.",
     thumb: img("thumbs/little-desk.jpg"),
@@ -150,7 +150,7 @@ export const WORKS = [
     role: "Dev in 2024, design and front-end in 2026",
     year: "2024 · 2026",
     client: "ООО «Мэнкай», Novosibirsk",
-    tags: ["react 19", "vite", "css modules", "sharp"],
+    tags: ["React 19", "Vite", "CSS Modules", "sharp"],
     thumb: img("thumbs/menkai.jpg"),
     cover: { src: img("menkai/redesign-home.jpg"), alt: "Menkai redesign home page with a yellow mining dump truck" },
     status: "A concept: the 2024 site was live until 2026, and the redesign hasn't been deployed for the client.",
@@ -187,8 +187,8 @@ export const WORKS = [
         p: "The 2024 spec table ran off the screen with the drawing on top of it. The redesign was laid out for the phone first, then widened.",
         phone: true,
         media: [
-          { src: img("menkai/original-product-mobile.jpg"), alt: "The 2024 model page on a phone, with the spec table running off the screen under the drawing", label: "2024" },
-          { src: img("menkai/redesign-product-mobile.jpg"), alt: "The redesigned model page on a phone with stacked specs", label: "2026" },
+          { src: img("menkai/original-product-mobile.jpg"), alt: "The 2024 model page on a phone, with the spec table running off the screen under the drawing", label: "2024", note: "The title fills the screen, and the specs start under a drawing that covers them." },
+          { src: img("menkai/redesign-product-mobile.jpg"), alt: "The redesigned model page on a phone with stacked specs", label: "2026", note: "Photos first, then the four numbers buyers compare, then one button." },
         ],
         list: [
           "Each spec group is a native <code>&lt;details&gt;</code>, so long tables fold without any JavaScript",

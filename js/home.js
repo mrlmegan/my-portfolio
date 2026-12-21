@@ -46,6 +46,17 @@ export function renderHome() {
     if (move) glide(open ? $("#projects").getBoundingClientRect().top + scrollY - 32 : 0);
   };
   fold.addEventListener("click", () => setProjects(!ab.classList.contains("is-projects")));
+  // each card's short silent loop plays while the card is on screen and stops when it leaves.
+  // the clip loads only the first time it's needed; with reduced motion or data saver, covers stay still
+  if (!reduce && !navigator.connection?.saveData && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => entries.forEach(({ target: v, isIntersecting: on }) => {
+      if (on) {
+        if (!v.src) v.src = v.dataset.src;
+        v.play().then(() => v.classList.add("is-on")).catch(() => {});
+      } else v.pause();
+    }), { threshold: 0.35 });
+    document.querySelectorAll("#view-about .pcard__loop").forEach((v) => io.observe(v));
+  }
   // "design work" in the sentence opens the same drawer and glides straight to the three design
   // cards (its pictures still open each project). the target is where the cards will sit once
   // the drawer has opened: their place in the drawer, plus the drawer's top padding (64px)
@@ -239,14 +250,14 @@ const icon = (k, cls = "i") => `<svg class="${cls}" viewBox="0 0 16 16" aria-hid
 function about() {
   const skills = RESUME.skills.map(([k, v]) => ({ key: k.toLowerCase(), label: k, items: v.split(/,\s*/) }));
   const by = (slug) => VISIBLE.find((w) => w.slug === slug);
-  const chip = (slug) => { const w = by(slug); return w ? `<img class="chip" src="${w.thumb || w.cover.src}" alt="" width="1440" height="1080" decoding="async">` : ""; };
+  const chip = (slug) => { const w = by(slug); return w ? `<img class="chip" src="${(w.thumb || w.cover.src).replace("/thumbs/", "/thumbs/chip/")}" alt="" width="192" height="144" decoding="async">` : ""; };
   // the last word stays on the same line as its picture
   const tail = (words, pic) => { const i = words.lastIndexOf(" "); return `${words.slice(0, i + 1)}<span class="nw">${words.slice(i + 1)}${pic}</span>`; };
   // a phrase that opens its project; a comma after it rides with its picture, so it never starts a line
   const hl = (slug, words, p = "") => `<a class="hl" href="#${slug}" data-hint="${slug}">${tail(words, chip(slug) + (p ? `<span class="hl__p">${p}</span>` : ""))}</a>`;
   const card = (w) => `
             <a class="pcard" href="#${w.slug}" data-card="${w.slug}">
-              <span class="pcard__pic"><img src="${w.thumb || w.cover.src}" alt="" width="1440" height="1080" loading="lazy" decoding="async"></span>
+              <span class="pcard__pic"><img src="${w.thumb || w.cover.src}" alt="" width="960" height="720" loading="lazy" decoding="async"><video class="pcard__loop" data-src="assets/video/cards/${w.slug}.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></span>
               <span class="pcard__body">
                 <span class="pcard__name"><span class="pcard__title" data-roll>${w.name}</span><span class="row__year">${year(w.year)}</span></span>
                 <span class="pcard__line">${w.line}</span>

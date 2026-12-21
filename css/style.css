@@ -232,7 +232,7 @@ html.side-open .side { opacity: 1; visibility: visible; transform: none; transit
 /* ---------- the about (the home page), laid out like a notion page ---------- */
 .ab { max-width: var(--wide); margin: 0 auto; }
 /* one big sentence: the bright parts are what I made, the soft parts hold them together */
-.ab__hello { font-size: clamp(26px, min(4.6cqi, 6.2svh), 54px); line-height: 1.14; font-weight: 500; letter-spacing: -0.03em; color: var(--hi); text-wrap: pretty; }
+.ab__hello { font-size: clamp(28px, min(5.2cqi, 6.4svh), 54px); line-height: 1.14; font-weight: 500; letter-spacing: -0.03em; color: var(--hi); text-wrap: pretty; }
 .ab__hello em { font-size: 1.1em; font-weight: 400; line-height: 0; }
 /* the serif is taller than geist: without this it pushes the first line down */
 .ab__hello em .w { line-height: 0; }
@@ -240,7 +240,7 @@ html.side-open .side { opacity: 1; visibility: visible; transform: none; transit
 .ab__hello, .ab__hello :is(.ab__soft, .hl) { transition: color 0.45s var(--ease); }
 .nw { white-space: nowrap; }
 /* the comma after a phrase stays the quiet colour, whatever the phrase is doing */
-.ab__hello .hl .hl__p { color: var(--mut); margin-left: 0.14em; }
+.ab__hello .hl .hl__p { color: var(--mut); margin-left: 0.04em; }
 /* spotlight: point at a phrase (or one of its pictures) and the rest of the sentence steps back */
 .ab__hello:has(a:is(:hover, :focus-visible), .hl--design:hover), .ab__hello:has(a:is(:hover, :focus-visible), .hl--design:hover) :is(.ab__soft, .hl) { color: rgba(168, 146, 154, 0.42); }
 .ab__hello:has(.hl--design:hover) .hl--design { color: var(--hi); }
@@ -263,7 +263,7 @@ a.hl:is(:hover, :focus-visible) .chip { transform: rotate(0) scale(1.12); }
 .chips a:is(:hover, :focus-visible) { position: relative; z-index: 1; }
 .chips a:is(:hover, :focus-visible) .chip { transform: rotate(0) scale(1.18) translateY(-0.08em); }
 /* a little air between a picture and the comma after it */
-.hl .nw > .chip:last-child, .hl .chips { margin-right: 0.14em; }
+.hl .nw > .chip:last-child, .hl .chips { margin-right: 0.06em; }
 /* pointing at "design work" fans its three pictures out */
 .chips a { transition: margin 0.5s var(--ease); }
 .hl:has(.chips):hover .chips a + a { margin-left: 0.08em; }
@@ -283,7 +283,8 @@ a.hl:is(:hover, :focus-visible) .chip { transform: rotate(0) scale(1.12); }
 .hero.is-glow .hero__glow { opacity: 0.1; }
 /* my middle name, tall down the right edge of the first screen, in quiet grey; the sentence
    keeps clear of it */
-.hero__mark { position: absolute; bottom: -14px; right: calc(var(--pad) * -1 - 70px); z-index: 0; width: auto; height: min(calc(100% + 42px), 820px); opacity: 0.22; pointer-events: none; user-select: none; }
+/* the narrower the panel, the further the script slides off the right edge, handing its room to the sentence */
+.hero__mark { position: absolute; bottom: -14px; right: calc(var(--pad) * -1 - 70px - clamp(0px, (1150px - 100cqi) * 0.22, 100px)); z-index: 0; width: auto; height: min(calc(100% + 42px), 820px); opacity: 0.22; pointer-events: none; user-select: none; }
 .stage { overflow-x: clip; }
 @media (max-width: 800px) { .hero__mark { display: none; } .hero__text { padding-right: 0; } }
 /* the preview: one small card, floating over the sentence so nothing moves */
@@ -304,7 +305,7 @@ a.hl:is(:hover, :focus-visible) .chip { transform: rotate(0) scale(1.12); }
 .peek__stat { flex: none; padding: 3px 7px; border-radius: 999px; background: var(--tint); font: 400 11px/1.2 var(--mono); color: var(--hi); }
 .peek__stat[hidden] { display: none; }
 /* the sentence sits in the space above the folders, nudged down so it reads as centred */
-.hero__text { margin: auto 0; padding: 15svh clamp(0px, 12cqi, 170px) 4svh 0; }
+.hero__text { margin: auto 0; padding: 15svh clamp(0px, 26cqi - 130px, 170px) 4svh 0; }
 .hero .dock { align-self: center; margin-top: 28px; flex: none; }
 @media (max-height: 760px) { .fold__svg { width: 54px; } .fold { width: 84px; } }
 /* the landing is one screen: nothing below the hero until the projects folder opens */
@@ -333,16 +334,17 @@ html[data-view="about"] .stage { padding-bottom: 28px; }
 /* the folders, in a small dock */
 .dock { justify-self: center; display: flex; gap: 6px; padding: 10px 12px 8px; border-radius: 22px; background: rgba(244, 224, 229, 0.035); box-shadow: inset 0 0 0 1px rgba(244, 224, 229, 0.06), 0 20px 50px rgba(0, 0, 0, 0.45); }
 .fold { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 96px; padding: 8px 0 6px; border-radius: 16px; transition: background 0.3s; }
-/* how many projects are inside: a small round count on the folder's top corner, lifting with it */
+/* how many projects are inside: a plain small number at the folder's top corner, lifting with it */
 .fold__ico { position: relative; display: block; line-height: 0; transition: transform 0.5s var(--ease); }
 .fold__ico .fold__svg { transition: none; }
 .fold:is(:hover, :focus-visible) .fold__ico { transform: translateY(-3px); }
 .fold:is(:hover, :focus-visible) .fold__ico .fold__svg { transform: none; }
 .fold__count {
-  position: absolute; top: 1px; right: 0; z-index: 1; display: grid; place-items: center; width: 11px; height: 11px;
-  border-radius: 50%; background: #8f6f7a; color: #fbeef1; box-shadow: 0 0 0 1.5px #141112;
-  font: 600 8px/1 var(--font); font-variant-numeric: tabular-nums; letter-spacing: 0;
+  position: absolute; top: -3px; right: -7px; z-index: 1;
+  color: var(--mut); font: 500 9.5px/1 var(--mono); font-variant-numeric: tabular-nums; letter-spacing: 0;
+  transition: color 0.3s;
 }
+.fold:is(:hover, :focus-visible) .fold__count { color: var(--hi); }
 .fold:is(:hover, :focus-visible) { background: rgba(244, 224, 229, 0.05); }
 .fold__svg { width: 66px; height: auto; overflow: visible; transition: transform 0.5s var(--ease); }
 .fold__back { fill: #a87d88; }
@@ -508,7 +510,11 @@ html.pop-open { overflow: hidden; }
 @container (max-width: 520px) { .pcards:not(.pcards--small) { --n: 1 !important; } }
 @container (max-width: 380px) { .pcards { --n: 1 !important; } }
 .pcard { display: flex; flex-direction: column; }
-.pcard__pic { display: block; overflow: hidden; border-radius: 12px; background: var(--plate); }
+.pcard__pic { position: relative; display: block; overflow: hidden; border-radius: 12px; background: var(--plate); }
+/* the loop sits over the cover and fades in once it's actually playing, so there's never a blank frame */
+.pcard__loop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.6s var(--ease), transform 0.8s var(--ease); pointer-events: none; }
+.pcard__loop.is-on { opacity: 1; }
+.pcard:hover .pcard__loop { transform: scale(1.03); }
 .pcard__pic img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; transition: transform 0.8s var(--ease); }
 .pcard:hover .pcard__pic img { transform: scale(1.03); }
 .pcard__body { display: flex; flex-direction: column; gap: 4px; padding-top: 14px; }
@@ -650,10 +656,13 @@ html.pop-open { overflow: hidden; }
 .cs__media--set img, .cs__media--set video { width: 100%; height: auto; border-radius: 12px; background: var(--plate); }
 .fig figcaption { margin-top: 6px; }
 /* phone screens: a matched pair, the same height, top-aligned */
-.cs__media.is-phone { grid-template-columns: repeat(var(--n), minmax(0, 210px)); justify-content: center; gap: clamp(20px, 7cqi, 64px); padding: clamp(28px, 6cqi, 52px) 20px clamp(22px, 4cqi, 36px); border-radius: 12px; background: var(--plate); align-items: start; }
-.cs__media.is-phone .fig { display: flex; flex-direction: column; align-items: center; }
-.cs__media.is-phone img { width: 100%; aspect-ratio: 1 / 2; object-fit: cover; object-position: top; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px rgba(244, 224, 229, 0.1), 0 18px 40px rgba(0, 0, 0, 0.45); }
-.cs__media.is-phone figcaption { margin-top: 14px; font: 400 12px/1 var(--mono); color: var(--mut); }
+/* the two phone screens: large, top-aligned, fading out at the bottom as if the page keeps scrolling,
+   each with its year and one line on what changed underneath */
+.cs__media.is-phone { grid-template-columns: repeat(var(--n), minmax(0, 250px)); justify-content: center; align-items: start; gap: clamp(24px, 8cqi, 80px); padding: clamp(32px, 6cqi, 56px) 24px clamp(26px, 4cqi, 40px); border-radius: 12px; background: var(--plate); }
+.cs__media.is-phone .fig { display: flex; flex-direction: column; }
+.cs__media.is-phone img { width: 100%; aspect-ratio: 1 / 2; object-fit: cover; object-position: top; border-radius: 22px 22px 0 0; background: #fff; -webkit-mask-image: linear-gradient(#000 84%, transparent); mask-image: linear-gradient(#000 84%, transparent); }
+.cs__media.is-phone figcaption { margin-top: 2px; font-size: 13px; line-height: 1.5; color: var(--mut); text-align: left; }
+.cs__media.is-phone figcaption .lbl { display: block; margin-bottom: 4px; font: 400 12px/1 var(--mono); color: var(--hi); }
 .cs__code { max-width: 760px; padding: 18px 20px; border-radius: 12px; background: var(--plate); }
 .cs__code pre { margin: 10px 0 0; overflow: auto; font: 12.5px/1.65 var(--mono); color: var(--ink); white-space: pre-wrap; }
 
@@ -703,13 +712,21 @@ html.pop-open { overflow: hidden; }
   .side__nav { margin-top: 0; }
   html:not(.menu-open) :is(.side__nav, .links) { display: none; }
   .side { position: relative; }
-  .menu-btn { display: inline-flex; align-items: center; position: absolute; top: max(16px, env(safe-area-inset-top)); right: var(--pad); min-height: 38px; padding: 8px 16px; border-radius: 999px; background: var(--tint); color: var(--ink); font-size: 14px; }
+  /* a small pink hamburger; open, its lines fold into an × */
+  .menu-btn { display: grid; place-content: center; gap: 4px; position: absolute; top: max(14px, env(safe-area-inset-top)); right: var(--pad); width: 42px; height: 42px; border-radius: 50%; background: rgba(227, 185, 196, 0.12); transition: background 0.3s; }
+  .menu-btn span { display: block; width: 18px; height: 2px; border-radius: 2px; background: #e3b9c4; transition: transform 0.4s var(--ease), opacity 0.2s; }
+  .menu-btn span:nth-child(2) { width: 12px; justify-self: end; }
   html.menu-open .side__nav { display: block; }
   html.menu-open .links { display: block; margin: 24px 0 4px; }
-  html.menu-open .menu-btn { background: var(--hi); color: var(--bg); }
+  html.menu-open .menu-btn { background: rgba(227, 185, 196, 0.2); }
+  html.menu-open .menu-btn span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  html.menu-open .menu-btn span:nth-child(2) { opacity: 0; }
+  html.menu-open .menu-btn span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
   .row { padding: 12px 0; }
-  .links__row { display: grid; grid-template-columns: repeat(2, max-content); justify-content: start; gap: 2px 28px; margin: 0 0 0 -8px; }
-  .link--icon { min-height: 40px; }
+  /* the five icons in one row, each with its name in small type underneath */
+  .links__row { display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 0; margin: 0 -6px; }
+  .link--icon { display: flex; flex-direction: column; align-items: center; gap: 5px; width: auto; min-width: 52px; height: auto; padding: 8px 4px; }
+  .links__row .link--icon .link__name { position: static; padding: 0; background: none; opacity: 1; transform: none; color: var(--mut); font-size: 10.5px; line-height: 1; }
   /* the hero fills the first screen: the sentence in the middle, the folders at its foot */
   .hero { min-height: calc(100svh - 160px); gap: 28px; }
   .hero__text { margin: auto 0; padding: 0; }
@@ -722,7 +739,10 @@ html.pop-open { overflow: hidden; }
   .hero.is-play .ab__sub { animation-duration: 0.5s; animation-delay: 0.2s; }
   .hero.is-play .dock { animation-duration: 0.6s; animation-delay: 0.25s; }
   .tab { min-height: 40px; }
-  .prop { grid-template-columns: 88px minmax(0, 1fr); }
+  /* phones: a skill's label sits above its tags, and a degree's date under it, instead of squeezing beside */
+  .prop { grid-template-columns: 1fr; gap: 6px; padding: 8px 0; }
+  .cs__facts .prop { grid-template-columns: 88px minmax(0, 1fr); gap: 12px; padding: 5px 0; }
+  .edu__item { flex-direction: column; gap: 4px; }
   .view--case .cs__pair { display: block; }
   .cs__h { margin-bottom: 8px; }
   .pg--email, .pg--linkedin, .pg--github { min-height: 0; }
