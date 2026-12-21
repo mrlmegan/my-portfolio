@@ -909,7 +909,7 @@ body { font-variant-emoji: text; }
 }
 
 /* the bow on my photo */
-.hero__bow { position: absolute; z-index: 3; top: 4%; right: 0; width: 28%; transform: rotate(16deg); filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.35)); pointer-events: none; }
+.hero__bow { position: absolute; z-index: 3; top: 5%; right: 2%; width: 38px; transform: rotate(12deg); filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4)); pointer-events: none; }
 .hero__me { container-type: inline-size; }
 .ex__row:has(> .ex__item:only-child) { justify-content: center; }
 .ex__item:only-child { flex: 0 1 auto; width: min(100%, calc(var(--ar) * 560px)); }
@@ -954,3 +954,14 @@ body { font-variant-emoji: text; }
 @keyframes kb-blink { 50% { opacity: 0; } }
 @keyframes kb-shake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
 @media (prefers-reduced-motion: reduce) { .kb__caret { animation: none; } .kb__bubble.is-full { animation: none; } }
+
+/* the about's night sky, behind everything on the page */
+#view-about { position: relative; }
+#view-about > .ab { position: relative; z-index: 1; }
+.sky { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+#view-about[data-mode="home"] .sky { display: none; }
+.sky .spr { position: absolute; opacity: var(--o); animation: sky-tw var(--t) ease-in-out infinite; }
+.sky__dust { position: absolute; width: 2px; height: 2px; background: #f4dbe4; opacity: var(--o); animation: sky-tw var(--t) ease-in-out infinite; }
+@keyframes sky-tw { 0%, 100% { opacity: var(--o); } 50% { opacity: calc(var(--o) * 0.25); } }
+@media (prefers-reduced-motion: reduce) { .sky .spr, .sky__dust { animation: none; } }
+#view-page { position: relative; isolation: isolate; }

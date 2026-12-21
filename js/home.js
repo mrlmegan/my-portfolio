@@ -34,7 +34,9 @@ export function renderHome() {
   // hearts and stars stay out of the way: any that would sit on words, pictures or the
   // folders' glass panel are hidden, and checked again when the layout changes
   let clearT;
-  const reclear = () => { clearTimeout(clearT); clearT = setTimeout(() => clearSprites($("#view-about")), 120); };
+  const reclear = () => { clearTimeout(clearT); clearT = setTimeout(() => { sky($("#view-about")); clearSprites($("#view-about")); }, 120); };
+  let lastH = 0;
+  new ResizeObserver(() => { const h = $("#view-about").scrollHeight; if (Math.abs(h - lastH) > 40) { lastH = h; reclear(); } }).observe($("#view-about .ab"));
   addEventListener("resize", reclear);
   document.fonts?.ready.then(reclear);
   reclear();
@@ -277,6 +279,7 @@ const ICON = {
 };
 // the pixel heart and star from my profile picture, drawn on a grid so they stay crisp at any size
 const PIX = {
+  sparkle: [".#.", "###", ".#."],
   heart: [".###.###.", "#########", "#########", ".#######.", "..#####..", "...###...", "....#...."],
   star: ["....#....", "...###...", "#########", "..#####..", "..##.##..", ".##...##.", ".#.....#."],
 };
@@ -287,22 +290,62 @@ const SPRINKLE = [
   ["heart", 78, 70, 22, 1.7], ["star", 16, 84, 14, 2.6], ["heart", 50, 2, 12, 0.9],
 ];
 // hides each sprite in root that overlaps something readable or the dock, with a little room
-const AVOID = "h1, h2, h3, p, li, dl, a, button, img, figure, video, canvas, .dock, .kb, .hero__ring, .pg--email > *";
+// words are measured line by line (not as whole blocks), so stars can sit in the gaps beside them
+const AVOID_TEXT = "h1, h2, h3, p, li, dt, dd, .pill, .tag";
+const AVOID = "button, img, video, .dock, .hero__ring, .kb__chat, .kb__foot, .pcard, .postcard, .badge__card, .badge__strap, .repo";
 function clearSprites(root) {
   if (!root) return;
   const sprs = $$(".spr", root);
   if (!sprs.length) return;
   sprs.forEach((s) => s.classList.remove("is-hid"));
-  const boxes = $$(AVOID, root).filter((el) => !el.closest(".hero__air, .more__spr, .pop__spr, .hero__spr") && el.offsetParent !== null)
-    .map((el) => el.getBoundingClientRect()).filter((r) => r.width && r.height);
+  const ok = (el) => !el.closest(".sky, .pop__spr, .hero__spr, .kk") && el.offsetParent !== null;
+  // what's actually on show: clipped by any ancestor that hides its overflow (a closed drawer)
+  const shown = (r, el) => {
+    for (let a = el.parentElement; a && a !== root.parentElement; a = a.parentElement) {
+      const cs = getComputedStyle(a);
+      if (cs.overflow === "visible" && cs.overflowY === "visible") continue;
+      const c = a.getBoundingClientRect();
+      r = new DOMRect(Math.max(r.left, c.left), Math.max(r.top, c.top), Math.min(r.right, c.right) - Math.max(r.left, c.left), Math.min(r.bottom, c.bottom) - Math.max(r.top, c.top));
+      if (r.width <= 0 || r.height <= 0) return null;
+    }
+    return r;
+  };
+  const boxes = $$(AVOID, root).filter(ok).map((el) => shown(el.getBoundingClientRect(), el)).filter(Boolean);
+  const range = document.createRange();
+  $$(AVOID_TEXT, root).filter(ok).forEach((el) => { range.selectNodeContents(el); boxes.push(...range.getClientRects()); });
+  const real = boxes.filter((r) => r.width && r.height);
   const pad = 10;
   sprs.forEach((s) => {
     if (s.closest(".hero__spr")) return; // the few around my photo are placed by hand
     const r = s.getBoundingClientRect();
     if (!r.width) return;
-    const hit = boxes.some((b) => r.right + pad > b.left && r.left - pad < b.right && r.bottom + pad > b.top && r.top - pad < b.bottom);
+    const hit = real.some((b) => r.right + pad > b.left && r.left - pad < b.right && r.bottom + pad > b.top && r.top - pad < b.bottom);
     s.classList.toggle("is-hid", hit);
   });
+}
+
+// the about's sky: a field of hearts, stars, sparkles and specks of dust across the whole page,
+// like looking up at night. the same sky every visit (seeded), denser the bigger the page,
+// each one twinkling on its own clock. hearts and stars that land on words are hidden
+function sky(view) {
+  if (!view) return;
+  let el = view.querySelector(":scope > .sky");
+  if (!el) { el = document.createElement("div"); el.className = "sky"; el.setAttribute("aria-hidden", "true"); view.prepend(el); }
+  if (view.dataset.mode !== "about") { el.innerHTML = ""; return; }
+  const w = view.clientWidth, h = view.scrollHeight;
+  let seed = 20261221;
+  const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const n = Math.round((w * h) / 8000), dust = Math.round((w * h) / 5000);
+  let html = "";
+  for (let i = 0; i < n; i++) {
+    const t = r(), k = t < 0.45 ? "sparkle" : t < 0.75 ? "star" : "heart";
+    const size = k === "sparkle" ? 5 + Math.round(r() * 4) : 7 + Math.round(r() * r() * 9);
+    html += `<i class="spr spr--${k}" style="left:${(r() * 98).toFixed(2)}%;top:${(r() * 99).toFixed(2)}%;width:${size}px;--o:${(0.25 + r() * 0.45).toFixed(2)};--t:${(3 + r() * 5).toFixed(1)}s;animation-delay:${(-r() * 8).toFixed(1)}s">${pix(k)}</i>`;
+  }
+  for (let i = 0; i < dust; i++) {
+    html += `<b class="sky__dust" style="left:${(r() * 100).toFixed(2)}%;top:${(r() * 100).toFixed(2)}%;--o:${(0.15 + r() * 0.4).toFixed(2)};--t:${(2 + r() * 6).toFixed(1)}s;animation-delay:${(-r() * 8).toFixed(1)}s${r() < 0.25 ? ";width:3px;height:3px" : ""}"></b>`;
+  }
+  el.innerHTML = html;
 }
 
 // the about's air: hearts and stars across the whole hero, further out and fainter
@@ -351,7 +394,6 @@ function about() {
     <div class="ab">
       <header class="hero">
         <div class="hero__glow" aria-hidden="true"></div>
-        ${sprinkle("hero__air", AIR)}
         <img class="hero__mark" src="assets/img/brand/script-outline.webp" alt="" aria-hidden="true" width="480" height="1642" decoding="async">
         <div class="hero__text hero__text--home">
           <h2 class="ab__hello">Hello, I'm <em>Megan</em>. <span class="ab__soft">Here's an assortment of things I've thought about a little too much:</span> ${hl("little-desk", "a planner that lives in a pixel room", ",")} ${hl("menkai", "a truck dealer's website", ",")}<span class="ab__soft"> and</span> <span class="hl hl--design">${tail("design work", `<span class="chips">${["aplus", "yearbook", "umass-design"].map((k) => `<a href="#${k}" data-hint="${k}" aria-label="${by(k).name}">${chip(k)}</a>`).join("")}</span>`)}</span> <span class="ab__soft nw">along the way.</span></h2>
@@ -360,7 +402,7 @@ function about() {
         <div class="hero__text hero__text--about">
           <figure class="hero__me">
             ${sprinkle("hero__spr", [["heart", -16, 6, 20, 0], ["star", 96, -4, 18, 1.2], ["heart", 104, 62, 14, 2.1], ["star", -12, 78, 14, 0.6], ["heart", 70, 104, 12, 1.7]])}
-            <span class="hero__ring"><img src="assets/img/about/me.jpg" alt="Megan Ulambayar" width="900" height="900" decoding="async"></span><svg class="hero__bow" viewBox="0 0 13 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="var(--pink)" d="M0 0h1v1h-1zM1 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1z"/><path fill="#d97ea6" d="M5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1z"/><path fill="#fbd7e5" d="M1 2h1v1h-1z"/></svg>
+            <span class="hero__ring"><img src="assets/img/about/me.jpg" alt="Megan Ulambayar" width="900" height="900" decoding="async"></span><svg class="hero__bow" viewBox="0 0 19 11" shape-rendering="crispEdges" aria-hidden="true"><path fill="#f6bdd1" d="M1 0h1v1h-1zM2 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM0 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM18 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM7 4h1v1h-1zM11 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM7 6h1v1h-1zM11 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM0 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM18 9h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1z"/><path fill="#fde6ef" d="M1 1h1v1h-1zM2 1h1v1h-1zM16 1h1v1h-1zM17 1h1v1h-1zM1 2h1v1h-1zM17 2h1v1h-1z"/><path fill="#e79bb9" d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM1 8h1v1h-1zM17 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1z"/><path fill="#efa6c2" d="M8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1z"/></svg>
           </figure>
           <div>
             <h2 class="ab__hello">Hello, I'm <em>Megan</em>. <span class="ab__soft">I write code like a designer, and design like someone who'll have to build it.</span></h2>
@@ -393,7 +435,6 @@ function about() {
 
       <!-- only on the about (#about): the rest of me, below the hero -->
       <div class="ab__more" id="more">
-        ${sprinkle("more__spr", [["star", 101.5, 3, 14, 0.4], ["heart", -5, 9, 11, 2.9], ["heart", -5.5, 27, 13, 1.4], ["star", 102, 19, 10, 3.4], ["star", -5, 45, 11, 0.9], ["heart", 101.5, 37, 12, 2.0], ["star", 102, 58, 12, 2.2], ["heart", -5.5, 66, 12, 3.1], ["star", -5, 83, 10, 1.2], ["heart", 101.5, 75, 11, 0.3], ["heart", 101.5, 91, 14, 0.8], ["star", 30, 99, 10, 2.6], ["heart", 70, 98, 9, 1.9]])}
         <section class="ab__sec ab__sec--pair">
           <h3 class="ab__h">A bit more</h3>
           <div>${ME.paragraphs.map((p, k) => `<p class="ab__p${k ? " sub" : ""}">${p}</p>`).join("")}</div>
@@ -615,7 +656,12 @@ function router() {
         const hero = views.case.querySelector(".cs__hero img, .ex img, .sb img");
         if (hero && card) hero.style.viewTransitionName = "lead";
       }
-      if (isPage) { views.page.innerHTML = page(slug); copyButtons(views.page); }
+      if (isPage) {
+        // the contact pages get the same hearts and stars as their pop-ups; the résumé stays plain
+        views.page.innerHTML = page(slug) + (slug === "resume" ? "" : sprinkle("pop__spr pop__spr--page", POP_SPR));
+        copyButtons(views.page);
+        requestAnimationFrame(() => clearSprites(views.page));
+      }
       for (const [k, el] of Object.entries(views)) el.hidden = k !== view;
       views.about.dataset.mode = key === "about" ? "about" : "home";
       window.__reclearSprites?.();
