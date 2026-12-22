@@ -145,6 +145,23 @@ html.side-open .side { opacity: 1; visibility: visible; transform: none; transit
 .who { align-self: flex-start; display: flex; align-items: center; gap: 10px; width: max-content; color: var(--hi); }
 .who__name { display: flex; flex-direction: column; align-items: flex-start; font-size: 18px; line-height: 1.15; font-weight: 500; letter-spacing: -0.01em; }
 .who__script { width: auto; height: 42px; opacity: 0.95; }
+/* pointed at, my name flips over, here and in the hero: each letter rolls up and away, one after
+   another, and its pink cursive self rolls in from below. .flip is the window they pass through */
+.who__row { white-space: nowrap; }
+.who .l { display: inline-block; line-height: 0; }
+.flip { position: relative; display: block; clip-path: inset(-0.6em -0.3em -0.54em); }
+.flip > span, .flip::after { display: block; transition: transform 0.55s var(--ease); transition-delay: calc(var(--j) * 22ms); }
+.flip::after { content: attr(data-c); position: absolute; left: 50%; top: 0; transform: translate(-50%, 1.35em); color: var(--pink); }
+/* the cursive is spaced differently: --dx sets each letter where it would sit in the written word */
+.who .flip { clip-path: inset(-0.56em -0.3em -0.59em); }
+.who .flip::after { top: 0.075em; margin-left: var(--dx); font-family: var(--serif); font-style: italic; font-weight: 450; font-size: 1.1em; }
+.who:focus-visible .flip > span { transform: translateY(-1.35em); }
+.who:focus-visible .flip::after { transform: translate(-50%, 0); }
+@media (hover: hover) {
+  :is(.who, .ab__hello .name):hover .flip > span { transform: translateY(-1.35em); }
+  :is(.who, .ab__hello .name):hover .flip::after { transform: translate(-50%, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .flip > span, .flip::after { transition: none; } }
 
 .side__nav { margin-top: auto; }
 .side__list { border-top: 1px solid var(--rule); }
@@ -292,15 +309,15 @@ html[data-view="about"] .stage { padding-bottom: 28px; }
 .hero.is-play .ab__sub { animation: w-in 0.9s var(--ease) both; animation-delay: 0.6s; }
 .hero.is-play .dock { animation: dock-in 1s var(--ease) both; animation-delay: 0.7s; }
 @keyframes w-in { from { opacity: 0; transform: translateY(0.4em); filter: blur(8px); } }
-/* my name: each letter written in, a beat apart, then a pink glow runs through it; hover runs
-   the glow again */
-.ab__hello .name { cursor: default; }
+/* my name: each letter written in, a beat apart, then a pink glow runs through it.
+   hover flips it (.flip) */
+/* it never breaks across lines, and a still area behind it holds the hover while the letters move */
+.ab__hello .name { position: relative; display: inline-block; white-space: nowrap; cursor: default; }
+.ab__hello .name::before { content: ""; position: absolute; inset: -0.55em -0.05em; }
 .ab__hello .name .l { display: inline-block; line-height: 0; }
 .hero.is-play .ab__hello .name .l { animation: name-write 0.8s var(--ease) both, name-glow 1.1s ease-in-out both; animation-delay: calc(var(--j) * 75ms + 80ms), calc(var(--j) * 70ms + 1.15s); }
-.ab__hello .name:hover .l { animation: name-glow 1s ease-in-out both, name-lift 0.6s var(--ease) both; animation-delay: calc(var(--j) * 60ms), calc(var(--j) * 45ms); }
 @keyframes name-write { from { opacity: 0; transform: translateY(0.25em) rotate(-8deg); filter: blur(6px); clip-path: inset(0 100% 0 0); } to { clip-path: inset(-0.5em -0.5em -0.5em -0.5em); } }
 @keyframes name-glow { 0%, 100% { color: var(--hi); text-shadow: none; } 45% { color: var(--pink); text-shadow: 0 0 0.35em rgba(238, 160, 196, 0.55); } }
-@keyframes name-lift { 50% { transform: translateY(-0.08em) rotate(-3deg); } }
 @keyframes w-pop { from { opacity: 0; transform: scale(0.4) rotate(-14deg); } }
 @keyframes dock-in { from { opacity: 0; transform: translateY(24px); } }
 /* the folders, in a small dock */
@@ -1083,7 +1100,7 @@ img[data-zoom] { cursor: zoom-in; }
 .row > span:first-child { transition: transform var(--t2) var(--ease); }
 @media (hover: hover) {
   :is(.pill, .nbtn, .repo, .cs__back, .ab__down):hover, :is(.link--icon, .rail__i, .side__fold):hover .i, .row:hover > span:first-child { transform: translateY(-2px); }
-  :is(.row, .pill:not(.pill--on), .nbtn, .cs__back, .ab__down, .who, .tab, .seg button):hover { color: var(--pink); }
+  :is(.row, .pill:not(.pill--on), .nbtn, .cs__back, .ab__down, .tab, .seg button):hover { color: var(--pink); }
   .hero__me:hover .hero__ring { transform: translateY(-3px); box-shadow: 0 0 0 5px var(--panel), 0 0 0 6.5px var(--pink), 0 28px 60px rgba(0, 0, 0, 0.5); }
   .hero__me:hover .hero__bow { animation: bow-wiggle 0.6s ease-in-out; }
 }

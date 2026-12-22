@@ -442,14 +442,14 @@ ${keyboard()}
 }
 
 // the opening sentence arrives word by word; its pictures pop in as they come. my name is
-// written in letter by letter instead, then a pink glow runs through it (again on hover)
+// written in letter by letter instead, then a pink glow runs through it. on hover its letters flip over
 function splitWords(root) {
   let i = 0;
   const name = root.querySelector("em");
   if (name) {
     name.classList.add("name");
     name.setAttribute("aria-label", name.textContent);
-    name.innerHTML = [...name.textContent].map((c, j) => `<span class="l" aria-hidden="true" style="--j:${j}">${c}</span>`).join("");
+    name.innerHTML = [...name.textContent].map((c, j) => `<span class="l" aria-hidden="true" style="--j:${j}"><span class="flip" data-c="${c}"><span>${c}</span></span></span>`).join("");
     i += 1;
   }
   const walk = (node) => {
