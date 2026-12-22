@@ -12,8 +12,8 @@
 //   in the hero, pointing at a project lights the room in its colour and shows a small preview.
 import { VISIBLE } from "./data.js";
 import { ME, SITE, PAGES, RESUME } from "./site.js";
-import { renderCase } from "./case.js";
-import { roll } from "./roll.js";
+import { renderCase, foldParts } from "./case.js";
+import { MARKS } from "./nav.js";
 import { keyboard, initKeyboard } from "./keyboard.js";
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -25,7 +25,7 @@ const PAGE_KEYS = ["email", "linkedin", "github", "resume"];
 
 export function renderHome() {
   const row = (w) => `
-    <li><a class="row" href="#${w.slug}" data-slug="${w.slug}"><span data-roll>${w.name}</span><span class="row__year">${year(w.year)}</span></a></li>`;
+    <li><a class="row" href="#${w.slug}" data-slug="${w.slug}"><span>${w.name}</span><span class="row__year">${year(w.year)}</span></a></li>`;
   $("#index-list").innerHTML = VISIBLE.filter((w) => w.kind === "dev").map(row).join("");
   $("#design-list").innerHTML = VISIBLE.filter((w) => w.kind === "design").map(row).join("");
   $("#view-about").innerHTML = about();
@@ -41,7 +41,7 @@ export function renderHome() {
   document.fonts?.ready.then(reclear);
   reclear();
   window.__reclearSprites = reclear;
-  peeks();
+  glows();
   // pointing at a project in the about's opening sentence lights its row in the index
   $$("#view-about [data-hint]").forEach((a) => {
     const r = $(`.row[data-slug="${a.dataset.hint}"]`);
@@ -87,13 +87,15 @@ export function renderHome() {
     document.querySelectorAll("#view-about .pcard").forEach((card) => {
       const v = card.querySelector(".pcard__loop");
       if (!v) return;
-      let off;
-      const play = () => {
-        clearTimeout(off);
+      let off, wait;
+      const start = () => {
         if (!v.src) v.src = v.dataset.src;
-        v.play().then(() => v.classList.add("is-on")).catch(() => {});
+        v.play().then(() => { if (card.matches(":hover, :focus")) v.classList.add("is-on"); else v.pause(); }).catch(() => {});
       };
+      // a short pause first, so sweeping across the cards doesn't set them all off
+      const play = () => { clearTimeout(off); clearTimeout(wait); wait = setTimeout(start, 140); };
       const stop = () => {
+        clearTimeout(wait);
         v.classList.remove("is-on");
         off = setTimeout(() => { v.pause(); v.currentTime = 0; }, 600);
       };
@@ -135,83 +137,19 @@ export function renderHome() {
 let setProjects = () => {};
 let placeMark = () => {};
 
-// ---- pointing at a project in the hero: the room takes on its colour, and one small card shows
-// what it is, set just above the picture in the line (below it when there's no room above).
-// the card floats over the sentence, so nothing moves. pointer screens only; on touch the
-// links simply open the project
-const PEEK = {
-  "little-desk": { glow: "#ffb35c", video: "assets/img/little-desk/demo.mp4", poster: "assets/img/little-desk/demo.jpg", cap: "live · out on itch.io · windows" },
-  menkai: { glow: "#e5342b", img: "assets/img/menkai/redesign-home.jpg", cap: "2026 redesign", stat: "140 MB →︎ 3.7 MB" },
-};
-const DESIGN_GLOW = "#9b7fd4";
-function peeks() {
+// ---- pointing at a project in the hero: the room takes on its colour, while its little object
+// grows out of its place in the line (that part is css: .chip)
+const GLOW = { "little-desk": "#ffb35c", menkai: "#e5342b" };
+function glows() {
   const hero = $("#view-about .hero");
-  if (!hero || !matchMedia("(hover: hover) and (pointer: fine) and (min-width: 801px)").matches) return;
-  const card = document.createElement("div");
-  card.className = "peek";
-  card.setAttribute("aria-hidden", "true");
-  card.innerHTML = `<div class="peek__pic"><video muted loop playsinline preload="none" hidden></video><img alt="" decoding="async" hidden><span class="peek__trio" hidden></span></div><p class="peek__cap"><span class="peek__txt"></span><span class="peek__stat" hidden></span></p>`;
-  hero.append(card);
-  const vid = $("video", card), pic = $("img", card), trio = $(".peek__trio", card), txt = $(".peek__txt", card), stat = $(".peek__stat", card);
-  const design = VISIBLE.filter((w) => w.kind === "design");
-  // "design work" itself: its three pieces side by side
-  trio.innerHTML = design.map((w) => `<img src="${w.thumb || w.cover.src}" alt="" decoding="async" loading="lazy">`).join("");
-  let cur = null, off;
-  const place = (el) => {
-    const h = hero.getBoundingClientRect(), r = el.getBoundingClientRect(), cw = card.offsetWidth, ch = card.offsetHeight;
-    const left = Math.min(Math.max(r.left + r.width / 2 - cw / 2 - h.left, 0), h.width - cw);
-    // above the whole sentence if there's room (it covers nothing there), else just above the
-    // picture, over the dimmed words, else below it
-    // (it may rise into the panel's top margin, up to 16px from its edge)
-    const min = $("#stage").getBoundingClientRect().top + 16 - h.top;
-    const t = $(".ab__hello", hero).getBoundingClientRect().top - h.top - ch - 16;
-    const above = r.top - h.top - ch - 14;
-    card.style.left = `${Math.round(left)}px`;
-    card.style.top = `${Math.round(t >= min ? t : above >= min ? above : r.bottom - h.top + 14)}px`;
-  };
-  const show = (slug, el) => {
-    clearTimeout(off);
-    const w = VISIBLE.find((x) => x.slug === slug);
-    if (!w && slug !== "design") return;
-    const p = slug === "design" ? { trio: true, cap: `three design projects · ${design.length ? "2023–26" : ""}` }
-      : PEEK[slug] || { img: w.thumb || w.cover.src, cap: `${w.name} · ${year(w.year)}` };
-    hero.style.setProperty("--glow", p.glow || (slug === "design" || w.kind === "design" ? DESIGN_GLOW : w.theme?.accent) || "#e8c3cd");
-    hero.classList.add("is-glow");
-    if (cur !== slug) {
-      cur = slug;
-      trio.hidden = !p.trio;
-      if (p.video) {
-        if (vid.getAttribute("src") !== p.video) { vid.poster = p.poster; vid.src = p.video; }
-        vid.hidden = false; pic.hidden = true;
-      } else if (p.trio) {
-        vid.pause(); vid.hidden = true; pic.hidden = true;
-      } else {
-        vid.pause(); vid.hidden = true; pic.src = p.img; pic.hidden = false;
-      }
-      txt.textContent = p.cap;
-      stat.textContent = p.stat || "";
-      stat.hidden = !p.stat;
-    }
-    if (p.video && !reduce) vid.play().catch(() => {});
-    const was = card.classList.contains("is-on");
-    place(el);
-    if (!was) { void card.offsetWidth; card.classList.add("is-on"); }
-  };
-  const hide = () => { hero.classList.remove("is-glow"); card.classList.remove("is-on"); vid.pause(); };
-  // leaving one of the three pictures but staying on "design work" goes back to the three
-  const dw = $(".hl--design", hero), dwOn = () => show("design", $(".chips", dw) || dw);
-  const settle = () => (dw?.matches(":hover") ? dwOn() : hide());
-  if (dw) {
-    dw.addEventListener("pointerenter", dwOn);
-    dw.addEventListener("pointerleave", () => { clearTimeout(off); off = setTimeout(settle, 90); });
-  }
-  $$("a[data-hint]", hero).forEach((a) => {
-    const on = () => show(a.dataset.hint, $(".chip", a) || a);
-    const out = () => { clearTimeout(off); off = setTimeout(settle, 90); };
-    a.addEventListener("pointerenter", on);
-    a.addEventListener("pointerleave", out);
-    a.addEventListener("focus", on);
-    a.addEventListener("blur", out);
+  if (!hero) return;
+  $$("a[data-hint], .hl--design", hero).forEach((el) => {
+    const on = () => { hero.style.setProperty("--glow", GLOW[el.dataset.hint] || "#9b7fd4"); hero.classList.add("is-glow"); };
+    const out = () => { if (!hero.querySelector("a[data-hint]:hover, .hl--design:hover")) hero.classList.remove("is-glow"); };
+    el.addEventListener("pointerenter", on);
+    el.addEventListener("pointerleave", out);
+    el.addEventListener("focus", on);
+    el.addEventListener("blur", out);
   });
 }
 
@@ -282,21 +220,12 @@ const ICON = {
   design: `<path d="M3 13 L4 9.5 L11 2.5 L13.5 5 L6.5 12 Z M9.5 4 L12 6.5"/>`,
   media: `<path d="M2 4 L14 4 L14 12 L2 12 Z M6.5 6.2 L10.2 8 L6.5 9.8 Z"/>`,
   tools: `<path d="M10 2.5 C12 2 14 4 13.5 6 C13 7.6 11.2 8.2 9.8 7.6 L4.5 13 C3.8 13.7 2.8 13.2 3 12.3 L8.4 6.2 C7.8 4.8 8.4 3 10 2.5 Z"/>`,
-  folder: `<path d="M2 4.5 C2 3.8 2.5 3.4 3.2 3.4 H6.2 L7.6 4.9 H12.8 C13.5 4.9 14 5.4 14 6.1 V11.8 C14 12.5 13.5 13 12.8 13 H3.2 C2.5 13 2 12.5 2 11.8 Z"/>`,
-  page: `<path d="M4 2 H10 L13 5 V14 H4 Z M10 2 V5 H13 M6 8 H11 M6 10.5 H10"/>`,
-  wave: `<path d="M3 9 C4 6 6 5 7 7 C7.6 4.5 9.6 4 10.4 6.4 C11.4 4.8 13.6 5.6 13 8 C12.6 10.8 10 13 7.6 13 C5 13 3.4 11.4 3 9 Z"/>`,
-  spark: `<path d="M8 2 L9.2 6.8 L14 8 L9.2 9.2 L8 14 L6.8 9.2 L2 8 L6.8 6.8 Z"/>`,
-  mail: `<path d="M2 4 H14 V12 H2 Z M2 4.5 L8 9 L14 4.5"/>`,
-  arrow: `<path d="M5 11 L11 5 M6 5 H11 V10"/>`,
-  grid: `<path d="M3 3 H7 V7 H3 Z M9 3 H13 V7 H9 Z M3 9 H7 V13 H3 Z M9 9 H13 V13 H9 Z"/>`,
-  linkedin: `<path d="M3 3 H13 V13 H3 Z M5.5 7.5 V11 M5.5 5.2 V5.4 M8 11 V7.5 M8 9 C8 7.6 10.5 7 10.5 9 V11"/>`,
-  github: `<path d="M6.3 13.2 V11.3 C4.4 11.8 4 10.6 3.5 10.2 M9.7 13.2 V11.2 C9.7 10.5 9.5 10.1 9.2 9.9 C10.9 9.7 12.3 9 12.3 6.9 C12.3 6.2 12 5.6 11.6 5.2 C11.8 4.6 11.7 4 11.5 3.5 C11 3.5 10.4 3.8 10 4.1 A6.2 6.2 0 0 0 6 4.1 C5.6 3.8 5 3.5 4.5 3.5 C4.3 4 4.2 4.6 4.4 5.2 C4 5.6 3.7 6.2 3.7 6.9 C3.7 9 5.1 9.7 6.8 9.9 C6.5 10.1 6.3 10.5 6.3 11.2"/>`,
 };
 // the pixel heart and star from my profile picture, drawn on a grid so they stay crisp at any size
 const PIX = {
   sparkle: [".#.", "###", ".#."],
   heart: [".###.###.", "#########", "#########", ".#######.", "..#####..", "...###...", "....#...."],
-  star: ["....#....", "...###...", "#########", "..#####..", "..##.##..", ".##...##.", ".#.....#."],
+  star: [".....#.....", ".....#.....", "....###....", "....###....", "###########", ".#########.", "..#######..", "...#####...", "..#######..", "..###.###..", ".##.....##."],
 };
 const pix = (k) => { const g = PIX[k]; return `<svg viewBox="0 0 ${g[0].length} ${g.length}" shape-rendering="crispEdges" aria-hidden="true"><path d="${g.flatMap((r, y) => [...r].map((c, x) => (c === "#" ? `M${x} ${y}h1v1h-1z` : ""))).join("")}"/></svg>`; };
 // where they float: x and y in % of the box, size in px, delay in s
@@ -329,13 +258,15 @@ function clearSprites(root) {
   const range = document.createRange(), words = [];
   $$(AVOID_TEXT, root).filter(ok).forEach((el) => { range.selectNodeContents(el); words.push(...range.getClientRects()); });
   boxes.push(...words);
+  // the stitched line over each section
+  $$(".ab__sec--pair", root).filter(ok).forEach((el) => { const r = el.getBoundingClientRect(); boxes.push(new DOMRect(r.left, r.top, r.width, 16)); });
   // specks only need to miss the words, where they'd read as stray punctuation
   $$(".sky__dust", root).forEach((d) => {
     const r = d.getBoundingClientRect();
     d.classList.toggle("is-hid", words.some((b) => r.right + 4 > b.left && r.left - 4 < b.right && r.bottom + 2 > b.top && r.top - 2 < b.bottom));
   });
   const real = boxes.filter((r) => r.width && r.height);
-  const pad = 10;
+  const pad = 14;
   sprs.forEach((s) => {
     if (s.closest(".hero__spr")) return; // the few around my photo are placed by hand
     const r = s.getBoundingClientRect();
@@ -363,6 +294,7 @@ function sky(view) {
   const rel = (el) => { const b = el?.getBoundingClientRect(); return b && b.width ? { l: b.left - vr.left, t: b.top - vr.top, r: b.right - vr.left, b: b.bottom - vr.top } : null; };
   const me = rel(view.querySelector(".hero__me")), hl = rel(view.querySelector(".hero__text--about .ab__hello")), hero = rel(view.querySelector(".hero"));
   const cx = me ? (me.l + me.r) / 2 : w * 0.75, cy = me ? (me.t + me.b) / 2 : 300, R = Math.max(160, w * 0.3);
+  const kb = rel(view.querySelector(".ab__sec--kb"));
   let html = "";
   for (let i = 0; i < n; i++) {
     const t = r(), k = t < 0.45 ? "sparkle" : t < 0.75 ? "star" : "heart";
@@ -377,7 +309,12 @@ function sky(view) {
         o *= Math.min(1, Math.hypot(dx, dy) / 140);
         if (o < 0.08) continue;
       }
-    } else if (keep > 0.55) continue;
+    } else {
+      // full round the keyboard, only a few behind the reading
+      const by = kb && py > kb.t - 40 && py < kb.b + 20;
+      if (keep > (by ? 0.55 : 0.16)) continue;
+      if (!by) o *= 0.75;
+    }
     html += `<i class="spr spr--${k}" style="left:${(x * 100).toFixed(2)}%;top:${(y * 100).toFixed(2)}%;width:${size}px;--o:${o.toFixed(2)};--t:${(3 + r() * 5).toFixed(1)}s;animation-delay:${(-r() * 8).toFixed(1)}s">${pix(k)}</i>`;
   }
   for (let i = 0; i < dust; i++) {
@@ -386,16 +323,19 @@ function sky(view) {
   el.innerHTML = html;
 }
 
+const HOME_SPR = [
+  ["heart", 3, 9, 16, 0], ["sparkle", 21, 17, 9, 1.4], ["star", 47, 6, 13, 2.3], ["sparkle", 72, 14, 11, 0.8], ["heart", 83, 24, 11, 2.9],
+  ["star", 6, 88, 14, 1.1], ["heart", 24, 95, 11, 2.0], ["sparkle", 30, 83, 8, 0.3], ["sparkle", 69, 86, 10, 1.8], ["heart", 78, 93, 15, 0.6], ["star", 84, 74, 11, 2.5],
+];
 const POP_SPR = [
   ["heart", 4, 6, 16, 0], ["star", 90, 4, 14, 1.3], ["star", 2, 46, 11, 2.2], ["heart", 95, 38, 12, 0.7],
   ["star", 8, 88, 13, 1.8], ["heart", 88, 84, 15, 2.6], ["heart", 48, 2, 9, 3.1], ["star", 56, 95, 10, 0.4],
 ];
 const sprinkle = (cls, list = SPRINKLE) => `<div class="${cls}" aria-hidden="true">${list.map(([k, x, y, s, d]) => `<i class="spr spr--${k}" style="--x:${x}%;--y:${y}%;--s:${s}px;--d:${d}s">${pix(k)}</i>`).join("")}</div>`;
-// a folder: its back, a sheet of paper, and a front that tips open on hover
+// a folder: its back, a sheet of paper, and a front that tips open on hover. the three parts are
+// small pictures of a real 3D model
 const folder = (g) => `<svg class="fold__svg" viewBox="0 0 72 60" aria-hidden="true">
-  <path class="fold__back" d="M6 12 A5 5 0 0 1 11 7 H26.5 A4 4 0 0 1 29.4 8.2 L33 12 H61 A5 5 0 0 1 66 17 V50 A5 5 0 0 1 61 55 H11 A5 5 0 0 1 6 50 Z"/>
-  <rect class="fold__paper" x="12" y="14" width="48" height="30" rx="2.5"/>
-  <g class="fold__front"><path d="M6 24 A5 5 0 0 1 11 19 H61 A5 5 0 0 1 66 24 V50 A5 5 0 0 1 61 55 H11 A5 5 0 0 1 6 50 Z"/><path class="fold__shine" d="M11 20.2 H61"/><g class="fold__glyph" transform="translate(28 29)">${ICON[g]}</g></g>
+  ${foldParts}<g class="fold__glyph" transform="translate(27.5 28.5) scale(0.72)">${MARKS[g]}</g></g>
 </svg>`;
 const icon = (k, cls = "i") => `<svg class="${cls}" viewBox="0 0 16 16" aria-hidden="true">${ICON[k]}</svg>`;
 
@@ -405,16 +345,20 @@ const icon = (k, cls = "i") => `<svg class="${cls}" viewBox="0 0 16 16" aria-hid
 function about() {
   const skills = RESUME.skills.map(([k, v]) => ({ key: k.toLowerCase(), label: k, items: v.split(/,\s*/) }));
   const by = (slug) => VISIBLE.find((w) => w.slug === slug);
-  const chip = (slug) => { const w = by(slug); return w ? `<img class="chip" src="${(w.thumb || w.cover.src).replace("/thumbs/", "/thumbs/chip/")}" alt="" width="192" height="144" decoding="async">` : ""; };
+  // the same 3D objects as the projects below, cut out to sit in the line
+  const CUT = { "little-desk": 424, menkai: 654, aplus: 355, yearbook: 310, "umass-design": 355 };
+  const chip = (slug) => `<img class="chip" src="assets/img/thumbs/cut/${slug}.webp" alt="" width="${CUT[slug]}" height="440" decoding="async">`;
   // the last word stays on the same line as its picture
   const tail = (words, pic) => { const i = words.lastIndexOf(" "); return `${words.slice(0, i + 1)}<span class="nw">${words.slice(i + 1)}${pic}</span>`; };
   // a phrase that opens its project; a comma after it rides with its picture, so it never starts a line
   const hl = (slug, words, p = "") => `<a class="hl" href="#${slug}" data-hint="${slug}">${tail(words, chip(slug) + (p ? `<span class="hl__p">${p}</span>` : ""))}</a>`;
+  // a project is a 3D scene standing straight on the page, its name underneath. the scenes are one
+  // set; pointing at one starts it moving from the very frame you were looking at
   const card = (w, k) => `
             <a class="pcard${k === 0 ? " pcard--feature" : ""}" href="#${w.slug}" data-card="${w.slug}" style="--i:${k}">
-              <span class="pcard__pic"><img src="assets/video/cards/${w.slug}.jpg" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="pcard__loop" data-src="assets/video/cards/${w.slug}.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></span>
+              <span class="pcard__pic"><img src="assets/video/cards/${w.slug}.jpg" alt="" width="${k ? 1200 : 1600}" height="${k ? 900 : 800}" loading="lazy" decoding="async"><video class="pcard__loop" data-src="assets/video/cards/${w.slug}.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></span>
               <span class="pcard__body">
-                <span class="pcard__name"><span class="pcard__title" data-roll>${w.name}</span><span class="row__year">${year(w.year)}</span></span>
+                <span class="pcard__name"><span class="pcard__title">${w.name}</span><span class="row__year">${year(w.year)}</span></span>
                 <span class="pcard__line">${w.line}</span>
               </span>
             </a>`;
@@ -440,16 +384,17 @@ function about() {
             <a class="ab__down" href="#more">Keep scrolling <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3 V12.5 M4 9 L8 13 L12 9"/></svg></a>
           </div>
         </div>
+        ${sprinkle("hero__px", HOME_SPR)}
         <nav class="dock dock--home" aria-label="Open">
           <button class="fold" type="button" id="fold-projects" aria-expanded="false" aria-controls="projects"><span class="fold__ico">${folder("grid")}<span class="fold__count" aria-label="${VISIBLE.length} projects">${VISIBLE.length}</span></span><span class="fold__name">Projects</span></button>
-          <a class="fold" href="#resume" data-pop="resume" aria-haspopup="dialog">${folder("page")}<span class="fold__name">Résumé</span></a>
-          <a class="fold" href="#email" data-pop="email" aria-haspopup="dialog">${folder("mail")}<span class="fold__name">Say hi</span></a>
+          <a class="fold" href="#resume" data-pop="resume" aria-haspopup="dialog">${folder("resume")}<span class="fold__name">Résumé</span></a>
+          <a class="fold" href="#email" data-pop="email" aria-haspopup="dialog">${folder("email")}<span class="fold__name">Say hi</span></a>
         </nav>
         <nav class="dock dock--about" aria-label="Find me">
-          <a class="fold" href="#email" data-pop="email" aria-haspopup="dialog">${folder("mail")}<span class="fold__name">Email</span></a>
+          <a class="fold" href="#email" data-pop="email" aria-haspopup="dialog">${folder("email")}<span class="fold__name">Email</span></a>
           <a class="fold" href="#linkedin" data-pop="linkedin" aria-haspopup="dialog">${folder("linkedin")}<span class="fold__name">LinkedIn</span></a>
           <a class="fold" href="#github" data-pop="github" aria-haspopup="dialog">${folder("github")}<span class="fold__name">GitHub</span></a>
-          <a class="fold" href="#resume" data-pop="resume" aria-haspopup="dialog">${folder("page")}<span class="fold__name">Résumé</span></a>
+          <a class="fold" href="#resume" data-pop="resume" aria-haspopup="dialog">${folder("resume")}<span class="fold__name">Résumé</span></a>
         </nav>
       </header>
 
@@ -489,7 +434,7 @@ ${keyboard()}
         <nav class="nextp" aria-label="Where next">
           <div class="dock dock--end">
             <a class="fold" href="#projects">${folder("grid")}<span class="fold__name">Projects</span></a>
-            <a class="fold" href="#email" data-pop="email" aria-haspopup="dialog">${folder("mail")}<span class="fold__name">Say hi</span></a>
+            <a class="fold" href="#email" data-pop="email" aria-haspopup="dialog">${folder("email")}<span class="fold__name">Say hi</span></a>
           </div>
         </nav>
       </div>
@@ -601,7 +546,7 @@ function resume() {
   return `
     <div class="pg pg--resume">
       <div class="cv__head">
-        <p class="pg__line">${r.line}</p>
+        <div><h1 class="cs__title">Résumé</h1><p class="pg__line">${r.line}</p></div>
         <a class="pill pill--on" href="${r.pdf}" ${EXT}>PDF <span aria-hidden="true">↗︎</span></a>
       </div>
 ${[["Experience", r.experience], ["Projects", r.projects]].map(([h, list]) => `
@@ -640,6 +585,48 @@ function copyButtons(root) {
   }));
 }
 
+// ---- the zoom: each scene holds the very picture its project opens with (the computer's screen,
+// the browser window, the front post, the book's cover, the notebook). FOCUS says where, in % of the
+// scene: left, top, width, height
+const FOCUS = {
+  "little-desk": [32.45, 16.2, 34.43, 45.55],
+  "menkai": [10.83, 18.36, 67.31, 57.03],
+  "aplus": [31.22, 20.39, 37.47, 62.17],
+  "yearbook": [21.69, 16.92, 32.44, 64.99],
+  "umass-design": [31.22, 20.39, 37.47, 62.17],
+};
+// the picture a project opens with
+const lead = (root) => root.querySelector(".cs__hero--cmp .cmp__frame, .cs__hero img, .stack__card img, .sb__cover img");
+// where a scene is, and where its picture is inside it (the scene may be cropped to fill its box)
+function sceneBox(el, slug) {
+  const box = el.getBoundingClientRect(), i = el.querySelector("img"), [l, t, fw, fh] = FOCUS[slug];
+  const iw = +i.getAttribute("width"), ih = +i.getAttribute("height"), k = Math.max(box.width / iw, box.height / ih);
+  const x0 = box.left + (box.width - iw * k) / 2, y0 = box.top + (box.height - ih * k) / 2;
+  const w = (iw * k * fw) / 100, h = (ih * k * fh) / 100;
+  return { box, cx: x0 + (iw * k * l) / 100 + w / 2, cy: y0 + (ih * k * t) / 100 + h / 2, w, h };
+}
+// a picture's own size, centre and tilt on the page
+function leadBox(el) {
+  const b = el.getBoundingClientRect();
+  let turn = 0;
+  for (let p = el; p && p.id !== "stage"; p = p.parentElement) { const c = getComputedStyle(p), m = c.transform; if (m !== "none") { const d = new DOMMatrix(m); turn += Math.atan2(d.b, d.a); } if (c.rotate !== "none") turn += (parseFloat(c.rotate) * Math.PI) / 180; }
+  return { cx: b.left + b.width / 2, cy: b.top + b.height / 2, w: el.offsetWidth, h: el.offsetHeight, turn };
+}
+// both move as one camera: the scene grows until its picture lies exactly on the page's, and the
+// page's picture grows out of that same spot
+function zoom(s, l, backwards) {
+  const k = l.w / s.w, opt = { duration: 950, easing: "cubic-bezier(0.62, 0, 0.18, 1)", fill: "both", direction: backwards ? "reverse" : "normal" };
+  const go = (part, frames, o) => document.documentElement.animate(frames, { ...opt, ...o, pseudoElement: `::view-transition-${part}` });
+  const at = (x, y, scale) => `translate(${x}px, ${y}px) scale(${scale})`;
+  go("group(scene)", { transform: [at(s.box.left, s.box.top, 1), at(l.cx - (s.cx - s.box.left) * k, l.cy - (s.cy - s.box.top) * k, k)] });
+  const pic = (cx, cy, turn, scale) => `translate(${cx}px, ${cy}px) rotate(${turn}rad) scale(${scale}) translate(${-l.w / 2}px, ${-l.h / 2}px)`;
+  go("group(lead)", { transform: [pic(s.cx, s.cy, 0, 1 / k), pic(l.cx, l.cy, l.turn, 1)] });
+  go("old(scene)", { opacity: [1, 1, 0, 0], offset: [0, 0.5, 0.86, 1] }, { easing: "linear" });
+  go("new(scene)", { opacity: [1, 1, 0, 0], offset: [0, 0.5, 0.86, 1] }, { easing: "linear" });
+  go("new(lead)", { opacity: [0, 0, 1, 1], offset: [0, 0.18, 0.5, 1] }, { easing: "linear" });
+  go("old(lead)", { opacity: [0, 0, 1, 1], offset: [0, 0.18, 0.5, 1] }, { easing: "linear" });
+}
+
 function router() {
   const stage = $("#stage");
   const views = { about: $("#view-about"), case: $("#view-case"), page: $("#view-page") };
@@ -668,19 +655,24 @@ function router() {
 
   // where you were among the projects, so coming back puts you there again
   let gallery = null, back = false;
+  // the browser's own scroll jump on "back" would come before the zoom out; a reload still keeps your place
+  history.scrollRestoration = "manual";
+  addEventListener("pagehide", () => { history.scrollRestoration = "auto"; });
+  addEventListener("pageshow", () => { history.scrollRestoration = "manual"; });
   window.navigation?.addEventListener("navigate", (e) => { back = e.navigationType === "traverse"; });
   const go = (hash, first) => {
     const slug = hash.replace(/^#/, "");
     const w = VISIBLE.find((v) => v.slug === slug);
     const isPage = PAGE_KEYS.includes(slug);
     const view = w ? "case" : isPage ? "page" : ["", "about", "projects"].includes(slug) ? "about" : null;
-    if (!view) return;                          // some other anchor (the skip link): leave the stage alone
+    if (!view) return first ? go("", true) : undefined; // an unknown link opens the home page; later on (the skip link) the stage is left alone
     const key = view === "about" ? (slug || "home") : slug;
     if (key === current) return;
     // leaving the landing with its projects open: remember the spot
     if (current === "home" || current === "projects") gallery = $("#view-about .ab").classList.contains("is-projects") && !first ? scrollY : null;
     const restore = view === "about" && key !== "about" && gallery !== null && (key === "projects" || back) ? gallery : null;
     back = false;
+    const was = current;
     current = key;
     // once the new view has settled: #projects opens the drawer
     const after = () => {
@@ -693,14 +685,10 @@ function router() {
       teardown = null;
       if (w) {
         teardown = renderCase(w, views.case);
-        roll(views.case);
-        // the picture the card handed over
-        const hero = views.case.querySelector(".cs__hero img, .ex img, .sb img");
-        if (hero && card) hero.style.viewTransitionName = "lead";
       }
       if (isPage) {
         // the contact pages get the same hearts and stars as their pop-ups; the résumé stays plain
-        views.page.innerHTML = `<h1 class="sr-only">${PAGES[slug]?.title || "Résumé"}</h1>` + page(slug) + (slug === "resume" ? "" : sprinkle("pop__spr pop__spr--page", POP_SPR));
+        views.page.innerHTML = (slug === "resume" ? "" : `<h1 class="sr-only">${PAGES[slug].title}</h1>`) + page(slug) + (slug === "resume" ? "" : sprinkle("pop__spr pop__spr--page", POP_SPR));
         copyButtons(views.page);
         requestAnimationFrame(() => clearSprites(views.page));
       }
@@ -715,7 +703,6 @@ function router() {
         setProjects(true, false);
         requestAnimationFrame(() => requestAnimationFrame(() => ab.classList.remove("is-instant")));
       } else if (key === "home" || key === "about") setProjects(false, false);
-      if (view !== "about") $$("#view-about .peek video").forEach((v) => v.pause());
       if (view === "about") playHero();
       document.documentElement.dataset.view = view;
       // whatever is open stays lit; clicking it again goes back to the about
@@ -736,19 +723,39 @@ function router() {
         stage.focus({ preventScroll: true });
       }
     };
-    // the stage slides its new view in where the browser can (it may skip it, e.g. in a
-    // hidden tab). a card that was just clicked hands its picture over to the project it opens
-    const card = w && fromCard?.dataset.card === slug ? fromCard.querySelector("img") : null;
+    // the stage slides its new view in where the browser can. opening a project from its scene
+    // goes through the scene instead, and coming back to the projects pulls out of it again
+    const from = view === "about" && restore !== null ? VISIBLE.find((v) => v.slug === was) : null;
+    const slugZ = w ? slug : from?.slug;
+    const scene = slugZ && FOCUS[slugZ] ? $(`#view-about [data-card="${slugZ}"] .pcard__pic`) : null;
+    const into = w && scene && fromCard?.dataset.card === slug;
+    const leadNow = from && scene ? lead(views.case) : null;
+    const out = leadNow && leadNow.getBoundingClientRect().bottom > 120;
     fromCard = null;
-    if (card) card.style.viewTransitionName = "lead";
     if (!first && !reduce && document.startViewTransition) {
-      const t = document.startViewTransition(() => { if (card) card.style.viewTransitionName = ""; swap(); });
-      t.ready.catch(() => {});
-      t.finished.catch(() => {}).finally(() => { views.case.querySelectorAll("img").forEach((i) => (i.style.viewTransitionName = "")); after(); });
+      let shot = null, name = null;
+      if (into) { shot = sceneBox(scene, slug); name = scene; scene.style.viewTransitionName = "scene"; }
+      if (out) { name = leadNow; leadNow.style.viewTransitionName = "lead"; }
+      const box = out ? leadBox(leadNow) : null;
+      let end = null, other = null;
+      const t = document.startViewTransition(() => {
+        if (name) name.style.viewTransitionName = "";
+        swap();
+        if (into && (other = lead(views.case))) { other.style.viewTransitionName = "lead"; end = { scene: shot, lead: leadBox(other) }; }
+        if (out) {
+          const s = sceneBox(scene, slugZ);
+          if (s.box.bottom > 0 && s.box.top < innerHeight) { other = scene; scene.style.viewTransitionName = "scene"; end = { scene: s, lead: box }; }
+        }
+        root.classList.toggle("vt-zoom", !!end);
+      });
+      t.ready.then(() => { if (end) zoom(end.scene, end.lead, !into); }).catch(() => {});
+      t.finished.catch(() => {}).finally(() => {
+        if (other) other.style.viewTransitionName = "";
+        root.classList.remove("vt-zoom");
+        after();
+      });
     } else {
-      if (card) card.style.viewTransitionName = "";
       swap();
-      views.case.querySelectorAll("img").forEach((i) => (i.style.viewTransitionName = ""));
       requestAnimationFrame(after);
     }
   };

@@ -2,7 +2,6 @@
 // project pages (menkai.html, ...) send you to their place on it (index.html#menkai)
 import { renderNav } from "./nav.js";
 import { initLightbox } from "./lightbox.js";
-import { roll } from "./roll.js";
 
 // vercel web analytics, loaded as vercel's plain script (a browser can't import the npm package
 // without a bundler, and that import stopped the whole page). vercel serves the script itself, so
@@ -23,7 +22,6 @@ if (document.body.dataset.page === "home") {
   renderHome();
 }
 
-roll();
 initLightbox();
 // everything is drawn: the prerender (tools/prerender.mjs) waits for this before it copies the page
 document.documentElement.classList.add("reveal-ready");

@@ -7,6 +7,7 @@
 //   beats, its numbers in a thin bar, and the pieces.
 // the page scrolls normally; nothing takes over the wheel. every project ends on a folder
 // holding the next one, like the folders under the hero.
+import { MARKS } from "./nav.js";
 import { tabs } from "./tabs.js";
 import { VISIBLE } from "./data.js";
 import { DIMS } from "./dims.js";
@@ -18,7 +19,10 @@ const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // a quiet way back to every project: the landing, with the projects folder open
-const back = `<a class="cs__back" href="#projects"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8 H3 M7 4 L3 8 L7 12"/></svg>All projects</a>`;
+// a folder's parts, small pictures of a real 3D model: the back, the sheet, then the front, whose
+// group is left open for whatever is drawn on it
+export const foldParts = `<image href="assets/img/folder-back.webp" width="72" height="60"/><image class="fold__paper" href="assets/img/folder-paper.webp" width="72" height="60"/><g class="fold__front"><image href="assets/img/folder-front.webp" width="72" height="60"/>`;
+const back = `<a class="cs__back" href="#projects"><svg class="cs__fold" viewBox="0 0 72 60" aria-hidden="true">${foldParts}</g></svg>All projects</a>`;
 
 // the facts, as notion-style rows: a small icon and a label, then the value
 const FICON = {
@@ -85,14 +89,8 @@ function head(w) {
 // the end of every project: the hero's dock, with two folders: the next project, and say hi
 // (which opens the same pop-up as the hero's)
 const FOLDER = (glyph) => `<svg class="fold__svg" viewBox="0 0 72 60" aria-hidden="true">
-  <path class="fold__back" d="M6 12 A5 5 0 0 1 11 7 H26.5 A4 4 0 0 1 29.4 8.2 L33 12 H61 A5 5 0 0 1 66 17 V50 A5 5 0 0 1 61 55 H11 A5 5 0 0 1 6 50 Z"/>
-  <rect class="fold__paper" x="12" y="14" width="48" height="30" rx="2.5"/>
-  <g class="fold__front"><path d="M6 24 A5 5 0 0 1 11 19 H61 A5 5 0 0 1 66 24 V50 A5 5 0 0 1 61 55 H11 A5 5 0 0 1 6 50 Z"/><path class="fold__shine" d="M11 20.2 H61"/><g class="fold__glyph" transform="translate(28 29)">${glyph}</g></g>
+  ${foldParts}<g class="fold__glyph" transform="translate(27.5 28.5) scale(0.72)">${MARKS[glyph]}</g></g>
 </svg>`;
-const GLYPH = {
-  next: `<path d="M3 8 H13 M9 4 L13 8 L9 12"/>`,
-  mail: `<path d="M2 4 H14 V12 H2 Z M2 4.5 L8 9 L14 4.5"/>`,
-};
 function next(w) {
   const i = VISIBLE.findIndex((x) => x.slug === w.slug);
   const n = VISIBLE[(i + 1) % VISIBLE.length];
@@ -100,8 +98,8 @@ function next(w) {
   return `
     <nav class="nextp" aria-label="Where next">
       <div class="dock dock--end">
-        <a class="fold" href="#${n.slug}" aria-label="Next project: ${attr(n.name)}">${FOLDER(GLYPH.next)}<span class="fold__name">${esc(n.name)}</span></a>
-        <a class="fold" href="#email" data-pop="email" aria-haspopup="dialog">${FOLDER(GLYPH.mail)}<span class="fold__name">Say hi</span></a>
+        <a class="fold" href="#${n.slug}" aria-label="Next project: ${attr(n.name)}">${FOLDER("next")}<span class="fold__name">${esc(n.name)}</span></a>
+        <a class="fold" href="#email" data-pop="email" aria-haspopup="dialog">${FOLDER("email")}<span class="fold__name">Say hi</span></a>
       </div>
     </nav>`;
 }

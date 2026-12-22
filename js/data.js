@@ -45,7 +45,6 @@ export const WORKS = [
     tags: ["Electron", "React", "Three.js", "TypeScript"],
     // the page says how long it really took
     timeline: "Built through November 2026, three versions in. Out in December.",
-    thumb: img("thumbs/little-desk.jpg"),
     cover: { src: img("little-desk/desk-night.png"), alt: "The little desk at night: an old computer, a lamp, a radio and a calendar in front of a window onto city lights" },
     status: "Out now on itch.io. Free, for Windows.",
     theme: { accent: "#ffb35c", variant: "desk" },
@@ -151,7 +150,6 @@ export const WORKS = [
     year: "2024 · 2026",
     client: "ООО «Мэнкай», Novosibirsk",
     tags: ["React 19", "Vite", "CSS Modules", "sharp"],
-    thumb: img("thumbs/menkai.jpg"),
     cover: { src: img("menkai/redesign-home.jpg"), alt: "Menkai redesign home page with a yellow mining dump truck" },
     status: "A concept: the 2024 site was live until 2026, and the redesign hasn't been deployed for the client.",
     links: [{ label: "Open the redesign", href: "https://mrlmegan.github.io/menkai-website-redesign/" }],
@@ -236,7 +234,6 @@ export const WORKS = [
     year: "2026",
     client: "A+ Gutter & Window Cleaning, Kamloops",
     tags: ["Canva", "CapCut", "Mailchimp", "Meta Business Suite"],
-    thumb: img("thumbs/aplus.jpg"),
     cover: { src: img("aplus/freeze-1.jpg"), alt: "Beat the freeze carousel cover with icicles hanging from a gutter" },
     theme: { accent: "#f2c94c", variant: "feed" },
     // the gallery, row by row. a list inside a row is a carousel: a stack you click through
@@ -317,7 +314,6 @@ export const WORKS = [
     role: "Yearbook editor-in-chief",
     year: "2023–25",
     tags: ["Canva", "Editorial design", "Team lead"],
-    thumb: img("thumbs/yearbook.jpg"),
     cover: { src: img("yearbook/cover.jpg"), alt: "ASU's 2024-2025 yearbook cover, a sticker collage" },
     theme: { accent: "#f2a93b", variant: "book" },
     scrapbook: true,
@@ -371,7 +367,6 @@ export const WORKS = [
     role: "Social media coordinator",
     year: "2026",
     tags: ["Figma", "Canva", "Mailchimp"],
-    thumb: img("thumbs/umass-design.jpg"),
     cover: { src: img("umass/blind-logo-instagram.jpg"), alt: "Blind Logo event Instagram post" },
     theme: { accent: "#9b7fd4", variant: "formats" },
     exhibit: [

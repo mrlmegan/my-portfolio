@@ -1,66 +1,120 @@
 // ---- the keyboard, in real 3D. loaded only when you scroll near it (three.js is the heavy part).
-// a black GMMK V2 65% case, a plate, a milky linear switch under every cap (banana-milk stems),
-// and soft, rounded white caps with black legends, lit like a product shot. it holds still;
-// caps sink when pressed. the page keeps the plain buttons underneath for
-// screen readers and the keyboard, and they press the same keys here
+// a black GMMK V2 65% case, sculpted white caps with their legends printed on, a pink backlight
+// showing in the gaps, and one pulled cap beside its milky linear switch. it holds still; caps
+// sink (and blush) when pressed. the page keeps the plain buttons underneath for screen readers
+// and the tab key, and they press the same keys here
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, MeshStandardMaterial, MeshPhysicalMaterial, MeshBasicMaterial,
-  BoxGeometry, PlaneGeometry, CanvasTexture, Vector2, Raycaster, AmbientLight, DirectionalLight,
-  PCFSoftShadowMap, SRGBColorSpace, ACESFilmicToneMapping, ShadowMaterial, PMREMGenerator, MathUtils,
-  RoundedBoxGeometry, RoomEnvironment,
+  BoxGeometry, PlaneGeometry, CylinderGeometry, ExtrudeGeometry, BufferGeometry, Float32BufferAttribute, Shape, Color,
+  CanvasTexture, Vector2, Raycaster, DirectionalLight, SRGBColorSpace, ACESFilmicToneMapping,
+  ShadowMaterial, PMREMGenerator, MathUtils, RoundedBoxGeometry,
 } from "../assets/vendor/three.min.js";
 
-const CASE_TOP = 0.5, CAP_H = 0.56, TRAVEL = 0.22;
-// each row's cap sits at its own height and lean, like a sculpted (cherry-ish) profile
-const ROW_TILT = [-0.12, -0.06, 0, 0.05, 0.09];
-const ROW_LIFT = [0.05, 0.02, 0, 0.01, 0.02];
+// one unit is one key wide (19mm). the plate is at 0
+const CAP_H = 0.5, CAP_Y = 0.2, TRAVEL = 0.19, DESK = -0.82;
+// each row leans and lifts a little, like a real sculpted set
+const ROW_TILT = [0.13, 0.07, 0, -0.05, -0.05];
+const ROW_LIFT = [0.09, 0.03, 0, 0.01, 0.02];
+const PINK = 0xee8fbc;
 
-// a rounded cap that narrows toward its top
+// a rounded rectangle, walked once round
+function outline(hx, hz, r, n = 7) {
+  const pts = [];
+  [[1, 1, 0], [-1, 1, 1], [-1, -1, 2], [1, -1, 3]].forEach(([sx, sz, q]) => {
+    for (let i = 0; i <= n; i++) {
+      const a = ((q + i / n) * Math.PI) / 2;
+      pts.push([sx * (hx - r) + Math.cos(a) * r, sz * (hz - r) + Math.sin(a) * r]);
+    }
+  });
+  return pts;
+}
+// a keycap: walls that lean in, a soft top edge, and a shallow dish for the fingertip
 const capGeos = new Map();
 function capGeo(w) {
   if (capGeos.has(w)) return capGeos.get(w);
-  const g = new RoundedBoxGeometry(w - 0.1, CAP_H, 0.9, 5, 0.2);
-  const p = g.attributes.position;
-  for (let i = 0; i < p.count; i++) {
-    const y = p.getY(i);
-    // narrower toward the top, and the top itself gently domed: soft, a little toy-like
-    if (y > 0) {
-      const t = y / (CAP_H / 2), k = 1 - 0.16 * t;
-      const x = p.getX(i) * (1 - (1 - k) * (0.88 / (w - 0.1))), z = p.getZ(i) * k;
-      p.setX(i, x); p.setZ(i, z);
-      if (t > 0.6) p.setY(i, y + 0.035 * (1 - (x / ((w - 0.1) / 2)) ** 2) * (1 - (z / 0.45) ** 2) * t);
-    }
+  const b = 0.1, rings = [];
+  const ring = (y, lean, inset, k = 1, top = false) => {
+    const hx = w / 2 - 0.035 - 0.115 * lean - inset, hz = 0.465 - 0.115 * lean - inset;
+    rings.push(outline(hx, hz, 0.1 + 0.07 * lean).map(([x, z]) => {
+      const px = x * k, pz = z * k;
+      const dish = top ? 0.05 * (1 - (px / hx) ** 2) * (1 - (pz / hz) ** 2) : 0;
+      return [px, y - dish, pz - 0.02 * lean];
+    }));
+  };
+  ring(0, 0, 0); ring(0.03, 0.05, 0); ring((CAP_H - b) * 0.6, 0.6, 0); ring(CAP_H - b, 1, 0);
+  for (let i = 1; i <= 6; i++) { const a = (i / 6) * (Math.PI / 2); ring(CAP_H - b + b * Math.sin(a), 1, b * 0.8 * (1 - Math.cos(a))); }
+  for (const k of [0.94, 0.8, 0.6, 0.4, 0.2, 0.001]) ring(CAP_H, 1, b * 0.8, k, true);
+  const pos = [], uv = [], idx = [], n = rings[0].length;
+  rings.flat().forEach(([x, y, z]) => { pos.push(x, y, z); uv.push(x / w + 0.5, 0.5 - z); });
+  for (let j = 0; j < rings.length - 1; j++) for (let i = 0; i < n; i++) {
+    const a = j * n + i, c = j * n + ((i + 1) % n), d = a + n, e = c + n;
+    idx.push(a, d, c, c, d, e);
   }
+  const g = new BufferGeometry();
+  g.setAttribute("position", new Float32BufferAttribute(pos, 3));
+  g.setAttribute("uv", new Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
   g.computeVertexNormals();
   capGeos.set(w, g);
   return g;
 }
 
-// the legend, drawn the way the page draws it: shifted symbol above, words small at the bottom
-function legend(lab, sh, w, arrowDir) {
-  const S = 160, c = document.createElement("canvas");
+// what's printed on a cap, drawn on the cap's own surface so it follows the dish
+const ARW = { up: 0, right: 90, down: 180, left: 270 };
+function print(lab, sh, w, aniso) {
+  const S = 192, c = document.createElement("canvas");
   c.width = Math.round(S * w);
   c.height = S;
   const x = c.getContext("2d");
-  x.fillStyle = "#1d1c1f";
-  x.textBaseline = "alphabetic";
-  const font = (px, wgt = 600) => `${wgt} ${px}px Geist, "Helvetica Neue", Arial, sans-serif`;
-  if (arrowDir != null) {
-    x.translate(c.width / 2, S / 2);
-    x.rotate((arrowDir * Math.PI) / 180);
-    x.beginPath(); x.moveTo(0, -24); x.lineTo(22, 16); x.lineTo(-22, 16); x.closePath(); x.fill();
+  x.fillStyle = "#fff";
+  x.fillRect(0, 0, c.width, S);
+  x.fillStyle = "#17161a";
+  const font = (px) => { x.font = `600 ${px}px Geist, "Helvetica Neue", Arial, sans-serif`; };
+  const L = 48;
+  if (lab in ARW) {
+    x.translate(c.width / 2, S / 2 - 4);
+    x.rotate((ARW[lab] * Math.PI) / 180);
+    x.beginPath(); x.moveTo(0, -17); x.lineTo(17, 13); x.lineTo(-17, 13); x.closePath(); x.fill();
+  } else if (lab === "heart") {
+    x.fillStyle = "#e58bb4";
+    const px = 11, rows = ["0110110", "1111111", "1111111", "0111110", "0011100", "0001000"];
+    rows.forEach((r, j) => [...r].forEach((v, i) => { if (v === "1") x.fillRect(S / 2 - 38.5 + i * px, S / 2 - 37 + j * px, px + 0.5, px + 0.5); }));
   } else if (sh) {
-    x.font = font(50); x.globalAlpha = 0.7; x.fillText(sh, 26, 66);
-    x.font = font(58); x.globalAlpha = 1; x.fillText(lab, 26, 132);
+    font(42); x.fillText(sh, L, 82); x.fillText(lab, L, 134);
   } else if (lab.length > 1) {
-    x.font = font(40); x.fillText(lab, 24, S - 30);
+    font(33); x.fillText(lab, L - 3, 82);
   } else if (lab) {
-    x.font = font(70); x.fillText(lab, 26, 86);
+    font(58); x.fillText(lab, L, 92);
   }
   const t = new CanvasTexture(c);
   t.colorSpace = SRGBColorSpace;
-  t.anisotropy = 4;
+  t.anisotropy = aniso;
   return t;
+}
+
+const roundRect = (w, h, r) => {
+  const s = new Shape(), x = w / 2, y = h / 2;
+  s.moveTo(-x + r, -y); s.lineTo(x - r, -y); s.absarc(x - r, -y + r, r, -Math.PI / 2, 0);
+  s.lineTo(x, y - r); s.absarc(x - r, y - r, r, 0, Math.PI / 2);
+  s.lineTo(-x + r, y); s.absarc(-x + r, y - r, r, Math.PI / 2, Math.PI);
+  s.lineTo(-x, -y + r); s.absarc(-x + r, -y + r, r, Math.PI, Math.PI * 1.5);
+  return s;
+};
+
+// the studio: a dark room with softboxes, which is what the case and caps reflect
+function studio() {
+  const s = new Scene();
+  const box = (w, h, d, x, y, z, hex, k) => {
+    const m = new Mesh(new BoxGeometry(w, h, d), new MeshBasicMaterial({ color: new Color(hex).multiplyScalar(k) }));
+    m.position.set(x, y, z);
+    s.add(m);
+  };
+  s.background = new Color(0x141114);
+  box(9, 0.2, 5, -2, 8, -1, 0xfff4ee, 7);
+  box(0.2, 4, 9, -10, 4, 1, 0xffeef2, 3.5);
+  box(0.2, 3, 8, 10, 3, -2, 0xffb3d0, 3.5);
+  box(14, 2.2, 0.2, 0, 2.6, 10, 0xffeaf1, 3.2);
+  return s;
 }
 
 export function mount(stage, rows, onPress) {
@@ -71,9 +125,9 @@ export function mount(stage, rows, onPress) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.95;
+  renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = PCFSoftShadowMap;
+  const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   const canvas = renderer.domElement;
   canvas.className = "kb__gl";
   canvas.setAttribute("aria-hidden", "true");
@@ -81,112 +135,129 @@ export function mount(stage, rows, onPress) {
 
   const scene = new Scene();
   const pm = new PMREMGenerator(renderer);
-  scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.5;
-  // a long lens from up high and off to one side: a little isometric, like a toy on a shelf
-  const cam = new PerspectiveCamera(17, 2, 0.1, 200);
-  cam.position.set(-5, 30, 27);
-  cam.lookAt(0.8, -0.8, 1.1);
+  scene.environment = pm.fromScene(studio(), 0.03).texture;
+  scene.environmentIntensity = 0.55;
+  pm.dispose();
+  // a long lens, three-quarters on: a little isometric, like a toy on a shelf
+  const cam = new PerspectiveCamera(17, 2, 1, 120);
+  cam.position.set(-6, 27, 30);
+  cam.lookAt(0.55, -0.4, 0.35);
 
-  scene.add(new AmbientLight(0xfff0f3, 0.2));
-  const sun = new DirectionalLight(0xfff3ea, 1.5);
-  sun.position.set(-7, 15, 9);
-  sun.castShadow = true;
   const small = matchMedia("(max-width: 800px)").matches;
+  const sun = new DirectionalLight(0xfff1e8, 2.1);
+  sun.position.set(-9, 13, -3);
+  sun.castShadow = true;
   sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048);
-  Object.assign(sun.shadow.camera, { left: -13, right: 13, top: 9, bottom: -9, near: 1, far: 40 });
-  sun.shadow.bias = -0.0004;
-  sun.shadow.radius = 10;
+  Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 9, bottom: -9, near: 1, far: 34 });
+  sun.shadow.bias = -0.0005;
+  sun.shadow.normalBias = 0.02;
+  sun.shadow.radius = 5;
   scene.add(sun);
-  const rim = new DirectionalLight(0xffc4d6, 0.9);
-  rim.position.set(8, 6, -8);
+  const front = new DirectionalLight(0xffe3ee, 1.7);
+  front.position.set(-3, 3, 14);
+  scene.add(front);
+  const rim = new DirectionalLight(0xff9cc6, 0.8);
+  rim.position.set(9, 5, -7);
   scene.add(rim);
 
-  // the desk: only its shadow shows, so the board sits on the page itself
-  const desk = new Mesh(new PlaneGeometry(60, 40), new ShadowMaterial({ opacity: 0.36 }));
-  desk.rotation.x = -Math.PI / 2;
-  desk.position.y = -0.62;
-  desk.receiveShadow = true;
-  scene.add(desk);
+  // the desk is the page itself: only a soft pink pool of light, and the shadows falling in it
+  const lit = document.createElement("canvas");
+  lit.width = lit.height = 256;
+  const lx = lit.getContext("2d"), gr = lx.createRadialGradient(128, 128, 0, 128, 128, 128);
+  gr.addColorStop(0, "rgba(238,160,196,.42)"); gr.addColorStop(0.45, "rgba(238,160,196,.15)"); gr.addColorStop(0.75, "rgba(238,160,196,.035)"); gr.addColorStop(1, "rgba(238,160,196,0)");
+  lx.fillStyle = gr; lx.fillRect(0, 0, 256, 256);
+  const flat = (m, w, h, y) => { const p = new Mesh(new PlaneGeometry(w, h), m); p.rotation.x = -Math.PI / 2; p.position.y = y; scene.add(p); return p; };
+  const pool = new CanvasTexture(lit);
+  pool.colorSpace = SRGBColorSpace;
+  flat(new MeshBasicMaterial({ map: pool, transparent: true, depthWrite: false, toneMapped: false }), 19, 9.5, DESK - 0.01).rotation.z = 0.2;
+  flat(new ShadowMaterial({ opacity: 0.6 }), 40, 30, DESK).receiveShadow = true;
 
   const board = new Group();
-  board.rotation.set(0.06, 0.22, 0);
+  board.rotation.y = 0.13;
   scene.add(board);
 
-  const caseMat = new MeshStandardMaterial({ color: 0x1b1a1e, roughness: 0.42, metalness: 0.35 });
-  const shell = new Mesh(new RoundedBoxGeometry(16.95, 1.1, 6, 6, 0.48), caseMat);
-  shell.position.y = CASE_TOP - 0.55;
+  // the case: a thick frame round the keys, its floor glowing pink between them
+  const frame = roundRect(16.86, 5.86, 0.5);
+  frame.holes.push(roundRect(16.24, 5.24, 0.2));
+  const caseMat = new MeshPhysicalMaterial({ color: 0x201e24, roughness: 0.4, metalness: 0.25, clearcoat: 0.25, clearcoatRoughness: 0.5 });
+  const shellGeo = new ExtrudeGeometry(frame, { depth: 0.98, bevelEnabled: true, bevelSize: 0.09, bevelThickness: 0.09, bevelSegments: 6, curveSegments: 20 });
+  shellGeo.rotateX(-Math.PI / 2);
+  const shell = new Mesh(shellGeo, caseMat);
+  shell.position.y = DESK + 0.09;
   shell.castShadow = shell.receiveShadow = true;
   board.add(shell);
-  const plate = new Mesh(new BoxGeometry(16.1, 0.04, 5.12), new MeshStandardMaterial({ color: 0x0c0c0e, roughness: 0.8 }));
-  plate.position.y = CASE_TOP + 0.02;
-  plate.receiveShadow = true;
+  const plate = new Mesh(new BoxGeometry(16.4, 0.7, 5.4), new MeshStandardMaterial({ color: 0x2a1620, roughness: 0.7, emissive: PINK, emissiveIntensity: 0.38 }));
+  plate.position.y = -0.35;
+  plate.castShadow = true;
   board.add(plate);
 
-  // a milky linear switch: translucent housing, pale-yellow stem
-  const housingGeo = new BoxGeometry(0.62, 0.22, 0.62), stemGeo = new BoxGeometry(0.16, 0.16, 0.16);
-  const housingMat = new MeshPhysicalMaterial({ color: 0xf5f0e4, roughness: 0.3, clearcoat: 0.4, transparent: true, opacity: 0.9 });
-  const stemMat = new MeshStandardMaterial({ color: 0xf2d77e, roughness: 0.5 });
-  const sw = (parent, x, z, y = CASE_TOP + 0.15) => {
-    const h = new Mesh(housingGeo, housingMat);
-    h.position.set(x, y, z);
-    h.castShadow = true;
-    const s = new Mesh(stemGeo, stemMat);
-    s.position.set(0, 0.15, 0);
-    h.add(s);
-    parent.add(h);
-    return h;
-  };
-
-  const capMat = new MeshPhysicalMaterial({ color: 0xeeebe4, roughness: 0.58, sheen: 0.3, sheenColor: 0xffe6ee });
+  const capMat = (map) => new MeshPhysicalMaterial({ color: 0xe9e5df, map, roughness: 0.52, clearcoat: 0.12, clearcoatRoughness: 0.6, emissive: PINK, emissiveIntensity: 0 });
   const caps = new Map(), pick = [];
   rows.forEach((row, ry) => {
     let x = 0;
     row.forEach(([lab, code, w = 1, sh]) => {
-      const cx = x + w / 2 - 8, cz = ry + 0.5 - 2.5;
-      sw(board, cx, cz);
-      if (w >= 2) { sw(board, cx - w / 2 + 0.6, cz); sw(board, cx + w / 2 - 0.6, cz); }
-      const g = new Group();
-      const baseY = CASE_TOP + 0.26 + CAP_H / 2 + ROW_LIFT[ry];
-      g.position.set(cx, baseY, cz);
-      g.rotation.x = ROW_TILT[ry];
-      const m = new Mesh(capGeo(w), capMat);
+      const m = new Mesh(capGeo(w), capMat(print(lab, sh, w, aniso)));
+      const y = CAP_Y + ROW_LIFT[ry];
+      m.position.set(x + w / 2 - 8, y, ry - 2);
+      m.rotation.x = ROW_TILT[ry];
       m.castShadow = m.receiveShadow = true;
       m.userData.code = code;
-      g.add(m);
-      const ARW = { up: 0, right: 90, down: 180, left: 270 };
-      const top = new Mesh(new PlaneGeometry((w - 0.1) * 0.78, 0.9 * 0.78), new MeshBasicMaterial({ map: legend(lab, sh, (w - 0.1) * 0.78 / (0.9 * 0.78), ARW[lab]), transparent: true, toneMapped: false }));
-      top.rotation.x = -Math.PI / 2;
-      top.position.y = CAP_H / 2 + 0.04;
-      g.add(top);
-      board.add(g);
-      caps.set(code, { g, baseY, depth: 0, target: 0 });
+      board.add(m);
+      caps.set(code, { m, y, depth: 0, target: 0 });
       pick.push(m);
       x += w;
     });
   });
 
-  // the cap I pulled and its switch, set down beside the board
-  const loose = new Group();
-  loose.position.set(10, CASE_TOP - 1.12, -0.4);
-  loose.rotation.y = 0.5;
-  board.add(loose);
-  sw(loose, 0, 1.6, 0.11).rotation.y = -0.4;
-  const lc = new Mesh(capGeo(1), capMat);
-  lc.castShadow = true;
-  lc.position.set(0.2, CAP_H / 2, -0.3);
-  lc.rotation.y = 0.3;
-  loose.add(lc);
+  // a spare cap, pulled, and the switch from under it: milky housing, banana-milk stem
+  const put = (x, z, ry) => { const g = new Group(); g.position.set(x, DESK, z); g.rotation.y = ry; board.add(g); return g; };
+  const part = (g, geo, mat, x, y, z) => { const m = new Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; g.add(m); return m; };
+  part(put(9.75, -1.1, -0.35), capGeo(1), capMat(print("heart", null, 1, aniso)), 0, 0, 0);
+  const sw = put(9.85, 0.75, 0.45);
+  const milk = new MeshPhysicalMaterial({ color: 0xf6f0e2, roughness: 0.28, clearcoat: 0.5, transparent: true, opacity: 0.93 });
+  const banana = new MeshStandardMaterial({ color: 0xf5d56b, roughness: 0.42 });
+  const metal = new MeshStandardMaterial({ color: 0xd9a25f, roughness: 0.25, metalness: 1 });
+  part(sw, new RoundedBoxGeometry(0.72, 0.26, 0.72, 4, 0.05), milk, 0, 0.29, 0);
+  part(sw, new RoundedBoxGeometry(0.8, 0.06, 0.8, 3, 0.025), milk, 0, 0.42, 0);
+  const lid = new CylinderGeometry(0.36, 0.5, 0.26, 4, 1);
+  lid.rotateY(Math.PI / 4);
+  part(sw, lid, milk, 0, 0.57, 0);
+  part(sw, new BoxGeometry(0.3, 0.06, 0.24), banana, 0, 0.72, 0);
+  part(sw, new BoxGeometry(0.21, 0.2, 0.066), banana, 0, 0.83, 0);
+  part(sw, new BoxGeometry(0.066, 0.2, 0.21), banana, 0, 0.83, 0);
+  part(sw, new CylinderGeometry(0.1, 0.1, 0.16, 20), milk, 0, 0.09, 0);
+  part(sw, new BoxGeometry(0.06, 0.18, 0.02), metal, -0.2, 0.08, 0.14);
+  part(sw, new BoxGeometry(0.06, 0.18, 0.02), metal, 0.13, 0.08, 0.26);
 
-  // size
+  // drawn only when something changes: a still board costs nothing
+  let on = false, raf = 0, last = 0;
+  const tick = (now) => {
+    const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
+    last = now;
+    let moving = false;
+    for (const c of caps.values()) {
+      if (c.depth === c.target) continue;
+      // down fast, back up a touch slower, like a linear spring
+      c.depth = MathUtils.damp(c.depth, c.target, c.target > c.depth ? 42 : 20, dt);
+      if (Math.abs(c.depth - c.target) < 0.002) c.depth = c.target; else moving = true;
+      c.m.position.y = c.y - c.depth * TRAVEL;
+      c.m.material.emissiveIntensity = c.depth * 0.42;
+    }
+    renderer.render(scene, cam);
+    raf = moving && on ? requestAnimationFrame(tick) : 0;
+  };
+  const draw = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+
+  // size: the lens widens on narrow screens so the whole board stays in frame
   const fit = () => {
-    const w = stage.clientWidth, h = Math.round(w * (matchMedia("(max-width: 800px)").matches ? 0.56 : 0.42));
+    const w = stage.clientWidth, h = Math.round(w * (matchMedia("(max-width: 800px)").matches ? 0.56 : 0.45));
+    if (!w) return;
     renderer.setSize(w, h, false);
     canvas.style.height = `${h}px`;
     cam.aspect = w / h;
-    // wide enough to keep the whole board (and the loose cap) in frame
-    cam.fov = w / h < 1.8 ? 17.5 : 17;
+    cam.fov = 2 * MathUtils.radToDeg(Math.atan(Math.tan(MathUtils.degToRad(15.8)) / cam.aspect));
     cam.updateProjectionMatrix();
+    draw();
   };
   fit();
   new ResizeObserver(fit).observe(stage);
@@ -200,10 +271,8 @@ export function mount(stage, rows, onPress) {
     ray.setFromCamera(nd, cam);
     return ray.intersectObjects(pick, false)[0]?.object.userData.code;
   };
-  canvas.addEventListener("pointermove", (e) => {
-    canvas.style.cursor = at(e) ? "pointer" : "default";
-  });
-  canvas.addEventListener("pointerleave", () => { if (held) { onPress(held, false); held = null; } });
+  const release = () => { if (held) { onPress(held, false); held = null; } };
+  canvas.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") canvas.style.cursor = at(e) ? "pointer" : "default"; });
   canvas.addEventListener("pointerdown", (e) => {
     const code = at(e);
     if (!code) return;
@@ -212,29 +281,11 @@ export function mount(stage, rows, onPress) {
     held = code;
     onPress(code, true);
   });
-  const release = () => { if (held) { onPress(held, false); held = null; } };
-  canvas.addEventListener("pointerup", release);
-  canvas.addEventListener("pointercancel", release);
-
-  // draw only while it's on screen
-  let on = false, raf = 0, last = performance.now();
-  const tick = (now) => {
-    const dt = Math.min(0.05, (now - last) / 1000);
-    last = now;
-    for (const c of caps.values()) {
-      // down fast, back up a touch slower, like a linear spring
-      c.depth = MathUtils.damp(c.depth, c.target, c.target > c.depth ? 40 : 22, dt);
-      c.g.position.y = c.baseY - c.depth * TRAVEL;
-    }
-    renderer.render(scene, cam);
-    raf = on ? requestAnimationFrame(tick) : 0;
-  };
-  new IntersectionObserver(([e]) => {
-    on = e.isIntersecting;
-    if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
-  }).observe(stage);
+  for (const ev of ["pointerup", "pointercancel", "pointerleave"]) canvas.addEventListener(ev, release);
+  canvas.addEventListener("webglcontextrestored", draw);
+  new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) draw(); }).observe(stage);
 
   return {
-    press(code, down) { const c = caps.get(code); if (c) c.target = down ? 1 : 0; },
+    press(code, down) { const c = caps.get(code); if (c) { c.target = down ? 1 : 0; draw(); } },
   };
 }
