@@ -1,6 +1,6 @@
 # Megan Ulambayar
 
-> Computer science student at UMass Amherst (class of 2029) working across software engineering and interface design: "i design interfaces, then i build them." This is Megan's portfolio of case studies.
+> Designs and builds playful, thoughtful software. Computer science student at UMass Amherst (class of 2029), with a background in graphic design and web development. This is Megan's portfolio of case studies.
 
 Each case study page carries its full text in the HTML. Home: https://meganulambayar.vercel.app/
 
@@ -8,9 +8,10 @@ Each case study page carries its full text in the HTML. Home: https://meganulamb
 
 ### the little desk
 
-A study planner disguised as a cozy pixel room. It plans your week around when you're free, then learns how long things really take you.
+A study planner for people who give up on planners. Say what's due and when you're free, and it plans the week from a cozy pixel desk.
 
 - case study: https://meganulambayar.vercel.app/#little-desk
+- in short: Design and development · out now, free for Windows
 - role: Design and development
 - year: 2026
 - tools: Electron, React, Three.js, TypeScript
@@ -19,14 +20,15 @@ A study planner disguised as a cozy pixel room. It plans your week around when y
 
 ### menkai website redesign
 
-A truck dealer's first website, then my own concept redesign of it in React.
+A truck dealer's first website, live for two years, then my own concept redesign of it in React.
 
 - case study: https://meganulambayar.vercel.app/#menkai
+- in short: Development, then design and front-end · eight copied pages became one template
 - role: Dev in 2024, design and front-end in 2026
 - year: 2024 · 2026
 - client: ООО «Мэнкай», Novosibirsk
 - tools: React 19, Vite, CSS Modules, sharp
-- status: A concept: the 2024 site was live until 2026, and the redesign hasn't been deployed for the client.
+- status: 2024 site live until 2026. The redesign is a concept.
 - Open the redesign: https://mrlmegan.github.io/menkai-website-redesign/
 
 ## Design
@@ -36,6 +38,7 @@ A truck dealer's first website, then my own concept redesign of it in React.
 Seasonal campaigns, reels and newsletters for a local service business.
 
 - case study: https://meganulambayar.vercel.app/#aplus
+- in short: Solo marketing designer · top reel at 4,000+ views
 - role: Marketing graphic designer · solo, remote
 - year: 2026
 - client: A+ Gutter & Window Cleaning, Kamloops
@@ -43,9 +46,10 @@ Seasonal campaigns, reels and newsletters for a local service business.
 
 ### the asu yearbook
 
-Two editions as editor-in-chief, designed like a scrapbook.
+Two editions of the American School of Ulaanbaatar's yearbook, designed like a scrapbook.
 
 - case study: https://meganulambayar.vercel.app/#yearbook
+- in short: Editor-in-chief, twice · 139 pages in 2024–25
 - role: Yearbook editor-in-chief
 - year: 2023–25
 - tools: Canva, Editorial design, Team lead
@@ -55,6 +59,7 @@ Two editions as editor-in-chief, designed like a scrapbook.
 Event graphics for a student design club: a new theme every time, one identity throughout.
 
 - case study: https://meganulambayar.vercel.app/#umass-design
+- in short: Social media coordinator · five formats per event
 - role: Social media coordinator
 - year: 2026
 - tools: Figma, Canva, Mailchimp

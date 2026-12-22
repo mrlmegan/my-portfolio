@@ -48,6 +48,7 @@ ${pages.map((p) => `  <url><loc>${SITE}${p}</loc></url>`).join("\n")}
 
 const entry = (w) => {
   const lines = [`### ${w.title}`, "", `${sentence(strip(w.line))}`, "", `- case study: ${SITE}#${w.slug}`];
+  if (w.note) lines.push(`- in short: ${strip(w.note)}`);
   if (w.role) lines.push(`- role: ${strip(w.role)}`);
   if (w.year) lines.push(`- year: ${w.year}`);
   if (w.client) lines.push(`- client: ${strip(w.client)}`);
@@ -58,7 +59,7 @@ const entry = (w) => {
 };
 writeFileSync(new URL("llms.txt", root), `# Megan Ulambayar
 
-> Computer science student at UMass Amherst (class of 2029) working across software engineering and interface design: "i design interfaces, then i build them." This is Megan's portfolio of case studies.
+> Designs and builds playful, thoughtful software. Computer science student at UMass Amherst (class of 2029), with a background in graphic design and web development. This is Megan's portfolio of case studies.
 
 Each case study page carries its full text in the HTML. Home: ${SITE}
 

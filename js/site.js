@@ -63,7 +63,7 @@ export const RESUME = {
       points: [
         "Built the company's first website in HTML, CSS and vanilla JavaScript, live from 2024 to 2026",
         "Designed a concept redesign in Figma and rebuilt it in React 19 and Vite: one data-driven template and one JSON catalog in place of eight hand-copied pages",
-        "Wrote a script to migrate every model out of the old HTML tables, and an image pipeline that cut photos from 140 MB to 3.7 MB",
+        "Wrote a script to migrate every model out of the old HTML tables, and an image pipeline that cut its 44 images from 70 MB to 3.7 MB",
       ],
     },
     {

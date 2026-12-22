@@ -2,7 +2,7 @@
 
 My portfolio: a few things I've thought about a little too much.
 
-**[meganulambayar.vercel.app]([https://meganulambayar.vercel.app/#])**
+**[meganulambayar.vercel.app](https://meganulambayar.vercel.app/)**
 
 Inside:
 

@@ -39,7 +39,10 @@ export const WORKS = [
     kind: "dev",
     title: "the little desk",
     short: "little desk",
-    line: "A study planner disguised as a cozy pixel room. It plans your week around when you're free, then learns how long things really take you.",
+    line: "A study planner for people who give up on planners. Say what's due and when you're free, and it plans the week from a cozy pixel desk.",
+    note: "Design and development · out now, free for Windows",
+    // the finished thing, moving, before anything is explained
+    demo: { src: img("little-desk/demo.mp4"), poster: img("little-desk/demo.jpg"), alt: "The Little Desk in use: looking around the room, checking what's next on the computer, then moving a session on the calendar" },
     role: "Design and development",
     year: "2026",
     tags: ["Electron", "React", "Three.js", "TypeScript"],
@@ -53,8 +56,42 @@ export const WORKS = [
       {
         h: "Planners ask too much",
         p: "So The Little Desk asks for two things: what's due, and when you're free.",
-        sub: "Every planner I tried wanted something from me: categories, priorities, a rating after every session. I'd set one up on Sunday and stop opening it by Wednesday. This one works out the rest, and gets better by watching, not by asking.",
+        sub: "Every planner I tried wanted something from me: categories, priorities, a rating after every session. I'd set one up on Sunday and stop opening it by Wednesday.",
         media: [{ src: img("little-desk/whats-next.png"), alt: "The computer's screen up close: reading, chapter 7 is next, with a start button and four more things coming up" }],
+      },
+      {
+        h: "Then it plans the week",
+        p: "It splits each assignment into sessions and fits them into the hours you said you're free.",
+        list: [
+          "Sessions spread out before the deadline, up to a daily limit",
+          "Miss one, and everything after it shuffles to make room",
+          "If something won't fit, it tells you once, early, instead of the night before",
+        ],
+        media: [{ src: img("little-desk/planner.png"), alt: "The week drawn straight onto the desk calendar's paper, with study sessions placed in free time" }],
+      },
+      {
+        h: "It learns by watching, not asking",
+        p: "The clock is the focus timer. Every session it times makes the next estimate more honest.",
+        sub: "Each estimate is a weighted median of your last eight sessions, blended with your first guess.",
+        media: [{ src: img("little-desk/timer.png"), alt: "The desk clock up close, set to a 30 minute focus timer, with a paper tag to pick the task and length" }],
+      },
+      {
+        h: "The room is the menu",
+        p: "There's no dashboard. Each thing on the desk has one job, and you lean in to use it.",
+        list: [
+          "<b>The computer</b> says what to work on next",
+          "<b>The calendar</b> holds the week, and you drag a session to move it",
+          "<b>The clock</b> runs the timer",
+          "<b>The window</b> follows your real clock, so at night the lamp is the warmest thing on screen",
+        ],
+        // click the window to switch the room between night and day
+        toggle: {
+          a: { src: img("little-desk/desk-night.png"), alt: "The little desk at night: the lamp on, city lights through the window" },
+          b: { src: img("little-desk/desk-day.png"), alt: "The little desk by day: sunlight through the window onto the desk" },
+          spot: [27, 1, 42, 34],             // the window: left, top, width, height, in % of the picture
+          say: ["Make it day", "Make it night"],
+          hint: "Click the window",
+        },
       },
       {
         h: "It took three tries to sit down",
@@ -62,8 +99,8 @@ export const WORKS = [
         versions: [
           {
             name: "Version one",
-            design: "A flat, painted 2D desk with no motion. You clicked each object with your normal cursor, and its pop-up covered the entire screen, with tabs across the top like any other app.",
-            logic: "It was doing too much. You blocked out your committed times first, then scheduled around them and added your tasks on top. Asking for that much forced the UI to be cluttered, and it went against the whole idea of the app: don't ask too much of the person using it.",
+            design: ["A flat, painted 2D desk with no motion", "Every object opened a pop-up over the entire screen, with tabs across the top like any other app"],
+            logic: ["You blocked out committed times, scheduled around them, then added tasks on top", "Asking for that much cluttered the UI, and went against the whole idea: don't ask too much"],
             media: [
               { src: img("little-desk/v1-desk.png"), alt: "Version one: a flat painted desk at night with a computer, a lamp, a wall calendar and a sleeping cat" },
               { src: img("little-desk/v1-calendar.png"), alt: "Version one's calendar: a full-screen planner with tabs, a day, week and month switch and a back-to-desk link" },
@@ -71,8 +108,8 @@ export const WORKS = [
           },
           {
             name: "In between",
-            design: "I wanted a real 3D atmosphere, so the room went 3D, and the pop-ups got much simpler, which I liked. But the room looked off: it wasn't angled nicely, and the cat was too complicated to make and looked weird. The UI also didn't fit the room yet, so its design had to change.",
-            logic: "Scaled way down, and focused on students. It only asks for assignment deadlines and exam dates, and instead of your entire schedule, just when you're free.",
+            design: ["The room went 3D for a real atmosphere, and the pop-ups got much simpler", "But the angle was off, the cat was too complicated to make and looked weird, and the UI didn't fit the room yet"],
+            logic: ["Scaled way down, and focused on students", "It only asks for deadlines, exam dates and when you're free"],
             media: [
               { src: img("little-desk/mid-desk.png"), alt: "The in-between version: a 3D lamp-lit desk seen from the side, with a banker's lamp, a flip calendar and a cat" },
               { src: img("little-desk/mid-calendar.png"), alt: "The in-between version's calendar: a floating paper window over a blurred room, with a week grid, a today list and a sticky note" },
@@ -86,32 +123,14 @@ export const WORKS = [
           },
           {
             name: "Version two",
-            design: "I changed the system almost entirely. Everything is 3D, from a new perspective: you sit at the desk, and the screen isn't static anymore, so you move your cursor to look around. Leaning in to an object moves the camera and softens the room with a focus blur. Every pop-up follows the game's style now, like the week drawn on the calendar's own paper.",
-            logic: "The same small set of questions, with new ways to use them: click a free time on the calendar to add something right there, and the radio plays music now, not only rain.",
+            design: ["You sit at the desk now, and moving your cursor looks around the room", "Leaning in to an object moves the camera and blurs the rest", "Every pop-up follows the game's style, like the week drawn on the calendar's own paper"],
+            logic: ["The same small set of questions", "Click a free time on the calendar to add something right there"],
             media: [
               { src: img("little-desk/desk-night.png"), alt: "The shipped version: sitting at the desk in first person at night" },
               { src: img("little-desk/planner.png"), alt: "The shipped version's calendar: the week drawn straight onto the calendar's paper" },
             ],
           },
         ],
-      },
-      {
-        h: "It learns by watching, not asking",
-        p: "The clock is the focus timer. Every session it times is a little data: a weighted median of your last eight, blended with your first guess.",
-        sub: "Miss a session, and everything after it on the calendar shuffles to make room.",
-        media: [{ src: img("little-desk/timer.png"), alt: "The desk clock up close, set to a 30 minute focus timer, with a paper tag to pick the task and length" }],
-      },
-      {
-        h: "Day and night",
-        p: "The same room in two lights: daylight through the window, then the lamp and the city after dark. Both come from one small palette, so at night the lamp is the warmest thing on screen.",
-        // click the window to switch the room between night and day
-        toggle: {
-          a: { src: img("little-desk/desk-night.png"), alt: "The little desk at night: the lamp on, city lights through the window" },
-          b: { src: img("little-desk/desk-day.png"), alt: "The little desk by day: sunlight through the window onto the desk" },
-          spot: [27, 1, 42, 34],             // the window: left, top, width, height, in % of the picture
-          say: ["Make it day", "Make it night"],
-          hint: "Click the window",
-        },
       },
       {
         h: "Real pixels, drawn in code",
@@ -121,7 +140,6 @@ export const WORKS = [
           "The screen, the clock's digits and the calendar page are painted on small canvases and redraw with your real plan",
           "The scheduler is plain TypeScript with no interface code in it, tested on its own with Vitest",
         ],
-        media: [{ src: img("little-desk/demo.mp4"), poster: img("little-desk/demo.jpg"), alt: "The little desk in use" }],
       },
       {
         h: "Where it is now",
@@ -145,36 +163,37 @@ export const WORKS = [
     kind: "dev",
     title: "menkai website redesign",
     short: "menkai",
-    line: "A truck dealer's first website, then my own concept redesign of it in React.",
+    line: "A truck dealer's first website, live for two years, then my own concept redesign of it in React.",
+    note: "Development, then design and front-end · eight copied pages became one template",
     role: "Dev in 2024, design and front-end in 2026",
     year: "2024 · 2026",
     client: "ООО «Мэнкай», Novosibirsk",
     tags: ["React 19", "Vite", "CSS Modules", "sharp"],
     cover: { src: img("menkai/redesign-home.jpg"), alt: "Menkai redesign home page with a yellow mining dump truck" },
-    status: "A concept: the 2024 site was live until 2026, and the redesign hasn't been deployed for the client.",
+    status: "2024 site live until 2026. The redesign is a concept.",
     links: [{ label: "Open the redesign", href: "https://mrlmegan.github.io/menkai-website-redesign/" }],
     theme: { accent: "#e5342b", variant: "browser" },
     // the case study, slide by slide. the first slide (cover and facts) comes from the fields above
     slides: [
       {
         h: "A dealer with no website",
-        p: "Buyers are quarries and logistics firms. Prices are on request, so the site has one job: show the right truck, then get the buyer to sales.",
-        sub: "In 2024 I hand-coded the company's first site in HTML, CSS and vanilla JavaScript. It was live until 2026. Then I went back and redesigned it, in Figma first, then React. The redesign is my own concept and hasn't been deployed for the client.",
+        p: "Buyers are quarries and logistics firms, and prices are on request. So the site has one job: show the right truck, then get the buyer to sales.",
+        phases: [
+          { when: "2024", name: "The client's website", state: "Live until 2026", rows: [
+            ["My part", "I built it in HTML, CSS and vanilla JavaScript."],
+            ["What went live", "The company's first site, with a hand-copied page for each of eight models."],
+          ] },
+          { when: "2026", name: "My own redesign", state: "Concept, not deployed for the client", rows: [
+            ["Why", "Two years on, the problems were easy to see: copied pages, photos at full size, a spec table that broke on a phone."],
+            ["My part", "Design in Figma, then the front end in React."],
+          ] },
+        ],
       },
       {
-        h: "One red, graphite and warm paper",
-        p: "The 2024 site used a pure screen red on flat greys. The redesign keeps one red but deepens it, so white text on it passes WCAG AA (about 5.2 to 1), and sets it against graphite and a warm off-white instead of grey.",
-        sub: "One typeface, Onest, carries both the Russian copy and the model names. Every colour, size and space comes from one token file.",
-        brand: {
-          colors: [
-            ["Brand red", "#D71920"], ["Red, pressed", "#B5141A"], ["Graphite", "#23272B"],
-            ["Ink", "#16181B"], ["Paper", "#F6F5F2"], ["Line", "#D9DCDF"],
-          ],
-          before: "#FB0100",
-          font: "Onest",
-          specimen: "Карьерные самосвалы",
-          button: "Запросить цену",
-        },
+        h: "Data, not pages",
+        p: "Each model page used to be its own HTML file of 250–400 lines. Now all eight share one template and one JSON file, so a new truck is a new entry, not a new page.",
+        sub: "The headline numbers are looked up in the full spec sheet, so they can never disagree with the table. A <code>sharp</code> script resizes every photo.",
+        stats: [["8 →︎ 1", "model pages, now one template"], ["70 →︎ 3.7 MB", "44 images, as shot and on the site"]],
       },
       {
         h: "The numbers buyers compare, up top",
@@ -193,14 +212,19 @@ export const WORKS = [
           "Each spec group is a native <code>&lt;details&gt;</code>, so long tables fold without any JavaScript",
           "Spec rows are a two-column grid that drops to one column under 600px",
           "Every button is at least 44px tall, and phone numbers are tap-to-call",
-          "Photos run through a <code>sharp</code> script: 140 MB as shot, 3.7 MB on the site",
         ],
       },
       {
-        h: "Data, not pages",
-        p: "Each model page used to be its own hand-copied HTML file of 250–400 lines. Now all eight models share one template and one JSON file.",
-        sub: "The headline numbers are stored as labels and looked up in the full spec sheet, so they can never disagree with the table.",
-        stats: [["8 →︎ 1", "hand-copied model pages, now one template and one JSON file"], ["250–400", "lines in each page it replaced"]],
+        brand: {
+          colors: [
+            ["Brand red", "#D71920"], ["Red, pressed", "#B5141A"], ["Graphite", "#23272B"],
+            ["Ink", "#16181B"], ["Paper", "#F6F5F2"], ["Line", "#D9DCDF"],
+          ],
+          before: "#FB0100",
+          font: "Onest",
+          specimen: "Карьерные самосвалы",
+          button: "Запросить цену",
+        },
       },
       {
         h: "The print catalog",
@@ -214,8 +238,7 @@ export const WORKS = [
       },
       {
         h: "Looking back at my own code",
-        p: "Opening the 2024 site two years later, the problems were easy to see: eight copied pages, photos at full size, a spec table that broke on a phone. The redesign answers each one.",
-        sub: "It's still a concept. Before it shipped, I'd want to watch a few buyers find a truck and ask for a price on their phones, and see where they stop.",
+        p: "It's still a concept. Before it shipped, I'd want to watch a few buyers find a truck and ask for a price on their phones, and see where they stop.",
       },
     ],
   },
@@ -230,6 +253,7 @@ export const WORKS = [
     title: "a+ gutter & window cleaning",
     short: "a+",
     line: "Seasonal campaigns, reels and newsletters for a local service business.",
+    note: "Solo marketing designer · top reel at 4,000+ views",
     role: "Marketing graphic designer · solo, remote",
     year: "2026",
     client: "A+ Gutter & Window Cleaning, Kamloops",
@@ -248,8 +272,13 @@ export const WORKS = [
     slides: [
       {
         h: "One message, five beats",
-        p: "Bookings follow the weather: gutters before the freeze, windows in summer, lights before the holidays. Every campaign goes out ahead of the season it sells.",
-        sub: "Every carousel runs in the same order: the hook, the problem, the fix, the deadline, the ask.",
+        p: "Bookings follow the weather, so every campaign goes out ahead of the season it sells. This one is the gutter push before winter.",
+        points: [
+          ["Goal", "Get gutters booked before the first freeze."],
+          ["For", "Homeowners in Kamloops."],
+          ["Design", "Hook, problem, fix, deadline, ask: one per slide. Yellow is saved for the deadline and the button."],
+          ["Elsewhere", "The same season also ran as an infographic and a fall newsletter, both further down."],
+        ],
         media: [
           { src: img("aplus/freeze-2.jpg"), alt: "What freezing does to a full gutter: ice dams, sagging gutters, icy walkways", label: "The problem" },
           { src: img("aplus/freeze-4.jpg"), alt: "Book before we hit 0°C, with a thermometer graphic", label: "The deadline" },
@@ -259,6 +288,7 @@ export const WORKS = [
       {
         h: "One idea per piece",
         p: "Posters for the feed, where one headline, one number or one joke does all the work.",
+        stats: [["1,000", "Views in 3 hours on one poster, no paid boost"]],
         media: [
           { src: img("aplus/poster-fire.jpg"), alt: "The fire is out, the dirt isn't. A house under wildfire smoke" },
           { src: img("aplus/poster-50-off.jpg"), alt: "Major discount, $50 off all new bookings in August, framed as a price tag" },
@@ -293,7 +323,7 @@ export const WORKS = [
       {
         h: "Reels, start to finish",
         p: "Concept, filming notes, editing and upload, all in CapCut.",
-        stats: [["4,000+", "Views on the top reel"], ["1,000", "Views in 3 hours on one post, no paid boost"]],
+        stats: [["4,000+", "Views on the top reel"]],
         media: [
           { src: "assets/video/aplus/christmas-reel.mp4", poster: "assets/video/aplus/christmas-reel.jpg", alt: "A Christmas reel for A+ Gutter & Window Cleaning" },
           { src: "assets/video/aplus/reel-3.mp4", poster: "assets/video/aplus/reel-3.jpg", alt: "A reel for A+ Gutter & Window Cleaning" },
@@ -310,7 +340,8 @@ export const WORKS = [
     prints: [img("yearbook/cover.jpg"), img("yearbook/high-school-1.jpg"), img("yearbook/homecoming-1.jpg")],
     kind: "design",
     title: "the asu yearbook",
-    line: "Two editions as editor-in-chief, designed like a scrapbook.",
+    line: "Two editions of the American School of Ulaanbaatar's yearbook, designed like a scrapbook.",
+    note: "Editor-in-chief, twice · 139 pages in 2024–25",
     role: "Yearbook editor-in-chief",
     year: "2023–25",
     tags: ["Canva", "Editorial design", "Team lead"],
@@ -319,9 +350,18 @@ export const WORKS = [
     scrapbook: true,
     slides: [
       {
+        h: "Editor-in-chief, twice",
+        p: "I led the American School of Ulaanbaatar's yearbook two years running, as part of the digital media program I co-founded.",
+        media: [{ src: img("yearbook/book-superlatives-1.jpg"), alt: "The printed yearbook open to a page of senior superlatives" }],
+      },
+      {
+        h: "Four teams, one class",
+        p: "In year two I co-taught 24 students and split them into four production teams: editing, news video, podcast and yearbook. I managed print specs, bleed and final proofing.",
+        stats: [["2", "Editions"], ["139", "Pages in 2024–25"], ["24", "Students in the class I co-taught"]],
+      },
+      {
         h: "A year, kept like a scrapbook",
-        p: "A yearbook is a pile of small moments, so I made the book look like one: taped-on portraits, cut-out letters and doodles in the margins.",
-        sub: "A shared Canva kit of ripped paper, masking tape and hand-drawn doodles kept 24 student editors' pages looking like one book.",
+        p: "A yearbook is a pile of small moments, so I made it look like one. A shared kit of ripped paper, tape and hand-drawn doodles kept every editor's pages in the same book.",
         media: [
           { src: img("yearbook/book-editors-note.jpg"), alt: "The printed yearbook open to the editor's note and table of contents" },
           { src: img("yearbook/book-homeroom.jpg"), alt: "The printed yearbook open to a homeroom page with taped-on portraits" },
@@ -330,26 +370,13 @@ export const WORKS = [
       },
       {
         h: "Openers that let the book breathe",
-        p: "Full-bleed photos open each division (middle school, high school, organizations) to pace the book between the dense event spreads.",
+        p: "Full-bleed photos open each division, to pace the book between event spreads that are packed collages, cut out and taped down.",
         media: [
           { src: img("yearbook/high-school-1.jpg"), alt: "High school section opener, left page", label: "Page 33" },
           { src: img("yearbook/high-school-2.jpg"), alt: "High school section opener, right page", label: "Page 34" },
-        ],
-      },
-      {
-        h: "Then the busy pages",
-        p: "Event spreads are collages, cut out and taped down, built from the same kit as everything else.",
-        media: [
           { src: img("yearbook/homecoming-1.jpg"), alt: "Homecoming dance collage spread", label: "Page 105" },
           { src: img("yearbook/homecoming-2.jpg"), alt: "Pep rally collage spread", label: "Page 106" },
         ],
-      },
-      {
-        h: "Editor-in-chief, twice",
-        p: "I led the yearbook two years running, as part of the digital media program I co-founded.",
-        sub: "In year two I co-taught 24 students and split them into four production teams: editing, news video, podcast and yearbook. I managed print specs, bleed and final proofing across all four.",
-        stats: [["139", "Pages in 2024–25"], ["2", "Editions"], ["24", "Students on the team"]],
-        media: [{ src: img("yearbook/book-superlatives-1.jpg"), alt: "The printed yearbook open to a page of senior superlatives" }],
       },
     ],
   },
@@ -364,21 +391,25 @@ export const WORKS = [
     title: "umass design",
     short: "umass design",
     line: "Event graphics for a student design club: a new theme every time, one identity throughout.",
+    note: "Social media coordinator · five formats per event",
     role: "Social media coordinator",
     year: "2026",
     tags: ["Figma", "Canva", "Mailchimp"],
     cover: { src: img("umass/blind-logo-instagram.jpg"), alt: "Blind Logo event Instagram post" },
     theme: { accent: "#9b7fd4", variant: "formats" },
     exhibit: [
+      { note: "Rebuild, don't crop", rows: [
+        [{ src: img("umass/blind-logo-instagram.jpg"), label: "Instagram" }, { src: img("umass/blind-logo-linkedin.jpg"), label: "LinkedIn" }, { src: img("umass/blind-logo-cics.jpg"), label: "Tall campus screen" }],
+        [{ src: img("umass/blind-logo-discord.jpg"), label: "Discord banner" }, { src: img("umass/blind-logo-south-college.jpg"), label: "Wide campus screen" }],
+      ] },
       { note: "Meet the board", items: [
         [img("umass/board/executive.jpg"), img("umass/board/prez.jpg"), img("umass/board/vice-prez.jpg")],
         [img("umass/board/marketing.jpg"), img("umass/board/media-chair.jpg"), img("umass/board/socials.jpg")],
         [img("umass/board/planning.jpg"), img("umass/board/events-1.jpg"), img("umass/board/events-2.jpg")],
       ] },
-      { note: "Push the theme, keep the club", items: [[img("umass/meet-the-panelists.jpg"), img("player-select/sahil.jpg")], img("player-select/panel.jpg"), img("umass/blind-logo-instagram.jpg")] },
+      { note: "Push the theme, keep the club", items: [[img("umass/meet-the-panelists.jpg"), img("player-select/sahil.jpg")], img("player-select/panel.jpg"), img("umass/horror-show-instagram.jpg")] },
       { note: "$0.00", items: [[img("zero-dollars/cover.jpg"), img("zero-dollars/figma.jpg"), img("zero-dollars/github.jpg")]] },
       { note: "Thanksgiving, in pie charts", items: [[img("thanksgiving/cover.jpg"), img("thanksgiving/dinner.jpg"), img("thanksgiving/leftovers.jpg")]] },
-      { note: "Rebuild, don't crop", items: [img("umass/horror-show-instagram.jpg")] },
       { note: "A reel for an event that doesn't exist", items: [{ src: "assets/video/umass/event-reel.mp4", poster: "assets/video/umass/event-reel.jpg", alt: "Event promo reel" }] },
     ],
     slides: [
@@ -428,11 +459,20 @@ export const WORKS = [
       },
       {
         h: "Rebuild, don't crop",
-        p: "Every graphic goes to five places: Instagram, Discord, LinkedIn and two kinds of campus screen.",
-        sub: "Each format is laid out again, so the title and date stay readable at every size.",
-        stats: [["5", "Formats per graphic"], ["3", "Events promoted this semester"]],
+        p: "Every event goes to five places. Blind Logo was laid out again for each one, so the title and date stay readable at every size.",
+        points: [
+          ["Tall", "The title stacks in two lines over the statue, and the details run down the page."],
+          ["Wide", "The title arcs across in one line. The date and details move to either side."],
+          ["Banner", "It's short and shown small, so the date gets a much bigger share."],
+        ],
+        stats: [["5", "Formats per event"], ["3", "Events promoted this semester"]],
         media: [
-          { src: img("umass/horror-show-instagram.jpg"), alt: "Horror Show Instagram post", label: "Instagram" },
+          { src: img("umass/blind-logo-instagram.jpg"), alt: "Blind Logo Makeover on Instagram: the title stacked in two lines over a blindfolded statue" },
+          { src: img("umass/blind-logo-linkedin.jpg"), alt: "Blind Logo Makeover on LinkedIn: the title in one arc, with the date on the left and details on the right" },
+          { src: img("umass/blind-logo-cics.jpg"), alt: "Blind Logo Makeover on a tall campus screen, title stacked and details below the statue" },
+          { src: img("umass/blind-logo-discord.jpg"), alt: "Blind Logo Makeover as a Discord banner, with a large date beside the statue" },
+          { src: img("umass/blind-logo-south-college.jpg"), alt: "Blind Logo Makeover on a wide campus screen" },
+          { src: img("umass/horror-show-instagram.jpg"), alt: "UI Horror Show Instagram post, a cursed pop-up window dripping red" },
         ],
       },
       {

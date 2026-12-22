@@ -73,7 +73,7 @@ export function renderCase(w, mount) {
 }
 
 function head(w) {
-  const pic = w.screen ? { src: w.screen, alt: w.cover?.alt } : w.cover;
+  const pic = w.demo || (w.screen ? { src: w.screen, alt: w.cover?.alt } : w.cover);
   const links = (w.links || []).map((l) => `<a class="pill pill--on" href="${l.href}" target="_blank" rel="noopener noreferrer">${l.label} <span aria-hidden="true">↗︎</span></a>`).join("");
   return `
     <header class="cs__head">
@@ -120,11 +120,24 @@ function section(s) {
           ${list}${stats}
         </div>
       </div>
+      ${s.phases ? phases(s.phases) : ""}
       ${code || (s.toggle ? toggle(s.toggle) : pictures(s.media || [], s.phone))}
       ${s.compare ? compare(s.compare) : ""}
       ${s.versions ? versions(s.versions) : ""}
     </section>`;
 }
+
+// a project done twice, side by side: what each one was, whether it's live, and my part in it
+const phases = (list) => `
+      <div class="phs">${list.map((x) => `
+        <div class="ph">
+          <p class="ph__when">${x.when}</p>
+          <h3 class="ph__name">${x.name}</h3>
+          <p class="ph__state">${x.state}</p>
+          <dl class="pts">${points(x.rows)}</dl>
+        </div>`).join("")}
+      </div>`;
+const points = (rows) => rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
 
 // a brand: the direction shown in its own colours, on its own paper: the typeface set large,
 // its button, then each colour as a swatch, and the old red against the new one
@@ -138,14 +151,7 @@ function brand(s) {
   }
   const ff = b.font ? ` style="font-family:'${attr(b.font)}', sans-serif"` : "";
   return `
-    <section class="cs__sec">
-      <div class="cs__pair">
-        <h2 class="cs__h">${s.h}</h2>
-        <div class="cs__body">
-          ${s.p ? `<p>${s.p}</p>` : ""}
-          ${s.sub ? `<p class="sub">${s.sub}</p>` : ""}
-        </div>
-      </div>
+    <section class="cs__sec cs__sec--brand" aria-label="Branding">
       <div class="brand">
         <div class="brand__top">
           <div>
@@ -224,6 +230,7 @@ function wire(root) {
 
 // the versions of a project (the little desk's three tries), as tabs: one version at a time,
 // each with what changed in its design and its logic, then its screens
+const lines = (l) => `<ul>${l.map((x) => `<li>${x}</li>`).join("")}</ul>`;
 const versions = (list) => `
       <div class="vers" data-tabs>
         <div class="tabs" role="tablist" aria-label="versions">${list.map((v, k) => `
@@ -232,8 +239,8 @@ const versions = (list) => `
         ${list.map((v, k) => `
         <div class="ver" role="tabpanel" data-panel="v${k}"${k ? " hidden" : ""}>
           <dl class="ver__notes">
-            <div><dt class="lbl">Design</dt><dd>${v.design}</dd></div>
-            <div><dt class="lbl">Logic</dt><dd>${v.logic}</dd></div>
+            <div><dt>Design</dt><dd>${lines(v.design)}</dd></div>
+            <div><dt>Logic</dt><dd>${lines(v.logic)}</dd></div>
           </dl>
           ${pictures(v.media || [])}
           ${v.more ? pictures(v.more) : ""}
@@ -255,7 +262,7 @@ function gallery(w) {
   const beats = (w.slides || []).filter((s) => s.h && s.p);
   // every alt the slides already wrote, so the gallery can name its pictures
   const alts = new Map([w.cover, ...(w.slides || []).flatMap((s) => s.media || [])].filter((m) => m?.src).map((m) => [m.src, m.alt]));
-  const asM = (m) => (typeof m === "string" ? { src: m, alt: alts.get(m) || "" } : m);
+  const asM = (m) => (typeof m === "string" ? { src: m, alt: alts.get(m) || "" } : { alt: alts.get(m.src) || "", ...m });
   // a gallery whose rows carry their own notes says its thinking beside the work, so the head
   // is just the name, the line and the strip, and the work starts right under it
   const noted = (w.exhibit || []).some((r) => !Array.isArray(r));
@@ -280,7 +287,7 @@ const ratio = (m) => { const d = DIMS[m.poster || m.src]; return d ? d[0] / d[1]
 // a row can also be { note, items }: the slide called note is set beside its pieces
 function exhibit(rows, asM, slide) {
   const items = (row) => row.map((it) => Array.isArray(it) ? stack(it.map(asM)) : `
-      <figure class="ex__item" style="--ar:${ratio(asM(it)).toFixed(3)}">${picture(asM(it))}</figure>`).join("");
+      <figure class="ex__item" style="--ar:${ratio(asM(it)).toFixed(3)}">${picture(asM(it))}${it.label ? `<figcaption>${it.label}</figcaption>` : ""}</figure>`).join("");
   return `<div class="ex">${rows.map((row) => {
     if (Array.isArray(row)) return `
     <div class="ex__row">${items(row)}
@@ -291,10 +298,14 @@ function exhibit(rows, asM, slide) {
       <div class="ex__note">
         <h2 class="ex__h">${s.h || ""}</h2>
         ${s.p ? `<p>${s.p}</p>` : ""}
+        ${s.points ? `<dl class="pts">${points(s.points)}</dl>` : ""}
         ${s.stats ? `<dl class="ex__stats">${s.stats.map(([n, l]) => `<div><dt>${n}</dt><dd>${l}</dd></div>`).join("")}</dl>` : ""}
       </div>
-      <div class="ex__row">${items(row.items)}
-      </div>
+      ${row.rows ? `<div class="ex__set">${row.rows.map((r) => `
+        <div class="ex__row ex__row--fit">${items(r)}
+        </div>`).join("")}
+      </div>` : `<div class="ex__row">${items(row.items)}
+      </div>`}
     </section>`;
   }).join("")}
   </div>`;
@@ -367,13 +378,25 @@ function picture(m, eager) {
     : `<img src="${m.src}" alt="${attr(m.alt)}"${wh(m.src)} decoding="async"${eager ? "" : ' loading="lazy"'} tabindex="0" role="button" aria-haspopup="dialog" data-zoom="${m.src}" data-alt="${attr(m.alt)}">`;
 }
 
-// videos play only while they're on screen
+// videos play only while they're on screen, and each has a small button to pause it. once you've
+// paused one it stays paused; with reduced motion none start until you press play
 function playVisible(root) {
   const io = new IntersectionObserver((es) => es.forEach((en) => {
     const v = en.target;
-    if (en.isIntersecting && !reduce) v.play().catch(() => {});
+    if (en.isIntersecting && !v.held) v.play().catch(() => {});
     else v.pause();
   }), { threshold: 0.5 });
-  $$("video", root).forEach((v) => io.observe(v));
+  $$("video", root).forEach((v) => {
+    v.held = reduce;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "vid__b";
+    const say = () => { b.setAttribute("aria-label", v.held ? "Play video" : "Pause video"); b.innerHTML = `<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="${v.held ? "M5 3.2 L12.5 8 L5 12.8 Z" : "M5.5 3.5 V12.5 M10.5 3.5 V12.5"}"/></svg>`; };
+    b.addEventListener("click", () => { v.held = !v.held; if (v.held) v.pause(); else v.play().catch(() => {}); say(); });
+    say();
+    v.parentElement.classList.add("has-vid");
+    v.after(b);
+    io.observe(v);
+  });
   return io;
 }

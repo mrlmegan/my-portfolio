@@ -77,8 +77,10 @@ function print(lab, sh, w, aniso) {
     x.beginPath(); x.moveTo(0, -17); x.lineTo(17, 13); x.lineTo(-17, 13); x.closePath(); x.fill();
   } else if (lab === "heart") {
     x.fillStyle = "#e58bb4";
-    const px = 11, rows = ["0110110", "1111111", "1111111", "0111110", "0011100", "0001000"];
-    rows.forEach((r, j) => [...r].forEach((v, i) => { if (v === "1") x.fillRect(S / 2 - 38.5 + i * px, S / 2 - 37 + j * px, px + 0.5, px + 0.5); }));
+    const u = S / 2, h = 34; // a plain, soft heart
+    x.beginPath(); x.moveTo(u, u + h);
+    x.bezierCurveTo(u - h * 1.6, u - h * 0.1, u - h * 0.9, u - h * 1.25, u, u - h * 0.42);
+    x.bezierCurveTo(u + h * 0.9, u - h * 1.25, u + h * 1.6, u - h * 0.1, u, u + h); x.fill();
   } else if (sh) {
     font(42); x.fillText(sh, L, 82); x.fillText(lab, L, 134);
   } else if (lab.length > 1) {
